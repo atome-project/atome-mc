@@ -1,0 +1,17 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_dot": { "prover": "alt-ergo", "time": 0.042 },
+      "vc_dot_dir": { "prover": "alt-ergo", "time": 0.043 },
+      "vc_elim_Some": { "prover": "alt-ergo", "time": 0.043 },
+      "vc_intersect_cylinder": {
+        "tactic": "split_vc",
+        "children": [ null, null, { "prover": "alt-ergo", "time": 0.094 } ]
+      },
+      "vc_norm_squared": { "prover": "alt-ergo", "time": 0.043 },
+      "vc_perp": { "prover": "alt-ergo", "time": 0.042 },
+      "vc_perp_dir": { "prover": "alt-ergo", "time": 0.042 }
+    }
+  }
+}

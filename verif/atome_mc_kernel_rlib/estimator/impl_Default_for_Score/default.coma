@@ -1,0 +1,40 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 105 47 105 68 *)
+
+(* <estimator::Score as std::default::Default> *)
+
+let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 83 26 83 41
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 109 4 109 18
+let%span sestimator'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 111 4 111 19
+let%span sestimator'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 113 4 113 13
+let%span sestimator'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 115 4 115 11
+
+use creusot.float.Float64
+use creusot.int.UInt64
+use creusot.prelude.Any
+
+let default_f64 (return (x: Float64.t)) = any [ return (result: Float64.t) -> (! return {result}) ]
+
+let default_u64 (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:default ensures] [%#snum] result = (0: UInt64.t)}
+    (! return {result}) ]
+
+type t_Score = { value: Float64.t; events: UInt64.t; mean: Float64.t; m2: Float64.t }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let default_Score [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 105 47 105 68]
+  (return (x: t_Score)) = (! bb0
+  [ bb0 = s0
+    [ s0 = default_f64 [%#sestimator] (fun (_x: Float64.t) -> [ &_1 <- _x ] s1)
+    | s1 = default_u64 [%#sestimator'0] (fun (_x: UInt64.t) -> [ &_2 <- _x ] s2)
+    | s2 = default_f64 [%#sestimator'1] (fun (_x: Float64.t) -> [ &_3 <- _x ] s3)
+    | s3 = default_f64 [%#sestimator'2] (fun (_x: Float64.t) -> [ &_4 <- _x ] s4)
+    | s4 = [ &_ret <- { value = _1; events = _2; mean = _3; m2 = _4 } ] s5
+    | s5 = return {_ret} ] ]
+  [ & _ret: t_Score = Any.any_l ()
+  | & _1: Float64.t = Any.any_l ()
+  | & _2: UInt64.t = Any.any_l ()
+  | & _3: Float64.t = Any.any_l ()
+  | & _4: Float64.t = Any.any_l () ]) [ return (result: t_Score) -> (! return {result}) ]

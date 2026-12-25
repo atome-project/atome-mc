@@ -1,0 +1,97 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 177 4 183 30 *)
+
+(* tracking::ParticleState *)
+
+let%span stracking = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 184 12 184 30
+let%span stracking'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 183 9 183 30
+
+use creusot.float.Float64
+use creusot.int.UInt32
+use creusot.prelude.Any
+
+type t_Point = { x: Float64.t; y: Float64.t; z: Float64.t }
+
+type t_Direction = { u: Float64.t; v: Float64.t; w: Float64.t }
+
+type t_ParticleLife = Flying | Crossed | Collided | Absorbed | Fissioned | Leaked
+
+type t_ParticleState = {
+  position: t_Point;
+  direction: t_Direction;
+  energy: Float64.t;
+  weight: Float64.t;
+  life: t_ParticleLife;
+  crossings: UInt32.t;
+  cell: UInt32.t }
+
+type t_String
+
+type t_McError =
+  | Geometry t_String
+  | Tracking t_String
+  | Search t_String
+  | Rng t_String
+  | Compaction t_String
+  | Launch t_String
+  | Estimator t_String
+
+type t_Result_ParticleState_McError = Ok t_ParticleState | Err t_McError
+
+predicate inv_String (_1: t_String)
+
+predicate inv_McError (_1: t_McError)
+
+axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _1
+    = match _1 with
+      | Geometry f0 -> inv_String f0
+      | Tracking f0 -> inv_String f0
+      | Search f0 -> inv_String f0
+      | Rng f0 -> inv_String f0
+      | Compaction f0 -> inv_String f0
+      | Launch f0 -> inv_String f0
+      | Estimator f0 -> inv_String f0
+      end
+
+predicate inv_Result_ParticleState_McError (_1: t_Result_ParticleState_McError)
+
+axiom inv_axiom'0 [@rewrite]:
+  forall _1: t_Result_ParticleState_McError [inv_Result_ParticleState_McError _1]. inv_Result_ParticleState_McError _1
+    = match _1 with
+      | Ok f0 -> true
+      | Err f0 -> inv_McError f0
+      end
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let new [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 177 4 183 30]
+  (position'0: t_Point) (direction'0: t_Direction) (energy'0: Float64.t) (weight'0: Float64.t) (cell'0: UInt32.t)
+  (return (x'0: t_Result_ParticleState_McError)) = (! bb0
+  [ bb0 = {[%#stracking] false} any ]
+  [ & _ret: t_Result_ParticleState_McError = Any.any_l ()
+  | & position'0: t_Point = position'0
+  | & direction'0: t_Direction = direction'0
+  | & energy'0: Float64.t = energy'0
+  | & weight'0: Float64.t = weight'0
+  | & cell'0: UInt32.t = cell'0
+  | & _7: bool = Any.any_l ()
+  | & _9: bool = Any.any_l ()
+  | & _10: Float64.t = Any.any_l ()
+  | & _11: bool = Any.any_l ()
+  | & _13: bool = Any.any_l ()
+  | & _14: Float64.t = Any.any_l ()
+  | & _16: t_McError = Any.any_l ()
+  | & _17: t_String = Any.any_l ()
+  | & _18: string = Any.any_l ()
+  | & _19: string = Any.any_l ()
+  | & _20: t_ParticleState = Any.any_l ()
+  | & _21: t_Point = Any.any_l ()
+  | & _22: t_Direction = Any.any_l ()
+  | & _23: Float64.t = Any.any_l ()
+  | & _24: Float64.t = Any.any_l ()
+  | & _25: t_ParticleLife = Any.any_l ()
+  | & _26: UInt32.t = Any.any_l () ])
+  [ return (result: t_Result_ParticleState_McError) ->
+  {[@stop_split] [@expl:new result type invariant] [%#stracking'0] inv_Result_ParticleState_McError result}
+    (! return {result}) ]

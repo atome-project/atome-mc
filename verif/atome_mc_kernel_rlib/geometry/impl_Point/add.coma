@@ -1,0 +1,32 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 464 4 464 39 *)
+
+(* geometry::Point *)
+
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 465 8 465 59
+
+use creusot.float.Float64
+use creusot.prelude.Any
+
+type t_Point = { x: Float64.t; y: Float64.t; z: Float64.t }
+
+let new (x'0: Float64.t) (y'0: Float64.t) (z'0: Float64.t) (return (x'1: t_Point)) = any
+  [ return (result: t_Point) -> (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let add [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 464 4 464 39]
+  (self: t_Point) (o: t_Point) (return (x'0: t_Point)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_3 <- Float64.add self.x o.x ] s1
+    | s1 = [ &_6 <- Float64.add self.y o.y ] s2
+    | s2 = [ &_9 <- Float64.add self.z o.z ] s3
+    | s3 = new [%#sgeometry] {_3} {_6} {_9} (fun (_x: t_Point) -> [ &_ret <- _x ] s4)
+    | s4 = return {_ret} ] ]
+  [ & _ret: t_Point = Any.any_l ()
+  | & self: t_Point = self
+  | & o: t_Point = o
+  | & _3: Float64.t = Any.any_l ()
+  | & _6: Float64.t = Any.any_l ()
+  | & _9: Float64.t = Any.any_l () ]) [ return (result: t_Point) -> (! return {result}) ]

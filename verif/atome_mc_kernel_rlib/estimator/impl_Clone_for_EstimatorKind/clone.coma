@@ -1,0 +1,17 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 63 16 63 21 *)
+
+(* <estimator::EstimatorKind as std::clone::Clone> *)
+
+use creusot.prelude.Any
+
+type t_EstimatorKind = TrackLength | Collision | SurfaceCurrent
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let clone_EstimatorKind [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 63 16 63 21]
+  (self: t_EstimatorKind) (return (x: t_EstimatorKind)) = (! bb0
+  [ bb0 = s0 [ s0 = [ &_ret <- self ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: t_EstimatorKind = Any.any_l () | & self: t_EstimatorKind = self ])
+  [ return (result: t_EstimatorKind) -> (! return {result}) ]

@@ -1,0 +1,20 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_cell_id": {
+        "tactic": "split_vc",
+        "children": [
+          null,
+          { "prover": "alt-ergo", "time": 0.158 },
+          { "prover": "z3", "time": 0.012 },
+          { "prover": "z3", "time": 0.012 },
+          { "prover": "z3", "time": 0.011 },
+          { "prover": "z3", "time": 0.014 },
+          null
+        ]
+      },
+      "vc_from_u64": { "prover": "alt-ergo", "time": 0.046 }
+    }
+  }
+}

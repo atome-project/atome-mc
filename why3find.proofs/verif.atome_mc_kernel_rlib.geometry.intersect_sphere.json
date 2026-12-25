@@ -1,0 +1,11 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_dot_dir": { "prover": "alt-ergo", "time": 0.041 },
+      "vc_intersect_sphere": null,
+      "vc_norm_squared": { "prover": "alt-ergo", "time": 0.041 },
+      "vc_sub": { "prover": "alt-ergo", "time": 0.046 }
+    }
+  }
+}

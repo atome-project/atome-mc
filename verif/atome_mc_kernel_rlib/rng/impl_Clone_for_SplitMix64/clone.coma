@@ -1,0 +1,59 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 227 16 227 21 *)
+
+(* <rng::SplitMix64 as std::clone::Clone> *)
+
+let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 89 26 89 33
+let%span soption = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 24 18 28 9
+let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 231 4 231 15
+let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 233 4 233 16
+let%span srng'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 235 4 235 22
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+
+type t_Option_u64 = None | Some UInt64.t
+
+type t_SplitMix64 = { origin: UInt64.t; counter: UInt64.t; limit: t_Option_u64 }
+
+let clone_u64 (self: UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:clone ensures] [%#snum] result = self} (! return {result}) ]
+
+type tup2_Option_u64_Option_u64 = { f0: t_Option_u64; f1: t_Option_u64 }
+
+predicate postcondition_clone (self: ()) (args: UInt64.t) (result: UInt64.t) =
+  let self'0 = args in [%#snum] result = self'0
+
+meta "rewrite_def" predicate postcondition_clone
+
+let clone_Option_u64 (self: t_Option_u64) (return (x: t_Option_u64)) = any
+  [ return (result: t_Option_u64) -> {[@stop_split] [@expl:clone ensures] [%#soption] match { f0 = self;
+                                                                                              f1 = result } with
+      | {f0 = None; f1 = None} -> true
+      | {f0 = Some s; f1 = Some r} -> postcondition_clone () s r
+      | _ -> false
+      end}
+    (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let clone_SplitMix64 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 227 16 227 21]
+  (self: t_SplitMix64) (return (x: t_SplitMix64)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_4 <- self.origin ] s1
+    | s1 = clone_u64 [%#srng] {_4} (fun (_x: UInt64.t) -> [ &_2 <- _x ] s2)
+    | s2 = [ &_7 <- self.counter ] s3
+    | s3 = clone_u64 [%#srng'0] {_7} (fun (_x: UInt64.t) -> [ &_5 <- _x ] s4)
+    | s4 = [ &_10 <- self.limit ] s5
+    | s5 = clone_Option_u64 [%#srng'1] {_10} (fun (_x: t_Option_u64) -> [ &_8 <- _x ] s6)
+    | s6 = [ &_ret <- { origin = _2; counter = _5; limit = _8 } ] s7
+    | s7 = return {_ret} ] ]
+  [ & _ret: t_SplitMix64 = Any.any_l ()
+  | & self: t_SplitMix64 = self
+  | & _2: UInt64.t = Any.any_l ()
+  | & _4: UInt64.t = Any.any_l ()
+  | & _5: UInt64.t = Any.any_l ()
+  | & _7: UInt64.t = Any.any_l ()
+  | & _8: t_Option_u64 = Any.any_l ()
+  | & _10: t_Option_u64 = Any.any_l () ]) [ return (result: t_SplitMix64) -> (! return {result}) ]

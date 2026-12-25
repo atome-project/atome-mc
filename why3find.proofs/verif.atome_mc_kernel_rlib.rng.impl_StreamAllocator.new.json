@@ -1,0 +1,10 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_from_String": { "prover": "alt-ergo", "time": 0.02 },
+      "vc_into_ref_str": { "prover": "alt-ergo", "time": 0.018 },
+      "vc_new": { "prover": "alt-ergo", "time": 0.031 }
+    }
+  }
+}

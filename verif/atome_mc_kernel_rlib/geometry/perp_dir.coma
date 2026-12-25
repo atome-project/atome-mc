@@ -1,0 +1,38 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 703 0 703 57 *)
+
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 704 16 704 27
+
+use creusot.float.Float64
+use creusot.prelude.Any
+
+type t_Direction = { u: Float64.t; v: Float64.t; w: Float64.t }
+
+let dot (self: t_Direction) (o: t_Direction) (return (x: Float64.t)) = any
+  [ return (result: Float64.t) -> (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let perp_dir [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 703 0 703 57]
+  (v'0: t_Direction) (axis: t_Direction) (return (x: t_Direction)) = (! bb0
+  [ bb0 = s0
+    [ s0 = dot [%#sgeometry] {v'0} {axis} (fun (_x: Float64.t) -> [ &axial <- _x ] s1)
+    | s1 = [ &_8 <- Float64.mul axial axis.u ] s2
+    | s2 = [ &_6 <- Float64.sub v'0.u _8 ] s3
+    | s3 = [ &_13 <- Float64.mul axial axis.v ] s4
+    | s4 = [ &_11 <- Float64.sub v'0.v _13 ] s5
+    | s5 = [ &_18 <- Float64.mul axial axis.w ] s6
+    | s6 = [ &_16 <- Float64.sub v'0.w _18 ] s7
+    | s7 = [ &_ret <- { u = _6; v = _11; w = _16 } ] s8
+    | s8 = return {_ret} ] ]
+  [ & _ret: t_Direction = Any.any_l ()
+  | & v'0: t_Direction = v'0
+  | & axis: t_Direction = axis
+  | & axial: Float64.t = Any.any_l ()
+  | & _6: Float64.t = Any.any_l ()
+  | & _8: Float64.t = Any.any_l ()
+  | & _11: Float64.t = Any.any_l ()
+  | & _13: Float64.t = Any.any_l ()
+  | & _16: Float64.t = Any.any_l ()
+  | & _18: Float64.t = Any.any_l () ]) [ return (result: t_Direction) -> (! return {result}) ]

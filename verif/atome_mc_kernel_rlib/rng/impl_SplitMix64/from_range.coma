@@ -1,0 +1,363 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 294 4 294 78 *)
+
+(* rng::SplitMix64 *)
+
+let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 428 20 429 89
+let%span snum'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 432 26 432 26
+let%span snum'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 438 26 438 48
+let%span snum'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 438 26 438 48
+let%span soption = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 257 19 257 23
+let%span soption'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 258 18 261 9
+let%span sops = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 720 18 723 9
+let%span sops'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 733 18 736 9
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sconvert = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 100 19 100 61
+let%span sconvert'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 101 18 101 69
+let%span sconvert'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 242 18 242 31
+let%span sconvert'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 94 28 94 32
+let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 295 27 295 28
+let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 296 36 296 74
+let%span srng'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 296 36 296 81
+let%span srng'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 298 8 300 38
+let%span srng'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 298 8 301 87
+let%span srng'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 298 8 301 88
+let%span srng'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 302 63 302 69
+let%span srng'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 302 39 302 70
+let%span srng'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 302 21 302 71
+let%span srng'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 305 21 305 22
+let%span srng'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 294 57 294 78
+let%span srng'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 290 14 293 5
+let%span srng'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 301 40 301 78
+let%span srng'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 301 40 301 85
+let%span srng'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 301 24 301 26
+let%span srng'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 294 4 294 78
+
+use creusot.int.UInt64
+use creusot.prelude.Char
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+type t_StreamRange = { batch: UInt64.t; history: UInt64.t; base: UInt64.t; stride: UInt64.t }
+
+type t_String
+
+predicate precondition_from (self: ()) (args: string) = let s = args in true
+
+meta "rewrite_def" predicate precondition_from
+
+predicate inv_String (_1: t_String)
+
+function view_String (self: t_String) : Seq.seq Char.t
+
+function view_str (self: string) : Seq.seq Char.t
+
+let from_String (s: string) (return (x: t_String)) = any
+  [ return (result: t_String) ->
+  {[@stop_split] [@expl:from_String ensures] ([@stop_split] [@expl:from result type invariant] inv_String result)
+    /\ ([@stop_split] [@expl:from ensures] [%#sconvert'1] view_String result = view_str s)}
+    (! return {result}) ]
+
+predicate postcondition_from (self: ()) (args: string) (result: t_String) =
+  let s = args in inv_String result /\ ([%#sconvert'1] view_String result = view_str s)
+
+meta "rewrite_def" predicate postcondition_from
+
+let into_ref_str (self: string) (return (x: t_String)) =
+{[@stop_split] [@expl:into requires] [%#sconvert] precondition_from () self}
+  any
+  [ return (result: t_String) ->
+  {[@stop_split] [@expl:into_ref_str ensures] ([@stop_split] [@expl:into result type invariant] inv_String result)
+    /\ ([@stop_split] [@expl:into ensures] [%#sconvert'0] postcondition_from () self result)}
+    (! return {result}) ]
+
+type t_McError =
+  | Geometry t_String
+  | Tracking t_String
+  | Search t_String
+  | Rng t_String
+  | Compaction t_String
+  | Launch t_String
+  | Estimator t_String
+
+type t_Option_u64 = None | Some UInt64.t
+
+type t_SplitMix64 = { origin: UInt64.t; counter: UInt64.t; limit: t_Option_u64 }
+
+type t_Result_SplitMix64_McError = Ok t_SplitMix64 | Err t_McError
+
+constant const_MIN: UInt64.t = (0: UInt64.t)
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+let checked_add (self: UInt64.t) (rhs: UInt64.t) (return (x: t_Option_u64)) = any
+  [ return (result: t_Option_u64) ->
+  {[@stop_split] [@expl:checked_add ensures] ([@stop_split] [@expl:checked_add ensures #0] [%#snum] (result = None)
+      = (UInt64.t'int self + UInt64.t'int rhs < UInt64.t'int const_MIN
+      \/ gt_log_Int (UInt64.t'int self + UInt64.t'int rhs) (UInt64.t'int const_MAX)))
+    /\ ([@stop_split] [@expl:checked_add ensures #1] [%#snum'0] forall r: UInt64.t. result = Some r
+      -> UInt64.t'int r = UInt64.t'int self + UInt64.t'int rhs)}
+    (! return {result}) ]
+
+predicate inv_McError (_1: t_McError)
+
+axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _1
+    = match _1 with
+      | Geometry f0 -> inv_String f0
+      | Tracking f0 -> inv_String f0
+      | Search f0 -> inv_String f0
+      | Rng f0 -> inv_String f0
+      | Compaction f0 -> inv_String f0
+      | Launch f0 -> inv_String f0
+      | Estimator f0 -> inv_String f0
+      end
+
+let closure0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 301 24 301 26] [@coma:extspec]
+  (self: ()) (return (x: t_McError)) = bb0
+  [ bb0 = s0
+    [ s0 = [ &_4 <- [%#srng'11] "stream range overflows counter space" ] s1
+    | s1 = into_ref_str [%#srng'12] {_4} (fun (_x: t_String) -> [ &_2 <- _x ] s2)
+    | s2 = [ &_ret <- Rng _2 ] s3
+    | s3 = return {_ret} ] ]
+  [ & _ret: t_McError = Any.any_l () | & _2: t_String = Any.any_l () | & _4: string = Any.any_l () ]
+  [ return (result: t_McError) -> {[@stop_split] [@expl:closure result type invariant] [%#srng'13] inv_McError result}
+    return {result} ]
+
+meta "rewrite_def" predicate closure0'pre
+
+meta "rewrite_def" predicate closure0'post'return
+
+type t_Result_u64_McError = Ok'0 UInt64.t | Err'0 t_McError
+
+predicate precondition_closure0 (self: ()) (args: ()) = [%#srng'13] closure0'pre self
+
+meta "rewrite_def" predicate precondition_closure0
+
+predicate inv_Result_u64_McError (_1: t_Result_u64_McError)
+
+axiom inv_axiom'0 [@rewrite]: forall _1: t_Result_u64_McError [inv_Result_u64_McError _1]. inv_Result_u64_McError _1
+    = match _1 with
+      | Ok'0 f0 -> true
+      | Err'0 f0 -> inv_McError f0
+      end
+
+predicate postcondition_once_closure0 (self: ()) (args: ()) (result: t_McError) =
+  [%#srng'13] closure0'post'return self result
+
+meta "rewrite_def" predicate postcondition_once_closure0
+
+predicate resolve_closure0 [@inline:trivial] (_1: ()) = true
+
+meta "rewrite_def" predicate resolve_closure0
+
+let ok_or_else_u64 (self: t_Option_u64) (err: ()) (return (x: t_Result_u64_McError)) =
+{[@stop_split] [@expl:ok_or_else requires] [%#soption] self = None -> precondition_closure0 err ()}
+  any
+  [ return (result: t_Result_u64_McError) ->
+  {[@stop_split] [@expl:ok_or_else_u64 ensures] ([@stop_split] [@expl:ok_or_else result type invariant] inv_Result_u64_McError result)
+    /\ ([@stop_split] [@expl:ok_or_else ensures] [%#soption'0] match self with
+      | None -> exists r: t_McError. result = Err'0 r /\ postcondition_once_closure0 err () r
+      | Some t -> resolve_closure0 err /\ result = Ok'0 t
+      end)}
+    (! return {result}) ]
+
+type t_Result_never_McError = Ok'1 () | Err'1 t_McError
+
+type t_ControlFlow_Result_never_McError_u64 = Continue UInt64.t | Break t_Result_never_McError
+
+predicate inv_never [@inline:trivial] (_1: ()) = false
+
+meta "rewrite_def" predicate inv_never
+
+predicate inv_Result_never_McError (_1: t_Result_never_McError)
+
+axiom inv_axiom'1 [@rewrite]:
+  forall _1: t_Result_never_McError [inv_Result_never_McError _1]. inv_Result_never_McError _1
+    = match _1 with
+      | Ok'1 f0 -> inv_never f0
+      | Err'1 f0 -> inv_McError f0
+      end
+
+predicate inv_ControlFlow_Result_never_McError_u64 (_1: t_ControlFlow_Result_never_McError_u64)
+
+axiom inv_axiom'2 [@rewrite]:
+  forall _1: t_ControlFlow_Result_never_McError_u64 [inv_ControlFlow_Result_never_McError_u64 _1]. inv_ControlFlow_Result_never_McError_u64 _1
+    = match _1 with
+      | Continue f0 -> true
+      | Break f0 -> inv_Result_never_McError f0
+      end
+
+let branch_Result_u64_McError (self: t_Result_u64_McError) (return (x: t_ControlFlow_Result_never_McError_u64)) =
+{[@stop_split] [@expl:branch 'self' type invariant] inv_Result_u64_McError self}
+  any
+  [ return (result: t_ControlFlow_Result_never_McError_u64) ->
+  {[@stop_split] [@expl:branch_Result_u64_McError ensures] ([@stop_split] [@expl:branch result type invariant] inv_ControlFlow_Result_never_McError_u64 result)
+    /\ ([@stop_split] [@expl:branch ensures] [%#sops] match self with
+      | Ok'0 v -> result = Continue v
+      | Err'0 e -> result = Break (Err'1 e)
+      end)}
+    (! return {result}) ]
+
+let elim_Break (_x: t_ControlFlow_Result_never_McError_u64) (return (f0: t_Result_never_McError)) = any
+  [ _k (f0: t_Result_never_McError) -> {Break f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Break] match _x with
+      | Break _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+predicate inv_Result_SplitMix64_McError (_1: t_Result_SplitMix64_McError)
+
+axiom inv_axiom'3 [@rewrite]:
+  forall _1: t_Result_SplitMix64_McError [inv_Result_SplitMix64_McError _1]. inv_Result_SplitMix64_McError _1
+    = match _1 with
+      | Ok f0 -> true
+      | Err f0 -> inv_McError f0
+      end
+
+type tup2_Result_SplitMix64_McError_Result_never_McError = {
+  f0: t_Result_SplitMix64_McError;
+  f1: t_Result_never_McError }
+
+predicate postcondition_from'0 (self: ()) (args: t_McError) (result: t_McError) =
+  let t = args in inv_McError result /\ ([%#sconvert'2] result = t)
+
+meta "rewrite_def" predicate postcondition_from'0
+
+let from_McError (t: t_McError) (return (x: t_McError)) = {[@stop_split] [@expl:from 't' type invariant] inv_McError t}
+  any
+  [ return (result: t_McError) ->
+  {[@stop_split] [@expl:from_McError ensures] ([@stop_split] [@expl:from result type invariant] inv_McError result)
+    /\ ([@stop_split] [@expl:from ensures] [%#sconvert'2] result = t)}
+    (! return {result}) ]
+
+let from_residual_Result_SplitMix64_McError (residual: t_Result_never_McError)
+  (return (x: t_Result_SplitMix64_McError)) =
+{[@stop_split] [@expl:from_residual 'residual' type invariant] inv_Result_never_McError residual}
+  any
+  [ return (result: t_Result_SplitMix64_McError) ->
+  {[@stop_split] [@expl:from_residual_Result_SplitMix64_McError ensures] ([@stop_split] [@expl:from_residual result type invariant] inv_Result_SplitMix64_McError result)
+    /\ ([@stop_split] [@expl:from_residual ensures] [%#sops'0] match { f0 = result; f1 = residual } with
+      | {f0 = Err result'0; f1 = Err'1 residual'0} -> postcondition_from'0 () residual'0 result'0
+      | _ -> false
+      end)}
+    (! return {result}) ]
+
+predicate resolve_String (_1: t_String)
+
+predicate resolve_McError (_1: t_McError)
+
+axiom resolve_axiom [@rewrite]: forall _1: t_McError [resolve_McError _1]. resolve_McError _1
+    = match _1 with
+      | Geometry x0 -> resolve_String x0
+      | Tracking x0 -> resolve_String x0
+      | Search x0 -> resolve_String x0
+      | Rng x0 -> resolve_String x0
+      | Compaction x0 -> resolve_String x0
+      | Launch x0 -> resolve_String x0
+      | Estimator x0 -> resolve_String x0
+      end
+
+predicate resolve_Result_never_McError (_1: t_Result_never_McError)
+
+axiom resolve_axiom'0 [@rewrite]:
+  forall _1: t_Result_never_McError [resolve_Result_never_McError _1]. resolve_Result_never_McError _1
+    = match _1 with
+      | Ok'1 x0 -> true
+      | Err'1 x0 -> resolve_McError x0
+      end
+
+predicate resolve_ControlFlow_Result_never_McError_u64 (_1: t_ControlFlow_Result_never_McError_u64)
+
+axiom resolve_axiom'1 [@rewrite]:
+  forall _1: t_ControlFlow_Result_never_McError_u64 [resolve_ControlFlow_Result_never_McError_u64 _1]. resolve_ControlFlow_Result_never_McError_u64 _1
+    = match _1 with
+      | Continue x0 -> true
+      | Break x0 -> resolve_Result_never_McError x0
+      end
+
+let elim_Continue (_x: t_ControlFlow_Result_never_McError_u64) (return (f0'0: UInt64.t)) = any
+  [ _k (f0'0: UInt64.t) -> {Continue f0'0 = _x} (! return {f0'0})
+  | _chk -> (! {[@expl:elim Continue] match _x with
+      | Continue _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+constant const_GOLDEN: UInt64.t = [%#srng'14] (11400714819323198485: UInt64.t)
+
+let wrapping_mul (self: UInt64.t) (rhs: UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:wrapping_mul ensures] [%#snum'1] result = UInt64.mul self rhs}
+    (! return {result}) ]
+
+let wrapping_add (self: UInt64.t) (rhs: UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:wrapping_add ensures] [%#snum'2] result = UInt64.add self rhs}
+    (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let from_range [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 294 4 294 78]
+  (seed: UInt64.t) (range: t_StreamRange) (return (x: t_Result_SplitMix64_McError)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_5 <- range.stride = ([%#srng] (0: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_5 = false} (! bb5) | br1 -> {_5} (! bb1) ] ]
+  | bb1 = s0
+    [ s0 = [ &_11 <- [%#srng'0] "stream range stride must be positive" ] s1
+    | s1 = into_ref_str [%#srng'1] {_11} (fun (_x: t_String) -> [ &_9 <- _x ] s2)
+    | s2 = [ &_8 <- Rng _9 ] s3
+    | s3 = [ &_ret <- Err _8 ] s4
+    | s4 = return {_ret} ]
+  | bb5 = s0
+    [ s0 = checked_add [%#srng'2] {range.base} {range.stride} (fun (_x: t_Option_u64) -> [ &_15 <- _x ] s1)
+    | s1 = [ &_18 <- () ] s2
+    | s2 = ok_or_else_u64 [%#srng'3] {_15} {_18} (fun (_x: t_Result_u64_McError) -> [ &_14 <- _x ] s3)
+    | s3 = branch_Result_u64_McError [%#srng'4] {_14}
+        (fun (_x: t_ControlFlow_Result_never_McError_u64) -> [ &_13 <- _x ] s4)
+    | s4 = any
+      [ br0 (x0: UInt64.t) -> {_13 = Continue x0} (! bb11)
+      | br1 (x0: t_Result_never_McError) -> {_13 = Break x0} (! bb12) ] ]
+  | bb12 = s0
+    [ s0 = elim_Break {_13} (fun (r0: t_Result_never_McError) -> [ &residual <- r0 ] s1)
+    | s1 = from_residual_Result_SplitMix64_McError [%#srng'4] {residual}
+        (fun (_x: t_Result_SplitMix64_McError) -> [ &_ret <- _x ] s2)
+    | s2 = return {_ret} ]
+  | bb11 = s0
+    [ s0 = s1 [ _ck -> (! {[@expl:type invariant] inv_ControlFlow_Result_never_McError_u64 _13} any) ]
+    | s1 = -{resolve_ControlFlow_Result_never_McError_u64 _13}- s2
+    | s2 = elim_Continue {_13} (fun (r0: UInt64.t) -> [ &val' <- r0 ] s3)
+    | s3 = wrapping_mul [%#srng'6] {range.base} {[%#srng'5] const_GOLDEN} (fun (_x: UInt64.t) -> [ &_26 <- _x ] s4)
+    | s4 = wrapping_add [%#srng'7] {seed} {_26} (fun (_x: UInt64.t) -> [ &origin'0 <- _x ] s5)
+    | s5 = [ &_30 <- Some (range.stride) ] s6
+    | s6 = [ &_28 <- { origin = origin'0; counter = ([%#srng'8] (0: UInt64.t)); limit = _30 } ] s7
+    | s7 = [ &_ret <- Ok _28 ] s8
+    | s8 = return {_ret} ] ]
+  [ & _ret: t_Result_SplitMix64_McError = Any.any_l ()
+  | & seed: UInt64.t = seed
+  | & range: t_StreamRange = range
+  | & _5: bool = Any.any_l ()
+  | & _8: t_McError = Any.any_l ()
+  | & _9: t_String = Any.any_l ()
+  | & _11: string = Any.any_l ()
+  | & _13: t_ControlFlow_Result_never_McError_u64 = Any.any_l ()
+  | & _14: t_Result_u64_McError = Any.any_l ()
+  | & _15: t_Option_u64 = Any.any_l ()
+  | & _18: () = Any.any_l ()
+  | & residual: t_Result_never_McError = Any.any_l ()
+  | & val': UInt64.t = Any.any_l ()
+  | & origin'0: UInt64.t = Any.any_l ()
+  | & _26: UInt64.t = Any.any_l ()
+  | & _28: t_SplitMix64 = Any.any_l ()
+  | & _30: t_Option_u64 = Any.any_l () ])
+  [ return (result: t_Result_SplitMix64_McError) ->
+  {[@stop_split] [@expl:from_range ensures] ([@stop_split] [@expl:from_range result type invariant] [%#srng'9] inv_Result_SplitMix64_McError result)
+    /\ ([@stop_split] [@expl:from_range ensures] [%#srng'10] match result with
+      | Ok stream -> stream.counter = (0: UInt64.t)
+      | Err _ -> true
+      end)}
+    (! return {result}) ]

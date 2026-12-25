@@ -1,0 +1,66 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 63 9 63 14 *)
+
+(* <estimator::EstimatorKind as std::fmt::Debug> *)
+
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 98 20 98 44
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 63 9 63 14
+
+use creusot.prelude.MutBorrow
+use creusot.prelude.Any
+
+type t_EstimatorKind = TrackLength | Collision | SurfaceCurrent
+
+type t_Formatter
+
+predicate inv_Formatter (_1: t_Formatter)
+
+type t_Result_unit_Error = Ok () | Err ()
+
+predicate invariant_refmut_Formatter [@inline:trivial] (self: MutBorrow.t t_Formatter) =
+  [%#sinvariant] inv_Formatter self.current /\ inv_Formatter self.final
+
+meta "rewrite_def" predicate invariant_refmut_Formatter
+
+predicate inv_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatter) = invariant_refmut_Formatter _1
+
+meta "rewrite_def" predicate inv_refmut_Formatter
+
+let write_str (self: MutBorrow.t t_Formatter) (data: string) (return (x: t_Result_unit_Error)) =
+{[@stop_split] [@expl:write_str 'self' type invariant] inv_refmut_Formatter self}
+  any [ return (result: t_Result_unit_Error) -> (! return {result}) ]
+
+predicate resolve_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatter) = _1.final = _1.current
+
+meta "rewrite_def" predicate resolve_refmut_Formatter
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let fmt_EstimatorKind [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 63 9 63 14]
+  (self: t_EstimatorKind) (f: MutBorrow.t t_Formatter) (return (x: t_Result_unit_Error)) =
+{[@stop_split] [@expl:fmt 'f' type invariant] [%#sestimator] inv_refmut_Formatter f}
+  (! bb0
+  [ bb0 = any
+    [ br0 -> {self = TrackLength} (! bb6) | br1 -> {self = Collision} (! bb5) | br2 -> {self = SurfaceCurrent} (! bb4) ]
+  | bb4 = s0 [ s0 = [ &_8 <- [%#sestimator] "SurfaceCurrent" ] s1 | s1 = [ &_4 <- _8 ] s2 | s2 = bb7 ]
+  | bb5 = s0 [ s0 = [ &_7 <- [%#sestimator] "Collision" ] s1 | s1 = [ &_4 <- _7 ] s2 | s2 = bb7 ]
+  | bb6 = s0 [ s0 = [ &_6 <- [%#sestimator] "TrackLength" ] s1 | s1 = [ &_4 <- _6 ] s2 | s2 = bb7 ]
+  | bb7 = s0
+    [ s0 = MutBorrow.borrow_final <t_Formatter> {f.current} {MutBorrow.get_id f}
+        (fun (_bor: MutBorrow.t t_Formatter) ->
+          [ &_3 <- _bor ] -{inv_Formatter _bor.final}-
+          [ &f <- { f with current = _bor.final } ] s1)
+      [ _ck -> (! {[@expl:type invariant] inv_Formatter f.current} any) ]
+    | s1 = write_str [%#sestimator] {_3} {_4} (fun (_x: t_Result_unit_Error) -> [ &_ret <- _x ] s2)
+    | s2 = s3 [ _ck -> (! {[@expl:type invariant] inv_refmut_Formatter f} any) ]
+    | s3 = -{resolve_refmut_Formatter f}- s4
+    | s4 = return {_ret} ] ]
+  [ & _ret: t_Result_unit_Error = Any.any_l ()
+  | & self: t_EstimatorKind = self
+  | & f: MutBorrow.t t_Formatter = f
+  | & _3: MutBorrow.t t_Formatter = Any.any_l ()
+  | & _4: string = Any.any_l ()
+  | & _6: string = Any.any_l ()
+  | & _7: string = Any.any_l ()
+  | & _8: string = Any.any_l () ]) [ return (result: t_Result_unit_Error) -> (! return {result}) ]

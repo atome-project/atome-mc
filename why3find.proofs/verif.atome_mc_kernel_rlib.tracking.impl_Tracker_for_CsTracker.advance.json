@@ -1,0 +1,18 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_advance_CsTracker": { "prover": "z3", "time": 0.065 },
+      "vc_clone_Direction": { "prover": "alt-ergo", "time": 0.045 },
+      "vc_clone_Point": { "prover": "alt-ergo", "time": 0.047 },
+      "vc_cross_surface_CsTracker": { "prover": "alt-ergo", "time": 0.05 },
+      "vc_distance_to_boundary_CsTracker": {
+        "prover": "alt-ergo",
+        "time": 0.05
+      },
+      "vc_elim_Some": { "prover": "alt-ergo", "time": 0.048 },
+      "vc_from_String": { "prover": "alt-ergo", "time": 0.048 },
+      "vc_into_ref_str": { "prover": "alt-ergo", "time": 0.042 }
+    }
+  }
+}

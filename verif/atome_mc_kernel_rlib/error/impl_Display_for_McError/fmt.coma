@@ -1,0 +1,225 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/error.rs" 49 4 49 60 *)
+
+(* <error::McError as std::fmt::Display> *)
+
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span sinvariant'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 98 20 98 44
+let%span serror = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/error.rs" 57 64 57 69
+let%span serror'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/error.rs" 56 58 56 63
+let%span serror'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/error.rs" 55 66 55 71
+let%span serror'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/error.rs" 54 52 54 57
+let%span serror'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/error.rs" 53 58 53 63
+let%span serror'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/error.rs" 52 62 52 67
+let%span serror'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/error.rs" 51 62 51 67
+let%span serror'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/error.rs" 49 12 49 16
+let%span serror'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/error.rs" 49 18 49 19
+
+use creusot.prelude.Any
+use creusot.prelude.MutBorrow
+use creusot.slice.Slice64
+use creusot.int.UInt8
+
+type t_String
+
+type t_McError =
+  | Geometry t_String
+  | Tracking t_String
+  | Search t_String
+  | Rng t_String
+  | Compaction t_String
+  | Launch t_String
+  | Estimator t_String
+
+let elim_Estimator (_x: t_McError) (return (f0: t_String)) = any
+  [ _k (f0: t_String) -> {Estimator f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Estimator] match _x with
+      | Estimator _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let elim_Launch (_x: t_McError) (return (f0: t_String)) = any
+  [ _k (f0: t_String) -> {Launch f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Launch] match _x with
+      | Launch _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let elim_Compaction (_x: t_McError) (return (f0: t_String)) = any
+  [ _k (f0: t_String) -> {Compaction f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Compaction] match _x with
+      | Compaction _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let elim_Rng (_x: t_McError) (return (f0: t_String)) = any
+  [ _k (f0: t_String) -> {Rng f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Rng] match _x with
+      | Rng _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let elim_Search (_x: t_McError) (return (f0: t_String)) = any
+  [ _k (f0: t_String) -> {Search f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Search] match _x with
+      | Search _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let elim_Tracking (_x: t_McError) (return (f0: t_String)) = any
+  [ _k (f0: t_String) -> {Tracking f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Tracking] match _x with
+      | Tracking _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let elim_Geometry (_x: t_McError) (return (f0: t_String)) = any
+  [ _k (f0: t_String) -> {Geometry f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Geometry] match _x with
+      | Geometry _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+type t_Result_unit_Error = Ok () | Err ()
+
+type t_Formatter
+
+type t_Argument
+
+predicate inv_String (_1: t_String)
+
+predicate inv_McError (_1: t_McError)
+
+axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _1
+    = match _1 with
+      | Geometry f0 -> inv_String f0
+      | Tracking f0 -> inv_String f0
+      | Search f0 -> inv_String f0
+      | Rng f0 -> inv_String f0
+      | Compaction f0 -> inv_String f0
+      | Launch f0 -> inv_String f0
+      | Estimator f0 -> inv_String f0
+      end
+
+predicate invariant_ref_McError [@inline:trivial] (self: t_McError) = [%#sinvariant] inv_McError self
+
+meta "rewrite_def" predicate invariant_ref_McError
+
+predicate inv_ref_McError [@inline:trivial] (_1: t_McError) = invariant_ref_McError _1
+
+meta "rewrite_def" predicate inv_ref_McError
+
+predicate inv_Formatter (_1: t_Formatter)
+
+predicate invariant_refmut_Formatter [@inline:trivial] (self: MutBorrow.t t_Formatter) =
+  [%#sinvariant'0] inv_Formatter self.current /\ inv_Formatter self.final
+
+meta "rewrite_def" predicate invariant_refmut_Formatter
+
+predicate inv_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatter) = invariant_refmut_Formatter _1
+
+meta "rewrite_def" predicate inv_refmut_Formatter
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let fmt_McError [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/error.rs" 49 4 49 60]
+  (self: t_McError) (f: MutBorrow.t t_Formatter) (return (x: t_Result_unit_Error)) =
+{[@stop_split] [@expl:fmt_McError requires] ([@stop_split] [@expl:fmt 'self' type invariant] [%#serror'6] inv_ref_McError self)
+  /\ ([@stop_split] [@expl:fmt 'f' type invariant] [%#serror'7] inv_refmut_Formatter f)}
+  (! bb0
+  [ bb0 = any
+    [ br0 (x0: t_String) -> {self = Geometry x0} (! bb14)
+    | br1 (x0: t_String) -> {self = Tracking x0} (! bb13)
+    | br2 (x0: t_String) -> {self = Search x0} (! bb12)
+    | br3 (x0: t_String) -> {self = Rng x0} (! bb11)
+    | br4 (x0: t_String) -> {self = Compaction x0} (! bb10)
+    | br5 (x0: t_String) -> {self = Launch x0} (! bb9)
+    | br6 (x0: t_String) -> {self = Estimator x0} (! bb8) ]
+  | bb8 = s0
+    [ s0 = elim_Estimator {self} (fun (r0: t_String) -> [ &msg'5 <- r0 ] s1)
+    | s1 = [ &args'11 <- msg'5 ] s2
+    | s2 = {[%#serror] false} any ]
+  | bb9 = s0
+    [ s0 = elim_Launch {self} (fun (r0: t_String) -> [ &msg'4 <- r0 ] s1)
+    | s1 = [ &args'9 <- msg'4 ] s2
+    | s2 = {[%#serror'0] false} any ]
+  | bb10 = s0
+    [ s0 = elim_Compaction {self} (fun (r0: t_String) -> [ &msg'3 <- r0 ] s1)
+    | s1 = [ &args'7 <- msg'3 ] s2
+    | s2 = {[%#serror'1] false} any ]
+  | bb11 = s0
+    [ s0 = elim_Rng {self} (fun (r0: t_String) -> [ &msg'2 <- r0 ] s1)
+    | s1 = [ &args'5 <- msg'2 ] s2
+    | s2 = {[%#serror'2] false} any ]
+  | bb12 = s0
+    [ s0 = elim_Search {self} (fun (r0: t_String) -> [ &msg'1 <- r0 ] s1)
+    | s1 = [ &args'3 <- msg'1 ] s2
+    | s2 = {[%#serror'3] false} any ]
+  | bb13 = s0
+    [ s0 = elim_Tracking {self} (fun (r0: t_String) -> [ &msg'0 <- r0 ] s1)
+    | s1 = [ &args'1 <- msg'0 ] s2
+    | s2 = {[%#serror'4] false} any ]
+  | bb14 = s0
+    [ s0 = elim_Geometry {self} (fun (r0: t_String) -> [ &msg <- r0 ] s1)
+    | s1 = [ &args <- msg ] s2
+    | s2 = {[%#serror'5] false} any ] ]
+  [ & _ret: t_Result_unit_Error = Any.any_l ()
+  | & self: t_McError = self
+  | & f: MutBorrow.t t_Formatter = f
+  | & msg: t_String = Any.any_l ()
+  | & _5: MutBorrow.t t_Formatter = Any.any_l ()
+  | & args: t_String = Any.any_l ()
+  | & args'0: Slice64.array t_Argument = Any.any_l ()
+  | & _10: t_Argument = Any.any_l ()
+  | & _13: Slice64.array UInt8.t = Any.any_l ()
+  | & _15: Slice64.array t_Argument = Any.any_l ()
+  | & msg'0: t_String = Any.any_l ()
+  | & _17: MutBorrow.t t_Formatter = Any.any_l ()
+  | & args'1: t_String = Any.any_l ()
+  | & args'2: Slice64.array t_Argument = Any.any_l ()
+  | & _22: t_Argument = Any.any_l ()
+  | & _25: Slice64.array UInt8.t = Any.any_l ()
+  | & _27: Slice64.array t_Argument = Any.any_l ()
+  | & msg'1: t_String = Any.any_l ()
+  | & _29: MutBorrow.t t_Formatter = Any.any_l ()
+  | & args'3: t_String = Any.any_l ()
+  | & args'4: Slice64.array t_Argument = Any.any_l ()
+  | & _34: t_Argument = Any.any_l ()
+  | & _37: Slice64.array UInt8.t = Any.any_l ()
+  | & _39: Slice64.array t_Argument = Any.any_l ()
+  | & msg'2: t_String = Any.any_l ()
+  | & _41: MutBorrow.t t_Formatter = Any.any_l ()
+  | & args'5: t_String = Any.any_l ()
+  | & args'6: Slice64.array t_Argument = Any.any_l ()
+  | & _46: t_Argument = Any.any_l ()
+  | & _49: Slice64.array UInt8.t = Any.any_l ()
+  | & _51: Slice64.array t_Argument = Any.any_l ()
+  | & msg'3: t_String = Any.any_l ()
+  | & _53: MutBorrow.t t_Formatter = Any.any_l ()
+  | & args'7: t_String = Any.any_l ()
+  | & args'8: Slice64.array t_Argument = Any.any_l ()
+  | & _58: t_Argument = Any.any_l ()
+  | & _61: Slice64.array UInt8.t = Any.any_l ()
+  | & _63: Slice64.array t_Argument = Any.any_l ()
+  | & msg'4: t_String = Any.any_l ()
+  | & _65: MutBorrow.t t_Formatter = Any.any_l ()
+  | & args'9: t_String = Any.any_l ()
+  | & args'10: Slice64.array t_Argument = Any.any_l ()
+  | & _70: t_Argument = Any.any_l ()
+  | & _73: Slice64.array UInt8.t = Any.any_l ()
+  | & _75: Slice64.array t_Argument = Any.any_l ()
+  | & msg'5: t_String = Any.any_l ()
+  | & _77: MutBorrow.t t_Formatter = Any.any_l ()
+  | & args'11: t_String = Any.any_l ()
+  | & args'12: Slice64.array t_Argument = Any.any_l ()
+  | & _82: t_Argument = Any.any_l ()
+  | & _85: Slice64.array UInt8.t = Any.any_l ()
+  | & _87: Slice64.array t_Argument = Any.any_l () ]) [ return (result: t_Result_unit_Error) -> (! return {result}) ]

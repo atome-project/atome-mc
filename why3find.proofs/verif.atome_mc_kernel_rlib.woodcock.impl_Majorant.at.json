@@ -1,0 +1,10 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_at'": null,
+      "vc_bracket_GridSearch": { "prover": "alt-ergo", "time": 0.05 },
+      "vc_deref_Vec_f64_Global": { "prover": "alt-ergo", "time": 0.048 }
+    }
+  }
+}

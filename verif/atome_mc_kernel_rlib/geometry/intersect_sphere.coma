@@ -1,0 +1,73 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 663 0 663 84 *)
+
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 664 13 664 39
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 665 12 665 27
+let%span sgeometry'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 666 12 666 29
+let%span sgeometry'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 668 14 668 17
+let%span sgeometry'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 671 15 671 26
+
+use creusot.float.Float64
+use creusot.prelude.Any
+
+type t_Point = { x: Float64.t; y: Float64.t; z: Float64.t }
+
+type t_Sphere = { center: t_Point; radius: Float64.t }
+
+let sub (self: t_Point) (o: t_Point) (return (x'0: t_Point)) = any [ return (result: t_Point) -> (! return {result}) ]
+
+type t_Direction = { u: Float64.t; v: Float64.t; w: Float64.t }
+
+let dot_dir (self: t_Point) (d: t_Direction) (return (x'0: Float64.t)) = any
+  [ return (result: Float64.t) -> (! return {result}) ]
+
+let norm_squared (self: t_Point) (return (x'0: Float64.t)) = any [ return (result: Float64.t) -> (! return {result}) ]
+
+type t_Option_f64 = None | Some Float64.t
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let intersect_sphere [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 663 0 663 84]
+  (sphere: t_Sphere) (origin: t_Point) (dir: t_Direction) (return (x'0: t_Option_f64)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_7 <- sphere.center ] s1
+    | s1 = sub [%#sgeometry] {origin} {_7} (fun (_x: t_Point) -> [ &oc <- _x ] s2)
+    | s2 = dot_dir [%#sgeometry'0] {oc} {dir} (fun (_x: Float64.t) -> [ &b <- _x ] s3)
+    | s3 = norm_squared [%#sgeometry'1] {oc} (fun (_x: Float64.t) -> [ &_12 <- _x ] s4)
+    | s4 = [ &_14 <- Float64.mul sphere.radius sphere.radius ] s5
+    | s5 = [ &c <- Float64.sub _12 _14 ] s6
+    | s6 = [ &_18 <- Float64.mul b b ] s7
+    | s7 = [ &disc <- Float64.sub _18 c ] s8
+    | s8 = [ &_23 <- Float64.lt disc ([%#sgeometry'2] (0.0: Float64.t)) ] s9
+    | s9 = any [ br0 -> {_23 = false} (! bb5) | br1 -> {_23} (! bb4) ] ]
+  | bb4 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb5 = {[%#sgeometry'3] false} any ]
+  [ & _ret: t_Option_f64 = Any.any_l ()
+  | & sphere: t_Sphere = sphere
+  | & origin: t_Point = origin
+  | & dir: t_Direction = dir
+  | & oc: t_Point = Any.any_l ()
+  | & _7: t_Point = Any.any_l ()
+  | & b: Float64.t = Any.any_l ()
+  | & c: Float64.t = Any.any_l ()
+  | & _12: Float64.t = Any.any_l ()
+  | & _14: Float64.t = Any.any_l ()
+  | & disc: Float64.t = Any.any_l ()
+  | & _18: Float64.t = Any.any_l ()
+  | & _23: bool = Any.any_l ()
+  | & root: Float64.t = Any.any_l ()
+  | & near: Float64.t = Any.any_l ()
+  | & _29: Float64.t = Any.any_l ()
+  | & _30: Float64.t = Any.any_l ()
+  | & _31: Float64.t = Any.any_l ()
+  | & _33: bool = Any.any_l ()
+  | & _34: Float64.t = Any.any_l ()
+  | & _36: Float64.t = Any.any_l ()
+  | & far: Float64.t = Any.any_l ()
+  | & _38: Float64.t = Any.any_l ()
+  | & _39: Float64.t = Any.any_l ()
+  | & _40: Float64.t = Any.any_l ()
+  | & _41: bool = Any.any_l ()
+  | & _42: Float64.t = Any.any_l ()
+  | & _43: Float64.t = Any.any_l () ]) [ return (result: t_Option_f64) -> (! return {result}) ]

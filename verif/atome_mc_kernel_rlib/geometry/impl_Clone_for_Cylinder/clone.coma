@@ -1,0 +1,64 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 119 44 119 61 *)
+
+(* <geometry::Cylinder as std::clone::Clone> *)
+
+let%span soption = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 24 18 28 9
+let%span sclone = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/clone.rs" 42 29 42 33
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 122 4 122 19
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 124 4 124 15
+let%span sgeometry'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 126 4 126 28
+
+use creusot.float.Float64
+use creusot.prelude.Any
+
+type t_Direction = { u: Float64.t; v: Float64.t; w: Float64.t }
+
+type t_Option_f64 = None | Some Float64.t
+
+type t_Cylinder = { axis: t_Direction; radius: Float64.t; half_height: t_Option_f64 }
+
+let clone_Direction (self: t_Direction) (return (x: t_Direction)) = any
+  [ return (result: t_Direction) -> (! return {result}) ]
+
+let clone_f64 (self: Float64.t) (return (x: Float64.t)) = any
+  [ return (result: Float64.t) -> {[@stop_split] [@expl:clone ensures] [%#sclone] result = self} (! return {result}) ]
+
+type tup2_Option_f64_Option_f64 = { f0: t_Option_f64; f1: t_Option_f64 }
+
+predicate postcondition_clone (self: ()) (args: Float64.t) (result: Float64.t) =
+  let self'0 = args in [%#sclone] result = self'0
+
+meta "rewrite_def" predicate postcondition_clone
+
+let clone_Option_f64 (self: t_Option_f64) (return (x: t_Option_f64)) = any
+  [ return (result: t_Option_f64) -> {[@stop_split] [@expl:clone ensures] [%#soption] match { f0 = self;
+                                                                                              f1 = result } with
+      | {f0 = None; f1 = None} -> true
+      | {f0 = Some s; f1 = Some r} -> postcondition_clone () s r
+      | _ -> false
+      end}
+    (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let clone_Cylinder [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 119 44 119 61]
+  (self: t_Cylinder) (return (x: t_Cylinder)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_4 <- self.axis ] s1
+    | s1 = clone_Direction [%#sgeometry] {_4} (fun (_x: t_Direction) -> [ &_2 <- _x ] s2)
+    | s2 = [ &_7 <- self.radius ] s3
+    | s3 = clone_f64 [%#sgeometry'0] {_7} (fun (_x: Float64.t) -> [ &_5 <- _x ] s4)
+    | s4 = [ &_10 <- self.half_height ] s5
+    | s5 = clone_Option_f64 [%#sgeometry'1] {_10} (fun (_x: t_Option_f64) -> [ &_8 <- _x ] s6)
+    | s6 = [ &_ret <- { axis = _2; radius = _5; half_height = _8 } ] s7
+    | s7 = return {_ret} ] ]
+  [ & _ret: t_Cylinder = Any.any_l ()
+  | & self: t_Cylinder = self
+  | & _2: t_Direction = Any.any_l ()
+  | & _4: t_Direction = Any.any_l ()
+  | & _5: Float64.t = Any.any_l ()
+  | & _7: Float64.t = Any.any_l ()
+  | & _8: t_Option_f64 = Any.any_l ()
+  | & _10: t_Option_f64 = Any.any_l () ]) [ return (result: t_Cylinder) -> (! return {result}) ]

@@ -1,0 +1,45 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 41 44 41 61 *)
+
+(* <search::Bracket as std::clone::Clone> *)
+
+let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 89 26 89 33
+let%span sclone = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/clone.rs" 42 29 42 33
+let%span ssearch = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 44 4 44 17
+let%span ssearch'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 46 4 46 17
+let%span ssearch'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 48 4 48 14
+
+use creusot.int.UInt64
+use creusot.float.Float64
+use creusot.prelude.Any
+
+type t_Bracket = { lo: UInt64.t; hi: UInt64.t; t: Float64.t }
+
+let clone_usize (self: UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:clone ensures] [%#snum] result = self} (! return {result}) ]
+
+let clone_f64 (self: Float64.t) (return (x: Float64.t)) = any
+  [ return (result: Float64.t) -> {[@stop_split] [@expl:clone ensures] [%#sclone] result = self} (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let clone_Bracket [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 41 44 41 61]
+  (self: t_Bracket) (return (x: t_Bracket)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_4 <- self.lo ] s1
+    | s1 = clone_usize [%#ssearch] {_4} (fun (_x: UInt64.t) -> [ &_2 <- _x ] s2)
+    | s2 = [ &_7 <- self.hi ] s3
+    | s3 = clone_usize [%#ssearch'0] {_7} (fun (_x: UInt64.t) -> [ &_5 <- _x ] s4)
+    | s4 = [ &_10 <- self.t ] s5
+    | s5 = clone_f64 [%#ssearch'1] {_10} (fun (_x: Float64.t) -> [ &_8 <- _x ] s6)
+    | s6 = [ &_ret <- { lo = _2; hi = _5; t = _8 } ] s7
+    | s7 = return {_ret} ] ]
+  [ & _ret: t_Bracket = Any.any_l ()
+  | & self: t_Bracket = self
+  | & _2: UInt64.t = Any.any_l ()
+  | & _4: UInt64.t = Any.any_l ()
+  | & _5: UInt64.t = Any.any_l ()
+  | & _7: UInt64.t = Any.any_l ()
+  | & _8: Float64.t = Any.any_l ()
+  | & _10: Float64.t = Any.any_l () ]) [ return (result: t_Bracket) -> (! return {result}) ]

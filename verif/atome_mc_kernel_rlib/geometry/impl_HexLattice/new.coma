@@ -1,0 +1,93 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 237 4 237 63 *)
+
+(* geometry::HexLattice *)
+
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 238 12 238 29
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 237 42 237 63
+
+use creusot.float.Float64
+use creusot.int.UInt32
+use creusot.prelude.Any
+use creusot.slice.Slice64
+use creusot.int.UInt8
+
+type t_HexLattice = { pitch: Float64.t; rings: UInt32.t }
+
+type t_String
+
+type t_McError =
+  | Geometry t_String
+  | Tracking t_String
+  | Search t_String
+  | Rng t_String
+  | Compaction t_String
+  | Launch t_String
+  | Estimator t_String
+
+type t_Result_HexLattice_McError = Ok t_HexLattice | Err t_McError
+
+type tup2_ref_u32_ref_u32 = { f0: UInt32.t; f1: UInt32.t }
+
+type t_Argument
+
+predicate inv_String (_1: t_String)
+
+predicate inv_McError (_1: t_McError)
+
+axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _1
+    = match _1 with
+      | Geometry f0'0 -> inv_String f0'0
+      | Tracking f0'0 -> inv_String f0'0
+      | Search f0'0 -> inv_String f0'0
+      | Rng f0'0 -> inv_String f0'0
+      | Compaction f0'0 -> inv_String f0'0
+      | Launch f0'0 -> inv_String f0'0
+      | Estimator f0'0 -> inv_String f0'0
+      end
+
+predicate inv_Result_HexLattice_McError (_1: t_Result_HexLattice_McError)
+
+axiom inv_axiom'0 [@rewrite]:
+  forall _1: t_Result_HexLattice_McError [inv_Result_HexLattice_McError _1]. inv_Result_HexLattice_McError _1
+    = match _1 with
+      | Ok f0'0 -> true
+      | Err f0'0 -> inv_McError f0'0
+      end
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let new [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 237 4 237 63]
+  (pitch'0: Float64.t) (rings'0: UInt32.t) (return (x: t_Result_HexLattice_McError)) = (! bb0
+  [ bb0 = {[%#sgeometry] false} any ]
+  [ & _ret: t_Result_HexLattice_McError = Any.any_l ()
+  | & pitch'0: Float64.t = pitch'0
+  | & rings'0: UInt32.t = rings'0
+  | & _4: bool = Any.any_l ()
+  | & _6: bool = Any.any_l ()
+  | & _7: Float64.t = Any.any_l ()
+  | & _9: t_McError = Any.any_l ()
+  | & _10: t_String = Any.any_l ()
+  | & _11: string = Any.any_l ()
+  | & _12: string = Any.any_l ()
+  | & _14: bool = Any.any_l ()
+  | & _15: UInt32.t = Any.any_l ()
+  | & _17: t_McError = Any.any_l ()
+  | & _18: t_String = Any.any_l ()
+  | & _19: t_String = Any.any_l ()
+  | & args: tup2_ref_u32_ref_u32 = Any.any_l ()
+  | & _22: UInt32.t = Any.any_l ()
+  | & _23: UInt32.t = Any.any_l ()
+  | & args'0: Slice64.array t_Argument = Any.any_l ()
+  | & _26: t_Argument = Any.any_l ()
+  | & _28: t_Argument = Any.any_l ()
+  | & _31: Slice64.array UInt8.t = Any.any_l ()
+  | & _33: Slice64.array t_Argument = Any.any_l ()
+  | & _34: t_HexLattice = Any.any_l ()
+  | & _35: Float64.t = Any.any_l ()
+  | & _36: UInt32.t = Any.any_l ()
+  | & _37: UInt32.t = Any.any_l () ])
+  [ return (result: t_Result_HexLattice_McError) ->
+  {[@stop_split] [@expl:new result type invariant] [%#sgeometry'0] inv_Result_HexLattice_McError result}
+    (! return {result}) ]

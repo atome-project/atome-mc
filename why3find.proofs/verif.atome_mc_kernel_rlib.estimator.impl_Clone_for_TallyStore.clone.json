@@ -1,0 +1,12 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_clone_Score": { "prover": "alt-ergo", "time": 0.052 },
+      "vc_clone_TallyKey": { "prover": "alt-ergo", "time": 0.049 },
+      "vc_clone_TallyStore": { "prover": "alt-ergo", "time": 0.047 },
+      "vc_clone_Vec_Score_Global": { "prover": "alt-ergo", "time": 0.046 },
+      "vc_clone_Vec_TallyKey_Global": { "prover": "alt-ergo", "time": 0.05 }
+    }
+  }
+}

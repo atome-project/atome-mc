@@ -1,0 +1,74 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 176 44 176 61 *)
+
+(* <woodcock::DeltaStep as std::clone::Clone> *)
+
+let%span sclone = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/clone.rs" 42 29 42 33
+let%span swoodcock = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 194 8 194 21
+let%span swoodcock'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 186 8 186 21
+let%span swoodcock'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 181 8 181 21
+
+use creusot.float.Float64
+use creusot.prelude.Any
+
+type t_DeltaStep = Collision Float64.t | Virtual Float64.t | Boundary Float64.t
+
+let elim_Boundary (_x: t_DeltaStep) (return (distance: Float64.t)) = any
+  [ _k (distance: Float64.t) -> {Boundary distance = _x} (! return {distance})
+  | _chk -> (! {[@expl:elim Boundary] match _x with
+      | Boundary _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let clone_f64 (self: Float64.t) (return (x: Float64.t)) = any
+  [ return (result: Float64.t) -> {[@stop_split] [@expl:clone ensures] [%#sclone] result = self} (! return {result}) ]
+
+let elim_Virtual (_x: t_DeltaStep) (return (distance: Float64.t)) = any
+  [ _k (distance: Float64.t) -> {Virtual distance = _x} (! return {distance})
+  | _chk -> (! {[@expl:elim Virtual] match _x with
+      | Virtual _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let elim_Collision (_x: t_DeltaStep) (return (distance: Float64.t)) = any
+  [ _k (distance: Float64.t) -> {Collision distance = _x} (! return {distance})
+  | _chk -> (! {[@expl:elim Collision] match _x with
+      | Collision _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let clone_DeltaStep [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 176 44 176 61]
+  (self: t_DeltaStep) (return (x: t_DeltaStep)) = (! bb0
+  [ bb0 = any
+    [ br0 (x0: Float64.t) -> {self = Collision x0} (! bb6)
+    | br1 (x0: Float64.t) -> {self = Virtual x0} (! bb5)
+    | br2 (x0: Float64.t) -> {self = Boundary x0} (! bb4) ]
+  | bb4 = s0
+    [ s0 = elim_Boundary {self} (fun (rdistance: Float64.t) -> [ &__self_0'1 <- rdistance ] s1)
+    | s1 = clone_f64 [%#swoodcock] {__self_0'1} (fun (_x: Float64.t) -> [ &_10 <- _x ] s2)
+    | s2 = [ &_ret <- Boundary _10 ] s3
+    | s3 = return {_ret} ]
+  | bb5 = s0
+    [ s0 = elim_Virtual {self} (fun (rdistance: Float64.t) -> [ &__self_0'0 <- rdistance ] s1)
+    | s1 = clone_f64 [%#swoodcock'0] {__self_0'0} (fun (_x: Float64.t) -> [ &_7 <- _x ] s2)
+    | s2 = [ &_ret <- Virtual _7 ] s3
+    | s3 = return {_ret} ]
+  | bb6 = s0
+    [ s0 = elim_Collision {self} (fun (rdistance: Float64.t) -> [ &__self_0 <- rdistance ] s1)
+    | s1 = clone_f64 [%#swoodcock'1] {__self_0} (fun (_x: Float64.t) -> [ &_4 <- _x ] s2)
+    | s2 = [ &_ret <- Collision _4 ] s3
+    | s3 = return {_ret} ] ]
+  [ & _ret: t_DeltaStep = Any.any_l ()
+  | & self: t_DeltaStep = self
+  | & __self_0: Float64.t = Any.any_l ()
+  | & _4: Float64.t = Any.any_l ()
+  | & __self_0'0: Float64.t = Any.any_l ()
+  | & _7: Float64.t = Any.any_l ()
+  | & __self_0'1: Float64.t = Any.any_l ()
+  | & _10: Float64.t = Any.any_l () ]) [ return (result: t_DeltaStep) -> (! return {result}) ]

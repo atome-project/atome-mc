@@ -1,0 +1,82 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 125 9 125 14 *)
+
+(* <rng::StreamAllocator as std::fmt::Debug> *)
+
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 98 20 98 44
+let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 125 9 125 14
+let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 129 4 129 15
+let%span srng'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 131 4 131 28
+
+use creusot.int.UInt64
+use creusot.prelude.MutBorrow
+use creusot.prelude.Any
+
+type t_StreamAllocator = { stride: UInt64.t; histories_per_batch: UInt64.t }
+
+type dyn_Debug
+
+function dyn_Debug_of_u64 (x: UInt64.t) : dyn_Debug
+
+function dyn_Debug_of_ref_u64 (x: UInt64.t) : dyn_Debug
+
+type t_Formatter
+
+predicate inv_Formatter (_1: t_Formatter)
+
+type t_Result_unit_Error = Ok () | Err ()
+
+predicate invariant_refmut_Formatter [@inline:trivial] (self: MutBorrow.t t_Formatter) =
+  [%#sinvariant] inv_Formatter self.current /\ inv_Formatter self.final
+
+meta "rewrite_def" predicate invariant_refmut_Formatter
+
+predicate inv_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatter) = invariant_refmut_Formatter _1
+
+meta "rewrite_def" predicate inv_refmut_Formatter
+
+let debug_struct_field2_finish (self: MutBorrow.t t_Formatter) (name: string) (name1: string) (value1: dyn_Debug)
+  (name2: string) (value2: dyn_Debug) (return (x: t_Result_unit_Error)) =
+{[@stop_split] [@expl:debug_struct_field2_finish 'self' type invariant] inv_refmut_Formatter self}
+  any [ return (result: t_Result_unit_Error) -> (! return {result}) ]
+
+predicate resolve_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatter) = _1.final = _1.current
+
+meta "rewrite_def" predicate resolve_refmut_Formatter
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let fmt_StreamAllocator [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 125 9 125 14]
+  (self: t_StreamAllocator) (f: MutBorrow.t t_Formatter) (return (x: t_Result_unit_Error)) =
+{[@stop_split] [@expl:fmt 'f' type invariant] [%#srng] inv_refmut_Formatter f}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_5 <- [%#srng] "StreamAllocator" ] s1
+    | s1 = [ &_7 <- [%#srng'0] "stride" ] s2
+    | s2 = [ &_10 <- self.stride ] s3
+    | s3 = [ &_8 <- dyn_Debug_of_u64 _10 ] s4
+    | s4 = [ &_12 <- [%#srng'1] "histories_per_batch" ] s5
+    | s5 = [ &_15 <- self.histories_per_batch ] s6
+    | s6 = [ &_13 <- dyn_Debug_of_ref_u64 _15 ] s7
+    | s7 = MutBorrow.borrow_final <t_Formatter> {f.current} {MutBorrow.get_id f}
+        (fun (_bor: MutBorrow.t t_Formatter) ->
+          [ &_3 <- _bor ] -{inv_Formatter _bor.final}-
+          [ &f <- { f with current = _bor.final } ] s8)
+      [ _ck -> (! {[@expl:type invariant] inv_Formatter f.current} any) ]
+    | s8 = debug_struct_field2_finish [%#srng] {_3} {_5} {_7} {_8} {_12} {_13}
+        (fun (_x: t_Result_unit_Error) -> [ &_ret <- _x ] s9)
+    | s9 = s10 [ _ck -> (! {[@expl:type invariant] inv_refmut_Formatter f} any) ]
+    | s10 = -{resolve_refmut_Formatter f}- s11
+    | s11 = return {_ret} ] ]
+  [ & _ret: t_Result_unit_Error = Any.any_l ()
+  | & self: t_StreamAllocator = self
+  | & f: MutBorrow.t t_Formatter = f
+  | & _3: MutBorrow.t t_Formatter = Any.any_l ()
+  | & _5: string = Any.any_l ()
+  | & _7: string = Any.any_l ()
+  | & _8: dyn_Debug = Any.any_l ()
+  | & _10: UInt64.t = Any.any_l ()
+  | & _12: string = Any.any_l ()
+  | & _13: dyn_Debug = Any.any_l ()
+  | & _15: UInt64.t = Any.any_l () ]) [ return (result: t_Result_unit_Error) -> (! return {result}) ]

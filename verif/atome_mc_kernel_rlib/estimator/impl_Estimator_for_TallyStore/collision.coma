@@ -1,0 +1,96 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 220 4 220 87 *)
+
+(* <estimator::TallyStore as estimator::Estimator> *)
+
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 223 23 223 26
+let%span sestimator'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 227 32 227 42
+let%span sestimator'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 227 18 227 69
+let%span sestimator'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 228 8 228 28
+let%span sestimator'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 228 8 228 53
+let%span sestimator'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 88 14 88 52
+
+use creusot.float.Float64
+use creusot.prelude.MutBorrow
+use creusot.int.UInt32
+use creusot.int.UInt64
+use creusot.prelude.Any
+
+type t_Vec_TallyKey_Global
+
+type t_Vec_Score_Global
+
+type t_TallyStore = { keys: t_Vec_TallyKey_Global; scores: t_Vec_Score_Global }
+
+predicate resolve_refmut_TallyStore [@inline:trivial] (_1: MutBorrow.t t_TallyStore) = _1.final = _1.current
+
+meta "rewrite_def" predicate resolve_refmut_TallyStore
+
+type t_TallyId = { cell: UInt32.t; reaction: UInt32.t; energy_bin: UInt32.t }
+
+let clone_TallyId (self: t_TallyId) (return (x: t_TallyId)) = any [ return (result: t_TallyId) -> (! return {result}) ]
+
+type t_EstimatorKind = TrackLength | Collision | SurfaceCurrent
+
+type t_TallyKey = { id: t_TallyId; kind: t_EstimatorKind }
+
+let new (id'0: t_TallyId) (kind'0: t_EstimatorKind) (return (x: t_TallyKey)) = any
+  [ return (result: t_TallyKey) -> {[@stop_split] [@expl:new ensures] [%#sestimator'4] result.id = id'0
+    /\ result.kind = kind'0}
+    (! return {result}) ]
+
+type t_Score = { value: Float64.t; events: UInt64.t; mean: Float64.t; m2: Float64.t }
+
+let score_mut (self: MutBorrow.t t_TallyStore) (key: t_TallyKey) (return (x: MutBorrow.t t_Score)) = any
+  [ return (result: MutBorrow.t t_Score) -> (! return {result}) ]
+
+let accumulate (self: MutBorrow.t t_Score) (contribution: Float64.t) (return (x: ())) = any
+  [ return (result: ()) -> (! return {result}) ]
+
+predicate resolve_refmut_Score [@inline:trivial] (_1: MutBorrow.t t_Score) = _1.final = _1.current
+
+meta "rewrite_def" predicate resolve_refmut_Score
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let collision_TallyStore [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 220 4 220 87]
+  (self: MutBorrow.t t_TallyStore) (id'0: t_TallyId) (weight: Float64.t) (xs_reaction: Float64.t) (xs_total: Float64.t)
+  (return (x: ())) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_7 <- Float64.le xs_total ([%#sestimator] (0.0: Float64.t)) ] s1
+    | s1 = any [ br0 -> {_7 = false} (! bb2) | br1 -> {_7} (! bb1) ] ]
+  | bb1 = s0 [ s0 = -{resolve_refmut_TallyStore self}- s1 | s1 = return {_ret} ]
+  | bb2 = s0
+    [ s0 = [ &_11 <- Float64.mul weight xs_reaction ] s1
+    | s1 = [ &contribution <- Float64.div _11 xs_total ] s2
+    | s2 = clone_TallyId [%#sestimator'0] {id'0} (fun (_x: t_TallyId) -> [ &_16 <- _x ] s3)
+    | s3 = [ &_18 <- Collision ] s4
+    | s4 = new [%#sestimator'1] {_16} {_18} (fun (_x: t_TallyKey) -> [ &key <- _x ] s5)
+    | s5 = [ &_24 <- key ] s6
+    | s6 = MutBorrow.borrow_final <t_TallyStore> {self.current} {MutBorrow.get_id self}
+        (fun (_bor: MutBorrow.t t_TallyStore) -> [ &_22 <- _bor ] [ &self <- { self with current = _bor.final } ] s7)
+    | s7 = score_mut [%#sestimator'2] {_22} {_24} (fun (_x: MutBorrow.t t_Score) -> [ &_21 <- _x ] s8)
+    | s8 = MutBorrow.borrow_final <t_Score> {_21.current} {MutBorrow.get_id _21}
+        (fun (_bor: MutBorrow.t t_Score) -> [ &_20 <- _bor ] [ &_21 <- { _21 with current = _bor.final } ] s9)
+    | s9 = accumulate [%#sestimator'3] {_20} {contribution} (fun (_x: ()) -> [ &_19 <- _x ] s10)
+    | s10 = -{resolve_refmut_Score _21}- s11
+    | s11 = -{resolve_refmut_TallyStore self}- s12
+    | s12 = return {_ret} ] ]
+  [ & _ret: () = Any.any_l ()
+  | & self: MutBorrow.t t_TallyStore = self
+  | & id'0: t_TallyId = id'0
+  | & weight: Float64.t = weight
+  | & xs_reaction: Float64.t = xs_reaction
+  | & xs_total: Float64.t = xs_total
+  | & _7: bool = Any.any_l ()
+  | & contribution: Float64.t = Any.any_l ()
+  | & _11: Float64.t = Any.any_l ()
+  | & key: t_TallyKey = Any.any_l ()
+  | & _16: t_TallyId = Any.any_l ()
+  | & _18: t_EstimatorKind = Any.any_l ()
+  | & _19: () = Any.any_l ()
+  | & _20: MutBorrow.t t_Score = Any.any_l ()
+  | & _21: MutBorrow.t t_Score = Any.any_l ()
+  | & _22: MutBorrow.t t_TallyStore = Any.any_l ()
+  | & _24: t_TallyKey = Any.any_l () ]) [ return (result: ()) -> (! return {result}) ]

@@ -1,0 +1,484 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 202 4 202 76 *)
+
+(* <tracking::CsTracker as tracking::Tracker> *)
+
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 98 20 98 44
+let%span sinvariant'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span svec = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 208 18 208 34
+let%span svec'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 18 14 18 41
+let%span svec'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 89 20 89 30
+let%span sslice = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 493 29 493 33
+let%span sslice'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 707 20 707 62
+let%span sslice'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 713 12 713 66
+let%span sslice'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 718 14 718 47
+let%span sslice'3 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 724 15 724 32
+let%span sslice'4 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 725 15 725 32
+let%span sslice'5 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 726 14 726 42
+let%span sslice'6 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 108 14 108 41
+let%span sslice'7 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 109 14 109 14
+let%span sslice'8 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 67 20 67 29
+let%span sslice'9 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 20 20 20 30
+let%span siter = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/iter.rs" 183 27 183 27
+let%span siter'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/iter.rs" 184 27 184 27
+let%span siter'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/iter.rs" 185 26 185 67
+let%span siter'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/iter.rs" 271 28 271 32
+let%span siter'3 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/iter.rs" 120 26 123 17
+let%span sseq = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/seq.rs" 693 20 693 20
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 807 18 807 22
+let%span stracking = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 204 32 204 51
+let%span stracking'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 204 32 204 63
+let%span stracking'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 204 32 204 63
+let%span stracking'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 205 26 205 66
+let%span stracking'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 209 24 209 28
+let%span stracking'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 216 36 216 46
+let%span stracking'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 202 35 202 38
+let%span senumerate = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/iter/enumerate.rs" 61 12 61 12
+let%span senumerate'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/iter/enumerate.rs" 70 12 74 109
+let%span senumerate'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/iter/enumerate.rs" 44 14 44 41
+let%span senumerate'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/iter/enumerate.rs" 79 14 79 47
+let%span senumerate'3 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/iter/enumerate.rs" 83 15 83 32
+let%span senumerate'4 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/iter/enumerate.rs" 84 15 84 32
+let%span senumerate'5 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/iter/enumerate.rs" 85 14 85 42
+let%span senumerate'6 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/iter/enumerate.rs" 32 8 32 28
+
+use creusot.float.Float64
+use creusot.int.UInt64
+use creusot.slice.Slice64
+use seq.Seq
+use creusot.prelude.MutBorrow
+use creusot.prelude.Any
+use int.Int
+
+type t_Sense = Positive | Negative
+
+type t_Hit = { distance: Float64.t; surface: UInt64.t; sense: t_Sense }
+
+type t_Option_Hit = None | Some t_Hit
+
+type t_Vec_SurfaceKind_Global
+
+type t_CellOp = Union | Intersection
+
+type t_Cell = Region UInt64.t t_Sense | Op t_CellOp t_Cell t_Cell | Not t_Cell
+
+type t_Geometry = { surfaces: t_Vec_SurfaceKind_Global; root: t_Cell }
+
+type t_Plane
+
+type t_Sphere
+
+type t_Cylinder
+
+type t_SurfaceKind = Plane t_Plane | Sphere t_Sphere | Cylinder t_Cylinder
+
+predicate inv_Plane (_1: t_Plane)
+
+predicate inv_Sphere (_1: t_Sphere)
+
+predicate inv_Cylinder (_1: t_Cylinder)
+
+predicate inv_SurfaceKind (_1: t_SurfaceKind)
+
+axiom inv_axiom [@rewrite]: forall _1: t_SurfaceKind [inv_SurfaceKind _1]. inv_SurfaceKind _1
+    = match _1 with
+      | Plane f0 -> inv_Plane f0
+      | Sphere f0 -> inv_Sphere f0
+      | Cylinder f0 -> inv_Cylinder f0
+      end
+
+predicate invariant_ref_SurfaceKind [@inline:trivial] (self: t_SurfaceKind) = [%#sinvariant'0] inv_SurfaceKind self
+
+meta "rewrite_def" predicate invariant_ref_SurfaceKind
+
+predicate inv_ref_SurfaceKind [@inline:trivial] (_1: t_SurfaceKind) = invariant_ref_SurfaceKind _1
+
+meta "rewrite_def" predicate inv_ref_SurfaceKind
+
+predicate invariant_Seq_SurfaceKind [@inline:trivial] (self: Seq.seq t_SurfaceKind) =
+  [%#sseq] forall i: int. 0 <= i /\ i < Seq.length self -> inv_ref_SurfaceKind (Seq.get self i)
+
+meta "rewrite_def" predicate invariant_Seq_SurfaceKind
+
+predicate inv_Seq_SurfaceKind [@inline:trivial] (_1: Seq.seq t_SurfaceKind) = invariant_Seq_SurfaceKind _1
+
+meta "rewrite_def" predicate inv_Seq_SurfaceKind
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+function view_Vec_SurfaceKind_Global (self: t_Vec_SurfaceKind_Global) : Seq.seq t_SurfaceKind
+
+axiom view_Vec_SurfaceKind_Global_spec:
+  forall self: t_Vec_SurfaceKind_Global [view_Vec_SurfaceKind_Global self]. [%#svec'0] Seq.length (view_Vec_SurfaceKind_Global self)
+    <= UInt64.t'int const_MAX
+
+predicate invariant_Vec_SurfaceKind_Global (self: t_Vec_SurfaceKind_Global) =
+  [%#svec'1] inv_Seq_SurfaceKind (view_Vec_SurfaceKind_Global self)
+
+predicate inv_Vec_SurfaceKind_Global (_1: t_Vec_SurfaceKind_Global)
+
+axiom inv_axiom'0: forall _1: t_Vec_SurfaceKind_Global [inv_Vec_SurfaceKind_Global _1]. inv_Vec_SurfaceKind_Global _1
+    -> invariant_Vec_SurfaceKind_Global _1
+
+predicate invariant_ref_Vec_SurfaceKind_Global [@inline:trivial] (self: t_Vec_SurfaceKind_Global) =
+  [%#sinvariant'0] inv_Vec_SurfaceKind_Global self
+
+meta "rewrite_def" predicate invariant_ref_Vec_SurfaceKind_Global
+
+predicate inv_ref_Vec_SurfaceKind_Global [@inline:trivial] (_1: t_Vec_SurfaceKind_Global) =
+  invariant_ref_Vec_SurfaceKind_Global _1
+
+meta "rewrite_def" predicate inv_ref_Vec_SurfaceKind_Global
+
+predicate invariant_slice_SurfaceKind (self: Slice64.slice t_SurfaceKind) =
+  [%#sslice'9] inv_Seq_SurfaceKind (Slice64.view self)
+
+predicate inv_slice_SurfaceKind [@inline:trivial] (_1: Slice64.slice t_SurfaceKind) = invariant_slice_SurfaceKind _1
+
+meta "rewrite_def" predicate inv_slice_SurfaceKind
+
+predicate invariant_ref_slice_SurfaceKind [@inline:trivial] (self: Slice64.slice t_SurfaceKind) =
+  [%#sinvariant'0] inv_slice_SurfaceKind self
+
+meta "rewrite_def" predicate invariant_ref_slice_SurfaceKind
+
+predicate inv_ref_slice_SurfaceKind [@inline:trivial] (_1: Slice64.slice t_SurfaceKind) =
+  invariant_ref_slice_SurfaceKind _1
+
+meta "rewrite_def" predicate inv_ref_slice_SurfaceKind
+
+let deref_Vec_SurfaceKind_Global (self: t_Vec_SurfaceKind_Global) (return (x: Slice64.slice t_SurfaceKind)) =
+{[@stop_split] [@expl:deref 'self' type invariant] inv_ref_Vec_SurfaceKind_Global self}
+  any
+  [ return (result: Slice64.slice t_SurfaceKind) ->
+  {[@stop_split] [@expl:deref_Vec_SurfaceKind_Global ensures] ([@stop_split] [@expl:deref result type invariant] inv_ref_slice_SurfaceKind result)
+    /\ ([@stop_split] [@expl:deref ensures] [%#svec] Slice64.view result = view_Vec_SurfaceKind_Global self)}
+    (! return {result}) ]
+
+type t_Iter_SurfaceKind
+
+predicate inv_Iter_SurfaceKind (_1: t_Iter_SurfaceKind)
+
+function view_Iter_SurfaceKind (self: t_Iter_SurfaceKind) : Slice64.slice t_SurfaceKind
+
+let iter_SurfaceKind (self: Slice64.slice t_SurfaceKind) (return (x: t_Iter_SurfaceKind)) =
+{[@stop_split] [@expl:iter 'self' type invariant] inv_ref_slice_SurfaceKind self}
+  any
+  [ return (result: t_Iter_SurfaceKind) ->
+  {[@stop_split] [@expl:iter_SurfaceKind ensures] ([@stop_split] [@expl:iter result type invariant] inv_Iter_SurfaceKind result)
+    /\ ([@stop_split] [@expl:iter ensures] [%#sslice] view_Iter_SurfaceKind result = self)}
+    (! return {result}) ]
+
+type t_Enumerate_Iter_SurfaceKind
+
+function index_slice_SurfaceKind [@inline:trivial] (self: Slice64.slice t_SurfaceKind) (ix: int) : t_SurfaceKind =
+  [%#sslice'8] Seq.get (Slice64.view self) ix
+
+meta "rewrite_def" function index_slice_SurfaceKind
+
+function to_ref_seq_slice_SurfaceKind (self: Slice64.slice t_SurfaceKind) : Seq.seq t_SurfaceKind
+
+axiom to_ref_seq_slice_SurfaceKind_spec:
+  forall self: Slice64.slice t_SurfaceKind [to_ref_seq_slice_SurfaceKind self]. [%#sslice'6] Seq.length (to_ref_seq_slice_SurfaceKind self)
+    = Seq.length (Slice64.view self)
+
+axiom to_ref_seq_slice_SurfaceKind_spec'0:
+  forall self: Slice64.slice t_SurfaceKind [to_ref_seq_slice_SurfaceKind self]. [%#sslice'7] forall i: int. 0 <= i
+        /\ i < Seq.length (to_ref_seq_slice_SurfaceKind self)
+      -> Seq.get (to_ref_seq_slice_SurfaceKind self) i = index_slice_SurfaceKind self i
+
+predicate produces_Iter_SurfaceKind (self: t_Iter_SurfaceKind) (visited: Seq.seq t_SurfaceKind) (tl: t_Iter_SurfaceKind) =
+  [%#sslice'1] to_ref_seq_slice_SurfaceKind (view_Iter_SurfaceKind self)
+  = Seq.(++) visited (to_ref_seq_slice_SurfaceKind (view_Iter_SurfaceKind tl))
+
+function produces_trans_Iter_SurfaceKind (a: t_Iter_SurfaceKind) (ab: Seq.seq t_SurfaceKind) (b: t_Iter_SurfaceKind) (bc: Seq.seq t_SurfaceKind) (c: t_Iter_SurfaceKind) : ()
+
+axiom produces_trans_Iter_SurfaceKind_spec:
+  forall a: t_Iter_SurfaceKind, ab: Seq.seq t_SurfaceKind, b: t_Iter_SurfaceKind, bc: Seq.seq t_SurfaceKind, c: t_Iter_SurfaceKind. ([%#sslice'3] produces_Iter_SurfaceKind a ab b)
+    -> ([%#sslice'4] produces_Iter_SurfaceKind b bc c) -> ([%#sslice'5] produces_Iter_SurfaceKind a (Seq.(++) ab bc) c)
+
+function produces_refl_Iter_SurfaceKind (self: t_Iter_SurfaceKind) : ()
+
+axiom produces_refl_Iter_SurfaceKind_spec:
+  forall self: t_Iter_SurfaceKind. [%#sslice'2] produces_Iter_SurfaceKind self (Seq.empty: Seq.seq t_SurfaceKind) self
+
+predicate resolve_refmut_Iter_SurfaceKind [@inline:trivial] (_1: MutBorrow.t t_Iter_SurfaceKind) = _1.final = _1.current
+
+meta "rewrite_def" predicate resolve_refmut_Iter_SurfaceKind
+
+predicate completed_Iter_SurfaceKind (self: MutBorrow.t t_Iter_SurfaceKind) =
+  [%#sslice'0] resolve_refmut_Iter_SurfaceKind self
+  /\ Slice64.view (view_Iter_SurfaceKind self.current) = (Seq.empty: Seq.seq t_SurfaceKind)
+
+function iter_Enumerate_Iter_SurfaceKind (self: t_Enumerate_Iter_SurfaceKind) : t_Iter_SurfaceKind
+
+predicate invariant_Enumerate_Iter_SurfaceKind (self: t_Enumerate_Iter_SurfaceKind)
+
+axiom invariant_Enumerate_Iter_SurfaceKind_spec:
+  forall self: t_Enumerate_Iter_SurfaceKind [invariant_Enumerate_Iter_SurfaceKind self]. [%#senumerate'1] invariant_Enumerate_Iter_SurfaceKind self
+    -> inv_Iter_SurfaceKind (iter_Enumerate_Iter_SurfaceKind self)
+
+predicate inv_Enumerate_Iter_SurfaceKind (_1: t_Enumerate_Iter_SurfaceKind)
+
+axiom inv_axiom'1:
+  forall _1: t_Enumerate_Iter_SurfaceKind [inv_Enumerate_Iter_SurfaceKind _1]. inv_Enumerate_Iter_SurfaceKind _1
+    -> invariant_Enumerate_Iter_SurfaceKind _1
+
+function n_Enumerate_Iter_SurfaceKind (self: t_Enumerate_Iter_SurfaceKind) : UInt64.t
+
+let enumerate_Iter_SurfaceKind (self: t_Iter_SurfaceKind) (return (x: t_Enumerate_Iter_SurfaceKind)) =
+{[@stop_split] [@expl:enumerate_Iter_SurfaceKind requires] ([@stop_split] [@expl:enumerate 'self' type invariant] inv_Iter_SurfaceKind self)
+  /\ ([@stop_split] [@expl:enumerate requires #0] [%#siter] forall i: MutBorrow.t t_Iter_SurfaceKind. completed_Iter_SurfaceKind i
+      -> produces_Iter_SurfaceKind i.current (Seq.empty: Seq.seq t_SurfaceKind) i.final)
+  /\ ([@stop_split] [@expl:enumerate requires #1] [%#siter'0] forall s: Seq.seq t_SurfaceKind, i: t_Iter_SurfaceKind. produces_Iter_SurfaceKind self s i
+    -> Seq.length s < UInt64.t'int const_MAX)}
+  any
+  [ return (result: t_Enumerate_Iter_SurfaceKind) ->
+  {[@stop_split] [@expl:enumerate_Iter_SurfaceKind ensures] ([@stop_split] [@expl:enumerate result type invariant] inv_Enumerate_Iter_SurfaceKind result)
+    /\ ([@stop_split] [@expl:enumerate ensures] [%#siter'1] iter_Enumerate_Iter_SurfaceKind result = self
+    /\ UInt64.t'int (n_Enumerate_Iter_SurfaceKind result) = 0)}
+    (! return {result}) ]
+
+let into_iter_Enumerate_Iter_SurfaceKind (self: t_Enumerate_Iter_SurfaceKind)
+  (return (x: t_Enumerate_Iter_SurfaceKind)) =
+{[@stop_split] [@expl:into_iter 'self' type invariant] inv_Enumerate_Iter_SurfaceKind self}
+  any
+  [ return (result: t_Enumerate_Iter_SurfaceKind) ->
+  {[@stop_split] [@expl:into_iter_Enumerate_Iter_SurfaceKind ensures] ([@stop_split] [@expl:into_iter result type invariant] inv_Enumerate_Iter_SurfaceKind result)
+    /\ ([@stop_split] [@expl:into_iter ensures] [%#siter'2] result = self)}
+    (! return {result}) ]
+
+type tup2_usize_ref_SurfaceKind = { f0: UInt64.t; f1: t_SurfaceKind }
+
+type t_Option_tup2_usize_ref_SurfaceKind = None'0 | Some'0 tup2_usize_ref_SurfaceKind
+
+predicate invariant_refmut_Enumerate_Iter_SurfaceKind [@inline:trivial] (self: MutBorrow.t t_Enumerate_Iter_SurfaceKind) =
+  [%#sinvariant] inv_Enumerate_Iter_SurfaceKind self.current /\ inv_Enumerate_Iter_SurfaceKind self.final
+
+meta "rewrite_def" predicate invariant_refmut_Enumerate_Iter_SurfaceKind
+
+predicate inv_refmut_Enumerate_Iter_SurfaceKind [@inline:trivial] (_1: MutBorrow.t t_Enumerate_Iter_SurfaceKind) =
+  invariant_refmut_Enumerate_Iter_SurfaceKind _1
+
+meta "rewrite_def" predicate inv_refmut_Enumerate_Iter_SurfaceKind
+
+predicate inv_tup2_usize_ref_SurfaceKind [@inline:trivial] (_1: tup2_usize_ref_SurfaceKind) = inv_ref_SurfaceKind _1.f1
+
+meta "rewrite_def" predicate inv_tup2_usize_ref_SurfaceKind
+
+predicate inv_Option_tup2_usize_ref_SurfaceKind (_1: t_Option_tup2_usize_ref_SurfaceKind)
+
+axiom inv_axiom'2 [@rewrite]:
+  forall _1: t_Option_tup2_usize_ref_SurfaceKind [inv_Option_tup2_usize_ref_SurfaceKind _1]. inv_Option_tup2_usize_ref_SurfaceKind _1
+    = match _1 with
+      | None'0 -> true
+      | Some'0 f0'0 -> inv_tup2_usize_ref_SurfaceKind f0'0
+      end
+
+predicate produces_Enumerate_Iter_SurfaceKind (self: t_Enumerate_Iter_SurfaceKind) (visited: Seq.seq tup2_usize_ref_SurfaceKind) (o: t_Enumerate_Iter_SurfaceKind) =
+  [%#senumerate'0] Seq.length visited
+    = UInt64.t'int (n_Enumerate_Iter_SurfaceKind o) - UInt64.t'int (n_Enumerate_Iter_SurfaceKind self)
+  /\ (exists s: Seq.seq t_SurfaceKind. produces_Iter_SurfaceKind (iter_Enumerate_Iter_SurfaceKind self) s (iter_Enumerate_Iter_SurfaceKind o)
+    /\ Seq.length visited = Seq.length s
+    /\ (forall i: int. 0 <= i /\ i < Seq.length s
+      -> UInt64.t'int (Seq.get visited i).f0 = UInt64.t'int (n_Enumerate_Iter_SurfaceKind self) + i
+      /\ (Seq.get visited i).f1 = Seq.get s i))
+
+function produces_trans_Enumerate_Iter_SurfaceKind (a: t_Enumerate_Iter_SurfaceKind) (ab: Seq.seq tup2_usize_ref_SurfaceKind) (b: t_Enumerate_Iter_SurfaceKind) (bc: Seq.seq tup2_usize_ref_SurfaceKind) (c: t_Enumerate_Iter_SurfaceKind) : ()
+
+axiom produces_trans_Enumerate_Iter_SurfaceKind_spec:
+  forall a: t_Enumerate_Iter_SurfaceKind, ab: Seq.seq tup2_usize_ref_SurfaceKind, b: t_Enumerate_Iter_SurfaceKind, bc: Seq.seq tup2_usize_ref_SurfaceKind, c: t_Enumerate_Iter_SurfaceKind. ([%#senumerate'3] produces_Enumerate_Iter_SurfaceKind a ab b)
+    -> ([%#senumerate'4] produces_Enumerate_Iter_SurfaceKind b bc c)
+    -> ([%#senumerate'5] produces_Enumerate_Iter_SurfaceKind a (Seq.(++) ab bc) c)
+
+function produces_refl_Enumerate_Iter_SurfaceKind (self: t_Enumerate_Iter_SurfaceKind) : ()
+
+axiom produces_refl_Enumerate_Iter_SurfaceKind_spec:
+  forall self: t_Enumerate_Iter_SurfaceKind. [%#senumerate'2] produces_Enumerate_Iter_SurfaceKind self (Seq.empty: Seq.seq tup2_usize_ref_SurfaceKind) self
+
+predicate completed_Enumerate_Iter_SurfaceKind (self: MutBorrow.t t_Enumerate_Iter_SurfaceKind) =
+  [%#senumerate] exists inner: MutBorrow.t t_Iter_SurfaceKind. inner.current
+      = iter_Enumerate_Iter_SurfaceKind self.current
+    /\ inner.final = iter_Enumerate_Iter_SurfaceKind self.final
+    /\ completed_Iter_SurfaceKind inner
+    /\ UInt64.t'int (n_Enumerate_Iter_SurfaceKind self.current) = UInt64.t'int (n_Enumerate_Iter_SurfaceKind self.final)
+
+let next_Enumerate_Iter_SurfaceKind (self: MutBorrow.t t_Enumerate_Iter_SurfaceKind)
+  (return (x: t_Option_tup2_usize_ref_SurfaceKind)) =
+{[@stop_split] [@expl:next 'self' type invariant] inv_refmut_Enumerate_Iter_SurfaceKind self}
+  any
+  [ return (result: t_Option_tup2_usize_ref_SurfaceKind) ->
+  {[@stop_split] [@expl:next_Enumerate_Iter_SurfaceKind ensures] ([@stop_split] [@expl:next result type invariant] inv_Option_tup2_usize_ref_SurfaceKind result)
+    /\ ([@stop_split] [@expl:next ensures] [%#siter'3] match result with
+      | None'0 -> completed_Enumerate_Iter_SurfaceKind self
+      | Some'0 v -> produces_Enumerate_Iter_SurfaceKind self.current (Seq.singleton v) self.final
+      end)}
+    (! return {result}) ]
+
+predicate resolve_refmut_Enumerate_Iter_SurfaceKind [@inline:trivial] (_1: MutBorrow.t t_Enumerate_Iter_SurfaceKind) =
+  _1.final = _1.current
+
+meta "rewrite_def" predicate resolve_refmut_Enumerate_Iter_SurfaceKind
+
+let elim_Some (_x: t_Option_tup2_usize_ref_SurfaceKind) (return (f0'0: tup2_usize_ref_SurfaceKind)) = any
+  [ _k (f0'0: tup2_usize_ref_SurfaceKind) -> {Some'0 f0'0 = _x} (! return {f0'0})
+  | _chk -> (! {[@expl:elim Some] match _x with
+      | Some'0 _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+type t_Point = { x: Float64.t; y: Float64.t; z: Float64.t }
+
+type t_Direction = { u: Float64.t; v: Float64.t; w: Float64.t }
+
+type t_Ray = { origin: t_Point; dir: t_Direction }
+
+type t_Option_f64 = None'1 | Some'1 Float64.t
+
+let intersect_SurfaceKind (self: t_SurfaceKind) (origin'0: t_Point) (dir'0: t_Direction) (return (x'0: t_Option_f64)) =
+{[@stop_split] [@expl:intersect 'self' type invariant] [%#sgeometry] inv_ref_SurfaceKind self}
+  any [ return (result: t_Option_f64) -> (! return {result}) ]
+
+let elim_Some'0 (_x: t_Option_f64) (return (f0'0: Float64.t)) = any
+  [ _k (f0'0: Float64.t) -> {Some'1 f0'0 = _x} (! return {f0'0})
+  | _chk -> (! {[@expl:elim Some] match _x with
+      | Some'1 _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let elim_Some'1 (_x: t_Option_Hit) (return (f0'0: t_Hit)) = any
+  [ _k (f0'0: t_Hit) -> {Some f0'0 = _x} (! return {f0'0})
+  | _chk -> (! {[@expl:elim Some] match _x with
+      | Some _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+predicate resolve_Iter_SurfaceKind (_1: t_Iter_SurfaceKind)
+
+predicate resolve_Enumerate_Iter_SurfaceKind [@inline:trivial] (self: t_Enumerate_Iter_SurfaceKind) =
+  [%#senumerate'6] resolve_Iter_SurfaceKind (iter_Enumerate_Iter_SurfaceKind self)
+
+meta "rewrite_def" predicate resolve_Enumerate_Iter_SurfaceKind
+
+predicate resolve_Enumerate_Iter_SurfaceKind'0 (_1: t_Enumerate_Iter_SurfaceKind)
+
+axiom resolve_axiom:
+  forall _1: t_Enumerate_Iter_SurfaceKind [resolve_Enumerate_Iter_SurfaceKind'0 _1]. resolve_Enumerate_Iter_SurfaceKind'0 _1
+    -> resolve_Enumerate_Iter_SurfaceKind _1
+
+predicate inv_Geometry (_1: t_Geometry)
+
+axiom inv_axiom'3 [@rewrite]: forall _1: t_Geometry [inv_Geometry _1]. inv_Geometry _1
+    = inv_Vec_SurfaceKind_Global _1.surfaces
+
+predicate invariant_ref_Geometry [@inline:trivial] (self: t_Geometry) = [%#sinvariant'0] inv_Geometry self
+
+meta "rewrite_def" predicate invariant_ref_Geometry
+
+predicate inv_ref_Geometry [@inline:trivial] (_1: t_Geometry) = invariant_ref_Geometry _1
+
+meta "rewrite_def" predicate inv_ref_Geometry
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let distance_to_boundary_CsTracker [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 202 4 202 76]
+  (self: ()) (geo: t_Geometry) (ray: t_Ray) (return (x'0: t_Option_Hit)) =
+{[@stop_split] [@expl:distance_to_boundary 'geo' type invariant] [%#stracking'5] inv_ref_Geometry geo}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = [ &best <- None ] s1
+    | s1 = deref_Vec_SurfaceKind_Global [%#stracking] {geo.surfaces}
+        (fun (_x: Slice64.slice t_SurfaceKind) -> [ &_10 <- _x ] s2)
+    | s2 = iter_SurfaceKind [%#stracking] {_10} (fun (_x: t_Iter_SurfaceKind) -> [ &_8 <- _x ] s3)
+    | s3 = enumerate_Iter_SurfaceKind [%#stracking'0] {_8} (fun (_x: t_Enumerate_Iter_SurfaceKind) -> [ &_7 <- _x ] s4)
+    | s4 = into_iter_Enumerate_Iter_SurfaceKind [%#stracking'1] {_7}
+        (fun (_x: t_Enumerate_Iter_SurfaceKind) -> [ &_6 <- _x ] s5)
+    | s5 = [ &iter <- _6 ] s6
+    | s6 = bb5 ]
+  | bb5 = bb5
+    [ bb5 = {[@expl:inferred invariant: type invariant] inv_Enumerate_Iter_SurfaceKind iter}
+      (! s0)
+      [ s0 = MutBorrow.borrow_mut <t_Enumerate_Iter_SurfaceKind> {iter}
+          (fun (_bor: MutBorrow.t t_Enumerate_Iter_SurfaceKind) ->
+            [ &_17 <- _bor ] -{inv_Enumerate_Iter_SurfaceKind _bor.final}-
+            [ &iter <- _bor.final ] s1) [ _ck -> (! {[@expl:type invariant] inv_Enumerate_Iter_SurfaceKind iter} any) ]
+      | s1 = MutBorrow.borrow_final <t_Enumerate_Iter_SurfaceKind> {_17.current} {MutBorrow.get_id _17}
+          (fun (_bor: MutBorrow.t t_Enumerate_Iter_SurfaceKind) ->
+            [ &_16 <- _bor ] -{inv_Enumerate_Iter_SurfaceKind _bor.final}-
+            [ &_17 <- { _17 with current = _bor.final } ] s2)
+        [ _ck -> (! {[@expl:type invariant] inv_Enumerate_Iter_SurfaceKind _17.current} any) ]
+      | s2 = next_Enumerate_Iter_SurfaceKind [%#stracking'1] {_16}
+          (fun (_x: t_Option_tup2_usize_ref_SurfaceKind) -> [ &_15 <- _x ] s3)
+      | s3 = s4 [ _ck -> (! {[@expl:type invariant] inv_refmut_Enumerate_Iter_SurfaceKind _17} any) ]
+      | s4 = -{resolve_refmut_Enumerate_Iter_SurfaceKind _17}- s5
+      | s5 = any
+        [ br0 -> {_15 = None'0} (! bb9) | br1 (x0: tup2_usize_ref_SurfaceKind) -> {_15 = Some'0 x0} (! bb10) ] ]
+      [ bb10 = s0
+        [ s0 = elim_Some {_15} (fun (r0: tup2_usize_ref_SurfaceKind) -> [ &index <- r0.f0 ] s1)
+        | s1 = elim_Some {_15} (fun (r0: tup2_usize_ref_SurfaceKind) -> [ &surface'0 <- r0.f1 ] s2)
+        | s2 = [ &_27 <- ray.origin ] s3
+        | s3 = [ &_29 <- ray.dir ] s4
+        | s4 = intersect_SurfaceKind [%#stracking'2] {surface'0} {_27} {_29}
+            (fun (_x: t_Option_f64) -> [ &_24 <- _x ] s5)
+        | s5 = any [ br0 -> {_24 = None'1} (! bb5) | br1 (x0: Float64.t) -> {_24 = Some'1 x0} (! bb14) ] ]
+      | bb14 = s0
+        [ s0 = elim_Some'0 {_24} (fun (r0: Float64.t) -> [ &t <- r0 ] s1)
+        | s1 = [ &_32 <- best ] s2
+        | s2 = any [ br0 -> {_32 = None} (! bb19) | br1 (x0: t_Hit) -> {_32 = Some x0} (! bb18) ] ]
+      | bb18 = s0
+        [ s0 = elim_Some'1 {_32} (fun (r0: t_Hit) -> [ &hit <- r0 ] s1)
+        | s1 = [ &better <- Float64.lt t hit.distance ] s2
+        | s2 = bb20 ]
+      | bb19 = s0 [ s0 = [ &better <- [%#stracking'3] true ] s1 | s1 = bb20 ]
+      | bb20 = any [ br0 -> {better = false} (! bb5) | br1 -> {better} (! bb21) ] ] ]
+  | bb21 = {[%#stracking'4] false} any
+  | bb9 = s0
+    [ s0 = s1 [ _ck -> (! {[@expl:type invariant] inv_Enumerate_Iter_SurfaceKind iter} any) ]
+    | s1 = -{resolve_Enumerate_Iter_SurfaceKind'0 iter}- s2
+    | s2 = [ &_ret <- best ] s3
+    | s3 = return {_ret} ] ]
+  [ & _ret: t_Option_Hit = Any.any_l ()
+  | & geo: t_Geometry = geo
+  | & ray: t_Ray = ray
+  | & best: t_Option_Hit = Any.any_l ()
+  | & _6: t_Enumerate_Iter_SurfaceKind = Any.any_l ()
+  | & _7: t_Enumerate_Iter_SurfaceKind = Any.any_l ()
+  | & _8: t_Iter_SurfaceKind = Any.any_l ()
+  | & _10: Slice64.slice t_SurfaceKind = Any.any_l ()
+  | & iter: t_Enumerate_Iter_SurfaceKind = Any.any_l ()
+  | & _15: t_Option_tup2_usize_ref_SurfaceKind = Any.any_l ()
+  | & _16: MutBorrow.t t_Enumerate_Iter_SurfaceKind = Any.any_l ()
+  | & _17: MutBorrow.t t_Enumerate_Iter_SurfaceKind = Any.any_l ()
+  | & index: UInt64.t = Any.any_l ()
+  | & surface'0: t_SurfaceKind = Any.any_l ()
+  | & t: Float64.t = Any.any_l ()
+  | & _24: t_Option_f64 = Any.any_l ()
+  | & _27: t_Point = Any.any_l ()
+  | & _29: t_Direction = Any.any_l ()
+  | & better: bool = Any.any_l ()
+  | & _32: t_Option_Hit = Any.any_l ()
+  | & hit: t_Hit = Any.any_l ()
+  | & eps: Float64.t = Any.any_l ()
+  | & _41: Float64.t = Any.any_l ()
+  | & past: t_Point = Any.any_l ()
+  | & _44: t_Point = Any.any_l ()
+  | & _45: t_Direction = Any.any_l ()
+  | & _46: t_Direction = Any.any_l ()
+  | & _47: Float64.t = Any.any_l ()
+  | & _48: Float64.t = Any.any_l ()
+  | & _49: Float64.t = Any.any_l ()
+  | & sense'0: t_Sense = Any.any_l ()
+  | & _51: bool = Any.any_l ()
+  | & _52: Float64.t = Any.any_l ()
+  | & _53: t_SurfaceKind = Any.any_l ()
+  | & _54: t_Point = Any.any_l ()
+  | & _55: t_Point = Any.any_l ()
+  | & _56: t_Option_Hit = Any.any_l ()
+  | & _57: t_Hit = Any.any_l ()
+  | & _58: Float64.t = Any.any_l ()
+  | & _59: UInt64.t = Any.any_l ()
+  | & _60: t_Sense = Any.any_l () ]) [ return (result: t_Option_Hit) -> (! return {result}) ]

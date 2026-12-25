@@ -1,0 +1,30 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 63 29 63 38 *)
+
+(* <estimator::EstimatorKind as std::cmp::PartialEq> *)
+
+let%span scmp = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/cmp.rs" 22 26 22 75
+let%span smodel = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/model.rs" 99 8 99 28
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 62 27 62 58
+
+type t_EstimatorKind = TrackLength | Collision | SurfaceCurrent
+
+type t_EstimatorKindDeepModel = TrackLength'0 | Collision'0 | SurfaceCurrent'0
+
+function deep_model_EstimatorKind [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 62 27 62 58] (self: t_EstimatorKind) : t_EstimatorKindDeepModel
+ = [%#sestimator] match self with
+    | TrackLength -> TrackLength'0
+    | Collision -> Collision'0
+    | SurfaceCurrent -> SurfaceCurrent'0
+    end
+
+function deep_model_ref_EstimatorKind [@inline:trivial] (self: t_EstimatorKind) : t_EstimatorKindDeepModel =
+  [%#smodel] deep_model_EstimatorKind self
+
+meta "rewrite_def" function deep_model_ref_EstimatorKind
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+goal refines: forall self: t_EstimatorKind, other: t_EstimatorKind. forall result: bool. [%#scmp] result
+      = (deep_model_ref_EstimatorKind self = deep_model_ref_EstimatorKind other)

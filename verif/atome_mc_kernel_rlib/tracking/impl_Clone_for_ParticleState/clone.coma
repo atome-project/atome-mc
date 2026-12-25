@@ -1,0 +1,92 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 97 44 97 61 *)
+
+(* <tracking::ParticleState as std::clone::Clone> *)
+
+let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 89 26 89 33
+let%span sclone = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/clone.rs" 42 29 42 33
+let%span stracking = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 100 4 100 23
+let%span stracking'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 102 4 102 28
+let%span stracking'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 104 4 104 19
+let%span stracking'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 106 4 106 19
+let%span stracking'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 108 4 108 26
+let%span stracking'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 110 4 110 22
+let%span stracking'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 112 4 112 20
+
+use creusot.float.Float64
+use creusot.int.UInt32
+use creusot.prelude.Any
+
+type t_Point = { x: Float64.t; y: Float64.t; z: Float64.t }
+
+type t_Direction = { u: Float64.t; v: Float64.t; w: Float64.t }
+
+type t_ParticleLife = Flying | Crossed | Collided | Absorbed | Fissioned | Leaked
+
+type t_ParticleState = {
+  position: t_Point;
+  direction: t_Direction;
+  energy: Float64.t;
+  weight: Float64.t;
+  life: t_ParticleLife;
+  crossings: UInt32.t;
+  cell: UInt32.t }
+
+let clone_Point (self: t_Point) (return (x'0: t_Point)) = any [ return (result: t_Point) -> (! return {result}) ]
+
+let clone_Direction (self: t_Direction) (return (x'0: t_Direction)) = any
+  [ return (result: t_Direction) -> (! return {result}) ]
+
+let clone_f64 (self: Float64.t) (return (x'0: Float64.t)) = any
+  [ return (result: Float64.t) -> {[@stop_split] [@expl:clone ensures] [%#sclone] result = self} (! return {result}) ]
+
+let clone_ParticleLife (self: t_ParticleLife) (return (x'0: t_ParticleLife)) = any
+  [ return (result: t_ParticleLife) -> (! return {result}) ]
+
+let clone_u32 (self: UInt32.t) (return (x'0: UInt32.t)) = any
+  [ return (result: UInt32.t) -> {[@stop_split] [@expl:clone ensures] [%#snum] result = self} (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let clone_ParticleState [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 97 44 97 61]
+  (self: t_ParticleState) (return (x'0: t_ParticleState)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_4 <- self.position ] s1
+    | s1 = clone_Point [%#stracking] {_4} (fun (_x: t_Point) -> [ &_2 <- _x ] s2)
+    | s2 = [ &_7 <- self.direction ] s3
+    | s3 = clone_Direction [%#stracking'0] {_7} (fun (_x: t_Direction) -> [ &_5 <- _x ] s4)
+    | s4 = [ &_10 <- self.energy ] s5
+    | s5 = clone_f64 [%#stracking'1] {_10} (fun (_x: Float64.t) -> [ &_8 <- _x ] s6)
+    | s6 = [ &_13 <- self.weight ] s7
+    | s7 = clone_f64 [%#stracking'2] {_13} (fun (_x: Float64.t) -> [ &_11 <- _x ] s8)
+    | s8 = [ &_16 <- self.life ] s9
+    | s9 = clone_ParticleLife [%#stracking'3] {_16} (fun (_x: t_ParticleLife) -> [ &_14 <- _x ] s10)
+    | s10 = [ &_19 <- self.crossings ] s11
+    | s11 = clone_u32 [%#stracking'4] {_19} (fun (_x: UInt32.t) -> [ &_17 <- _x ] s12)
+    | s12 = [ &_22 <- self.cell ] s13
+    | s13 = clone_u32 [%#stracking'5] {_22} (fun (_x: UInt32.t) -> [ &_20 <- _x ] s14)
+    | s14 = [ &_ret <- { position = _2;
+                         direction = _5;
+                         energy = _8;
+                         weight = _11;
+                         life = _14;
+                         crossings = _17;
+                         cell = _20 } ] s15
+    | s15 = return {_ret} ] ]
+  [ & _ret: t_ParticleState = Any.any_l ()
+  | & self: t_ParticleState = self
+  | & _2: t_Point = Any.any_l ()
+  | & _4: t_Point = Any.any_l ()
+  | & _5: t_Direction = Any.any_l ()
+  | & _7: t_Direction = Any.any_l ()
+  | & _8: Float64.t = Any.any_l ()
+  | & _10: Float64.t = Any.any_l ()
+  | & _11: Float64.t = Any.any_l ()
+  | & _13: Float64.t = Any.any_l ()
+  | & _14: t_ParticleLife = Any.any_l ()
+  | & _16: t_ParticleLife = Any.any_l ()
+  | & _17: UInt32.t = Any.any_l ()
+  | & _19: UInt32.t = Any.any_l ()
+  | & _20: UInt32.t = Any.any_l ()
+  | & _22: UInt32.t = Any.any_l () ]) [ return (result: t_ParticleState) -> (! return {result}) ]

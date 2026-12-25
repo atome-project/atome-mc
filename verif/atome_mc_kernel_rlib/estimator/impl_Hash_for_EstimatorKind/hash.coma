@@ -1,0 +1,63 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 63 44 63 48 *)
+
+(* <estimator::EstimatorKind as std::hash::Hash> *)
+
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 98 20 98 44
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 63 44 63 48
+let%span sintrinsics = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/intrinsics.rs" 25 12 25 56
+
+use creusot.int.Int64
+use creusot.prelude.MutBorrow
+use creusot.prelude.Any
+
+type t_EstimatorKind = TrackLength | Collision | SurfaceCurrent
+
+function discriminant_value_EstimatorKind [@inline:trivial] (_1: t_EstimatorKind) : Int64.t = match _1 with
+    | TrackLength -> (0: Int64.t)
+    | Collision -> (1: Int64.t)
+    | SurfaceCurrent -> (2: Int64.t)
+    end
+
+meta "rewrite_def" function discriminant_value_EstimatorKind
+
+let discriminant_value_EstimatorKind'0 (v: t_EstimatorKind) (return (x: Int64.t)) = any
+  [ return (result: Int64.t) -> {[@stop_split] [@expl:discriminant_value ensures] [%#sintrinsics] result
+    = discriminant_value_EstimatorKind v}
+    (! return {result}) ]
+
+type __H
+
+predicate inv___H (_1: __H)
+
+predicate invariant_refmut___H [@inline:trivial] (self: MutBorrow.t __H) =
+  [%#sinvariant] inv___H self.current /\ inv___H self.final
+
+meta "rewrite_def" predicate invariant_refmut___H
+
+predicate inv_refmut___H [@inline:trivial] (_1: MutBorrow.t __H) = invariant_refmut___H _1
+
+meta "rewrite_def" predicate inv_refmut___H
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let hash_EstimatorKind [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 63 44 63 48]
+  (self: t_EstimatorKind) (state: MutBorrow.t __H) (return (x: ())) =
+{[@stop_split] [@expl:hash 'state' type invariant] [%#sestimator] inv_refmut___H state}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = discriminant_value_EstimatorKind'0 [%#sestimator] {self} (fun (_x: Int64.t) -> [ &_5 <- _x ] s1)
+    | s1 = [ &_4 <- _5 ] s2
+    | s2 = MutBorrow.borrow_final <__H> {state.current} {MutBorrow.get_id state}
+        (fun (_bor: MutBorrow.t __H) ->
+          [ &_7 <- _bor ] -{inv___H _bor.final}-
+          [ &state <- { state with current = _bor.final } ] s3)
+      [ _ck -> (! {[@expl:type invariant] inv___H state.current} any) ]
+    | s3 = {[%#sestimator] false} any ] ]
+  [ & _ret: () = Any.any_l ()
+  | & self: t_EstimatorKind = self
+  | & state: MutBorrow.t __H = state
+  | & _4: Int64.t = Any.any_l ()
+  | & _5: Int64.t = Any.any_l ()
+  | & _7: MutBorrow.t __H = Any.any_l () ]) [ return (result: ()) -> (! return {result}) ]

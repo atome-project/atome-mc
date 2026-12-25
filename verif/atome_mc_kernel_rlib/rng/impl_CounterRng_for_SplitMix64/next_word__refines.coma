@@ -1,0 +1,57 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 319 4 319 51 *)
+
+(* <rng::SplitMix64 as rng::CounterRng> *)
+
+let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 319 31 319 51
+let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 245 31 245 51
+
+use creusot.prelude.MutBorrow
+use creusot.int.UInt64
+
+type t_Option_u64 = None | Some UInt64.t
+
+type t_SplitMix64 = { origin: UInt64.t; counter: UInt64.t; limit: t_Option_u64 }
+
+type t_String
+
+type t_McError =
+  | Geometry t_String
+  | Tracking t_String
+  | Search t_String
+  | Rng t_String
+  | Compaction t_String
+  | Launch t_String
+  | Estimator t_String
+
+type t_Result_u64_McError = Ok UInt64.t | Err t_McError
+
+predicate inv_String (_1: t_String)
+
+predicate inv_McError (_1: t_McError)
+
+axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _1
+    = match _1 with
+      | Geometry f0 -> inv_String f0
+      | Tracking f0 -> inv_String f0
+      | Search f0 -> inv_String f0
+      | Rng f0 -> inv_String f0
+      | Compaction f0 -> inv_String f0
+      | Launch f0 -> inv_String f0
+      | Estimator f0 -> inv_String f0
+      end
+
+predicate inv_Result_u64_McError (_1: t_Result_u64_McError)
+
+axiom inv_axiom'0 [@rewrite]: forall _1: t_Result_u64_McError [inv_Result_u64_McError _1]. inv_Result_u64_McError _1
+    = match _1 with
+      | Ok f0 -> true
+      | Err f0 -> inv_McError f0
+      end
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+goal refines:
+  forall self: MutBorrow.t t_SplitMix64. forall result: t_Result_u64_McError. ([%#srng] inv_Result_u64_McError result)
+      -> ([%#srng'0] inv_Result_u64_McError result)

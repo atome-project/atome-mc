@@ -1,0 +1,40 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 69 44 69 61 *)
+
+(* <geometry::Direction as std::clone::Clone> *)
+
+let%span sclone = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/clone.rs" 42 29 42 33
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 72 4 72 14
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 74 4 74 14
+let%span sgeometry'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 76 4 76 14
+
+use creusot.float.Float64
+use creusot.prelude.Any
+
+type t_Direction = { u: Float64.t; v: Float64.t; w: Float64.t }
+
+let clone_f64 (self: Float64.t) (return (x: Float64.t)) = any
+  [ return (result: Float64.t) -> {[@stop_split] [@expl:clone ensures] [%#sclone] result = self} (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let clone_Direction [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 69 44 69 61]
+  (self: t_Direction) (return (x: t_Direction)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_4 <- self.u ] s1
+    | s1 = clone_f64 [%#sgeometry] {_4} (fun (_x: Float64.t) -> [ &_2 <- _x ] s2)
+    | s2 = [ &_7 <- self.v ] s3
+    | s3 = clone_f64 [%#sgeometry'0] {_7} (fun (_x: Float64.t) -> [ &_5 <- _x ] s4)
+    | s4 = [ &_10 <- self.w ] s5
+    | s5 = clone_f64 [%#sgeometry'1] {_10} (fun (_x: Float64.t) -> [ &_8 <- _x ] s6)
+    | s6 = [ &_ret <- { u = _2; v = _5; w = _8 } ] s7
+    | s7 = return {_ret} ] ]
+  [ & _ret: t_Direction = Any.any_l ()
+  | & self: t_Direction = self
+  | & _2: Float64.t = Any.any_l ()
+  | & _4: Float64.t = Any.any_l ()
+  | & _5: Float64.t = Any.any_l ()
+  | & _7: Float64.t = Any.any_l ()
+  | & _8: Float64.t = Any.any_l ()
+  | & _10: Float64.t = Any.any_l () ]) [ return (result: t_Direction) -> (! return {result}) ]

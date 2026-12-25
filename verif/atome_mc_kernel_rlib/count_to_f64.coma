@@ -1,0 +1,39 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/lib.rs" 66 0 66 38 *)
+
+let%span slib = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/lib.rs" 70 38 70 40
+let%span slib'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/lib.rs" 70 29 70 40
+let%span slib'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/lib.rs" 70 15 70 41
+
+use creusot.int.Int32
+use creusot.int.UInt64
+use creusot.float.Float64
+use creusot.prelude.Any
+use creusot.int.UInt32
+
+type t_TryFromIntError
+
+type t_Result_u32_TryFromIntError = Ok UInt32.t | Err t_TryFromIntError
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let count_to_f64 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/lib.rs" 66 0 66 38]
+  (value: UInt64.t) (return (x: Float64.t)) = (! bb0
+  [ bb0 = s0
+    [ s0 = UInt64.shr [%#slib'0] {value} {Int32.to_int ([%#slib] (32: Int32.t))}
+        (fun (_x: UInt64.t) -> [ &_4 <- _x ] s1)
+    | s1 = {[%#slib'1] false} any ] ]
+  [ & _ret: Float64.t = Any.any_l ()
+  | & value: UInt64.t = value
+  | & high: UInt32.t = Any.any_l ()
+  | & _3: t_Result_u32_TryFromIntError = Any.any_l ()
+  | & _4: UInt64.t = Any.any_l ()
+  | & low: UInt32.t = Any.any_l ()
+  | & _7: t_Result_u32_TryFromIntError = Any.any_l ()
+  | & _9: UInt64.t = Any.any_l ()
+  | & _10: Float64.t = Any.any_l ()
+  | & _11: Float64.t = Any.any_l ()
+  | & _12: UInt32.t = Any.any_l ()
+  | & _13: Float64.t = Any.any_l ()
+  | & _14: UInt32.t = Any.any_l () ]) [ return (result: Float64.t) -> (! return {result}) ]

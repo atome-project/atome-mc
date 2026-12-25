@@ -1,0 +1,54 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 259 0 259 27 *)
+
+let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 438 26 438 48
+let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 260 19 260 21
+let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 260 13 260 22
+let%span srng'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 260 37 260 42
+let%span srng'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 260 8 260 43
+let%span srng'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 261 19 261 21
+let%span srng'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 261 13 261 22
+let%span srng'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 261 37 261 42
+let%span srng'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 261 8 261 43
+let%span srng'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 262 14 262 16
+let%span srng'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 262 8 262 17
+let%span srng'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 259 0 259 27
+
+use creusot.int.Int32
+use creusot.int.UInt64
+use creusot.prelude.Any
+
+constant const_MIX_1: UInt64.t = [%#srng'9] (13787848793156543929: UInt64.t)
+
+let wrapping_mul (self: UInt64.t) (rhs: UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:wrapping_mul ensures] [%#snum] result = UInt64.mul self rhs}
+    (! return {result}) ]
+
+constant const_MIX_2: UInt64.t = [%#srng'9] (10723151780598845931: UInt64.t)
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let mix64 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 259 0 259 27]
+  (z: UInt64.t) (return (x: UInt64.t)) = (! bb0
+  [ bb0 = s0
+    [ s0 = UInt64.shr [%#srng'0] {z} {Int32.to_int ([%#srng] (30: Int32.t))} (fun (_x: UInt64.t) -> [ &_5 <- _x ] s1)
+    | s1 = [ &_3 <- UInt64.bw_xor z _5 ] s2
+    | s2 = wrapping_mul [%#srng'2] {_3} {[%#srng'1] const_MIX_1} (fun (_x: UInt64.t) -> [ &_2 <- _x ] s3)
+    | s3 = [ &z <- _2 ] s4
+    | s4 = UInt64.shr [%#srng'4] {z} {Int32.to_int ([%#srng'3] (27: Int32.t))} (fun (_x: UInt64.t) -> [ &_10 <- _x ] s5)
+    | s5 = [ &_8 <- UInt64.bw_xor z _10 ] s6
+    | s6 = wrapping_mul [%#srng'6] {_8} {[%#srng'5] const_MIX_2} (fun (_x: UInt64.t) -> [ &_7 <- _x ] s7)
+    | s7 = [ &z <- _7 ] s8
+    | s8 = UInt64.shr [%#srng'8] {z} {Int32.to_int ([%#srng'7] (31: Int32.t))} (fun (_x: UInt64.t) -> [ &_13 <- _x ] s9)
+    | s9 = [ &_ret <- UInt64.bw_xor z _13 ] s10
+    | s10 = return {_ret} ] ]
+  [ & _ret: UInt64.t = Any.any_l ()
+  | & z: UInt64.t = z
+  | & _2: UInt64.t = Any.any_l ()
+  | & _3: UInt64.t = Any.any_l ()
+  | & _5: UInt64.t = Any.any_l ()
+  | & _7: UInt64.t = Any.any_l ()
+  | & _8: UInt64.t = Any.any_l ()
+  | & _10: UInt64.t = Any.any_l ()
+  | & _13: UInt64.t = Any.any_l () ]) [ return (result: UInt64.t) -> (! return {result}) ]

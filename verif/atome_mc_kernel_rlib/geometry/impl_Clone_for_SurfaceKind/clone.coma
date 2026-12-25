@@ -1,0 +1,145 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 131 44 131 61 *)
+
+(* <geometry::SurfaceKind as std::clone::Clone> *)
+
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 138 13 138 21
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 136 11 136 17
+let%span sgeometry'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 134 10 134 15
+let%span sgeometry'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 131 44 131 61
+let%span sgeometry'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 101 44 101 61
+let%span sarray = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/array.rs" 11 20 11 51
+
+use creusot.slice.Slice64
+use creusot.float.Float64
+use seq.Seq
+use creusot.int.UInt64
+use creusot.prelude.Any
+
+type t_Plane = { coeffs: Slice64.array Float64.t }
+
+type t_Point = { x: Float64.t; y: Float64.t; z: Float64.t }
+
+type t_Sphere = { center: t_Point; radius: Float64.t }
+
+type t_Direction = { u: Float64.t; v: Float64.t; w: Float64.t }
+
+type t_Option_f64 = None | Some Float64.t
+
+type t_Cylinder = { axis'0: t_Direction; radius'0: Float64.t; half_height'0: t_Option_f64 }
+
+type t_SurfaceKind = Plane t_Plane | Sphere t_Sphere | Cylinder t_Cylinder
+
+let elim_Cylinder (_x: t_SurfaceKind) (return (f0: t_Cylinder)) = any
+  [ _k (f0: t_Cylinder) -> {Cylinder f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Cylinder] match _x with
+      | Cylinder _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let clone_Cylinder (self: t_Cylinder) (return (x'0: t_Cylinder)) = any
+  [ return (result: t_Cylinder) -> (! return {result}) ]
+
+let elim_Sphere (_x: t_SurfaceKind) (return (f0: t_Sphere)) = any
+  [ _k (f0: t_Sphere) -> {Sphere f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Sphere] match _x with
+      | Sphere _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let clone_Sphere (self: t_Sphere) (return (x'0: t_Sphere)) = any [ return (result: t_Sphere) -> (! return {result}) ]
+
+let elim_Plane (_x: t_SurfaceKind) (return (f0: t_Plane)) = any
+  [ _k (f0: t_Plane) -> {Plane f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Plane] match _x with
+      | Plane _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+predicate inv_Seq_f64 [@inline:trivial] (_1: Seq.seq Float64.t) = true
+
+meta "rewrite_def" predicate inv_Seq_f64
+
+predicate invariant_array_f64_4 (self: Slice64.array Float64.t) =
+  [%#sarray] inv_Seq_f64 (Slice64.view self) /\ Seq.length (Slice64.view self) = UInt64.t'int (4: UInt64.t)
+
+predicate inv_array_f64_4 [@inline:trivial] (_1: Slice64.array Float64.t) = invariant_array_f64_4 _1
+
+meta "rewrite_def" predicate inv_array_f64_4
+
+predicate inv_Plane (_1: t_Plane)
+
+axiom inv_axiom [@rewrite]: forall _1: t_Plane [inv_Plane _1]. inv_Plane _1 = inv_array_f64_4 _1.coeffs
+
+predicate invariant_ref_Plane [@inline:trivial] (self: t_Plane) = [%#sinvariant] inv_Plane self
+
+meta "rewrite_def" predicate invariant_ref_Plane
+
+predicate inv_ref_Plane [@inline:trivial] (_1: t_Plane) = invariant_ref_Plane _1
+
+meta "rewrite_def" predicate inv_ref_Plane
+
+let clone_Plane (self: t_Plane) (return (x'0: t_Plane)) =
+{[@stop_split] [@expl:clone 'self' type invariant] [%#sgeometry'3] inv_ref_Plane self}
+  any
+  [ return (result: t_Plane) -> {[@stop_split] [@expl:clone result type invariant] [%#sgeometry'3] inv_Plane result}
+    (! return {result}) ]
+
+predicate inv_SurfaceKind (_1: t_SurfaceKind)
+
+axiom inv_axiom'0 [@rewrite]: forall _1: t_SurfaceKind [inv_SurfaceKind _1]. inv_SurfaceKind _1
+    = match _1 with
+      | Plane f0 -> inv_Plane f0
+      | Sphere f0 -> true
+      | Cylinder f0 -> true
+      end
+
+predicate invariant_ref_SurfaceKind [@inline:trivial] (self: t_SurfaceKind) = [%#sinvariant] inv_SurfaceKind self
+
+meta "rewrite_def" predicate invariant_ref_SurfaceKind
+
+predicate inv_ref_SurfaceKind [@inline:trivial] (_1: t_SurfaceKind) = invariant_ref_SurfaceKind _1
+
+meta "rewrite_def" predicate inv_ref_SurfaceKind
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let clone_SurfaceKind [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 131 44 131 61]
+  (self: t_SurfaceKind) (return (x'0: t_SurfaceKind)) =
+{[@stop_split] [@expl:clone 'self' type invariant] [%#sgeometry'2] inv_ref_SurfaceKind self}
+  (! bb0
+  [ bb0 = any
+    [ br0 (x0: t_Plane) -> {self = Plane x0} (! bb6)
+    | br1 (x0: t_Sphere) -> {self = Sphere x0} (! bb5)
+    | br2 (x0: t_Cylinder) -> {self = Cylinder x0} (! bb4) ]
+  | bb4 = s0
+    [ s0 = elim_Cylinder {self} (fun (r0: t_Cylinder) -> [ &__self_0'1 <- r0 ] s1)
+    | s1 = clone_Cylinder [%#sgeometry] {__self_0'1} (fun (_x: t_Cylinder) -> [ &_10 <- _x ] s2)
+    | s2 = [ &_ret <- Cylinder _10 ] s3
+    | s3 = return {_ret} ]
+  | bb5 = s0
+    [ s0 = elim_Sphere {self} (fun (r0: t_Sphere) -> [ &__self_0'0 <- r0 ] s1)
+    | s1 = clone_Sphere [%#sgeometry'0] {__self_0'0} (fun (_x: t_Sphere) -> [ &_7 <- _x ] s2)
+    | s2 = [ &_ret <- Sphere _7 ] s3
+    | s3 = return {_ret} ]
+  | bb6 = s0
+    [ s0 = elim_Plane {self} (fun (r0: t_Plane) -> [ &__self_0 <- r0 ] s1)
+    | s1 = clone_Plane [%#sgeometry'1] {__self_0} (fun (_x: t_Plane) -> [ &_4 <- _x ] s2)
+    | s2 = [ &_ret <- Plane _4 ] s3
+    | s3 = return {_ret} ] ]
+  [ & _ret: t_SurfaceKind = Any.any_l ()
+  | & self: t_SurfaceKind = self
+  | & __self_0: t_Plane = Any.any_l ()
+  | & _4: t_Plane = Any.any_l ()
+  | & __self_0'0: t_Sphere = Any.any_l ()
+  | & _7: t_Sphere = Any.any_l ()
+  | & __self_0'1: t_Cylinder = Any.any_l ()
+  | & _10: t_Cylinder = Any.any_l () ])
+  [ return (result: t_SurfaceKind) ->
+  {[@stop_split] [@expl:clone result type invariant] [%#sgeometry'2] inv_SurfaceKind result}
+    (! return {result}) ]

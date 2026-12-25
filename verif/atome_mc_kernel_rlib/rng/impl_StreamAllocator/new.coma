@@ -1,0 +1,123 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 147 4 147 78 *)
+
+(* rng::StreamAllocator *)
+
+let%span sconvert = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 100 19 100 61
+let%span sconvert'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 101 18 101 69
+let%span sconvert'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 242 18 242 31
+let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 148 21 148 22
+let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 148 49 148 50
+let%span srng'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 150 16 150 75
+let%span srng'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 150 16 150 82
+let%span srng'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 147 57 147 78
+let%span srng'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 141 14 146 5
+
+use creusot.int.UInt64
+use creusot.prelude.Char
+use seq.Seq
+use creusot.prelude.Any
+
+type t_String
+
+predicate precondition_from (self: ()) (args: string) = let s = args in true
+
+meta "rewrite_def" predicate precondition_from
+
+predicate inv_String (_1: t_String)
+
+function view_String (self: t_String) : Seq.seq Char.t
+
+function view_str (self: string) : Seq.seq Char.t
+
+let from_String (s: string) (return (x: t_String)) = any
+  [ return (result: t_String) ->
+  {[@stop_split] [@expl:from_String ensures] ([@stop_split] [@expl:from result type invariant] inv_String result)
+    /\ ([@stop_split] [@expl:from ensures] [%#sconvert'1] view_String result = view_str s)}
+    (! return {result}) ]
+
+predicate postcondition_from (self: ()) (args: string) (result: t_String) =
+  let s = args in inv_String result /\ ([%#sconvert'1] view_String result = view_str s)
+
+meta "rewrite_def" predicate postcondition_from
+
+let into_ref_str (self: string) (return (x: t_String)) =
+{[@stop_split] [@expl:into requires] [%#sconvert] precondition_from () self}
+  any
+  [ return (result: t_String) ->
+  {[@stop_split] [@expl:into_ref_str ensures] ([@stop_split] [@expl:into result type invariant] inv_String result)
+    /\ ([@stop_split] [@expl:into ensures] [%#sconvert'0] postcondition_from () self result)}
+    (! return {result}) ]
+
+type t_McError =
+  | Geometry t_String
+  | Tracking t_String
+  | Search t_String
+  | Rng t_String
+  | Compaction t_String
+  | Launch t_String
+  | Estimator t_String
+
+type t_StreamAllocator = { stride: UInt64.t; histories_per_batch: UInt64.t }
+
+type t_Result_StreamAllocator_McError = Ok t_StreamAllocator | Err t_McError
+
+predicate inv_McError (_1: t_McError)
+
+axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _1
+    = match _1 with
+      | Geometry f0 -> inv_String f0
+      | Tracking f0 -> inv_String f0
+      | Search f0 -> inv_String f0
+      | Rng f0 -> inv_String f0
+      | Compaction f0 -> inv_String f0
+      | Launch f0 -> inv_String f0
+      | Estimator f0 -> inv_String f0
+      end
+
+predicate inv_Result_StreamAllocator_McError (_1: t_Result_StreamAllocator_McError)
+
+axiom inv_axiom'0 [@rewrite]:
+  forall _1: t_Result_StreamAllocator_McError [inv_Result_StreamAllocator_McError _1]. inv_Result_StreamAllocator_McError _1
+    = match _1 with
+      | Ok f0 -> true
+      | Err f0 -> inv_McError f0
+      end
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let new [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 147 4 147 78]
+  (stride'0: UInt64.t) (histories_per_batch'0: UInt64.t) (return (x: t_Result_StreamAllocator_McError)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_7 <- stride'0 = ([%#srng] (0: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_7 = false} (! bb2) | br1 -> {_7} (! bb4) ] ]
+  | bb2 = s0
+    [ s0 = [ &_9 <- histories_per_batch'0 = ([%#srng'0] (0: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_9 = false} (! bb8) | br1 -> {_9} (! bb4) ] ]
+  | bb4 = s0
+    [ s0 = [ &_15 <- [%#srng'1] "allocator stride and histories_per_batch must be positive" ] s1
+    | s1 = into_ref_str [%#srng'2] {_15} (fun (_x: t_String) -> [ &_13 <- _x ] s2)
+    | s2 = [ &_12 <- Rng _13 ] s3
+    | s3 = [ &_ret <- Err _12 ] s4
+    | s4 = return {_ret} ]
+  | bb8 = s0
+    [ s0 = [ &_16 <- { stride = stride'0; histories_per_batch = histories_per_batch'0 } ] s1
+    | s1 = [ &_ret <- Ok _16 ] s2
+    | s2 = return {_ret} ] ]
+  [ & _ret: t_Result_StreamAllocator_McError = Any.any_l ()
+  | & stride'0: UInt64.t = stride'0
+  | & histories_per_batch'0: UInt64.t = histories_per_batch'0
+  | & _7: bool = Any.any_l ()
+  | & _9: bool = Any.any_l ()
+  | & _12: t_McError = Any.any_l ()
+  | & _13: t_String = Any.any_l ()
+  | & _15: string = Any.any_l ()
+  | & _16: t_StreamAllocator = Any.any_l () ])
+  [ return (result: t_Result_StreamAllocator_McError) ->
+  {[@stop_split] [@expl:new ensures] ([@stop_split] [@expl:new result type invariant] [%#srng'3] inv_Result_StreamAllocator_McError result)
+    /\ ([@stop_split] [@expl:new ensures] [%#srng'4] match result with
+      | Ok alloc -> alloc.stride = stride'0 /\ alloc.histories_per_batch = histories_per_batch'0
+      | Err _ -> true
+      end)}
+    (! return {result}) ]

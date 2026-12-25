@@ -1,0 +1,149 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 176 27 176 42 *)
+
+(* <woodcock::DeltaStep as std::fmt::Debug> *)
+
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 98 20 98 44
+let%span swoodcock = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 176 27 176 42
+let%span swoodcock'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 194 8 194 21
+let%span swoodcock'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 186 8 186 21
+let%span swoodcock'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 181 8 181 21
+
+use creusot.float.Float64
+use creusot.prelude.MutBorrow
+use creusot.prelude.Any
+
+type t_DeltaStep = Collision Float64.t | Virtual Float64.t | Boundary Float64.t
+
+let elim_Boundary (_x: t_DeltaStep) (return (distance: Float64.t)) = any
+  [ _k (distance: Float64.t) -> {Boundary distance = _x} (! return {distance})
+  | _chk -> (! {[@expl:elim Boundary] match _x with
+      | Boundary _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+type dyn_Debug
+
+function dyn_Debug_of_ref_f64 (x: Float64.t) : dyn_Debug
+
+type t_Formatter
+
+predicate inv_Formatter (_1: t_Formatter)
+
+type t_Result_unit_Error = Ok () | Err ()
+
+predicate invariant_refmut_Formatter [@inline:trivial] (self: MutBorrow.t t_Formatter) =
+  [%#sinvariant] inv_Formatter self.current /\ inv_Formatter self.final
+
+meta "rewrite_def" predicate invariant_refmut_Formatter
+
+predicate inv_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatter) = invariant_refmut_Formatter _1
+
+meta "rewrite_def" predicate inv_refmut_Formatter
+
+let debug_struct_field1_finish (self: MutBorrow.t t_Formatter) (name: string) (name1: string) (value1: dyn_Debug)
+  (return (x: t_Result_unit_Error)) =
+{[@stop_split] [@expl:debug_struct_field1_finish 'self' type invariant] inv_refmut_Formatter self}
+  any [ return (result: t_Result_unit_Error) -> (! return {result}) ]
+
+predicate resolve_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatter) = _1.final = _1.current
+
+meta "rewrite_def" predicate resolve_refmut_Formatter
+
+let elim_Virtual (_x: t_DeltaStep) (return (distance: Float64.t)) = any
+  [ _k (distance: Float64.t) -> {Virtual distance = _x} (! return {distance})
+  | _chk -> (! {[@expl:elim Virtual] match _x with
+      | Virtual _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let elim_Collision (_x: t_DeltaStep) (return (distance: Float64.t)) = any
+  [ _k (distance: Float64.t) -> {Collision distance = _x} (! return {distance})
+  | _chk -> (! {[@expl:elim Collision] match _x with
+      | Collision _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let fmt_DeltaStep [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 176 27 176 42]
+  (self: t_DeltaStep) (f: MutBorrow.t t_Formatter) (return (x: t_Result_unit_Error)) =
+{[@stop_split] [@expl:fmt 'f' type invariant] [%#swoodcock] inv_refmut_Formatter f}
+  (! bb0
+  [ bb0 = any
+    [ br0 (x0: Float64.t) -> {self = Collision x0} (! bb6)
+    | br1 (x0: Float64.t) -> {self = Virtual x0} (! bb5)
+    | br2 (x0: Float64.t) -> {self = Boundary x0} (! bb4) ]
+  | bb4 = s0
+    [ s0 = elim_Boundary {self} (fun (rdistance: Float64.t) -> [ &__self_0'1 <- rdistance ] s1)
+    | s1 = [ &_25 <- [%#swoodcock] "Boundary" ] s2
+    | s2 = [ &_27 <- [%#swoodcock'0] "distance" ] s3
+    | s3 = [ &_30 <- __self_0'1 ] s4
+    | s4 = [ &_28 <- dyn_Debug_of_ref_f64 _30 ] s5
+    | s5 = MutBorrow.borrow_final <t_Formatter> {f.current} {MutBorrow.get_id f}
+        (fun (_bor: MutBorrow.t t_Formatter) ->
+          [ &_23 <- _bor ] -{inv_Formatter _bor.final}-
+          [ &f <- { f with current = _bor.final } ] s6)
+      [ _ck -> (! {[@expl:type invariant] inv_Formatter f.current} any) ]
+    | s6 = debug_struct_field1_finish [%#swoodcock] {_23} {_25} {_27} {_28}
+        (fun (_x: t_Result_unit_Error) -> [ &_ret <- _x ] s7)
+    | s7 = s8 [ _ck -> (! {[@expl:type invariant] inv_refmut_Formatter f} any) ]
+    | s8 = -{resolve_refmut_Formatter f}- s9
+    | s9 = return {_ret} ]
+  | bb5 = s0
+    [ s0 = elim_Virtual {self} (fun (rdistance: Float64.t) -> [ &__self_0'0 <- rdistance ] s1)
+    | s1 = [ &_16 <- [%#swoodcock] "Virtual" ] s2
+    | s2 = [ &_18 <- [%#swoodcock'1] "distance" ] s3
+    | s3 = [ &_21 <- __self_0'0 ] s4
+    | s4 = [ &_19 <- dyn_Debug_of_ref_f64 _21 ] s5
+    | s5 = MutBorrow.borrow_final <t_Formatter> {f.current} {MutBorrow.get_id f}
+        (fun (_bor: MutBorrow.t t_Formatter) ->
+          [ &_14 <- _bor ] -{inv_Formatter _bor.final}-
+          [ &f <- { f with current = _bor.final } ] s6)
+      [ _ck -> (! {[@expl:type invariant] inv_Formatter f.current} any) ]
+    | s6 = debug_struct_field1_finish [%#swoodcock] {_14} {_16} {_18} {_19}
+        (fun (_x: t_Result_unit_Error) -> [ &_ret <- _x ] s7)
+    | s7 = s8 [ _ck -> (! {[@expl:type invariant] inv_refmut_Formatter f} any) ]
+    | s8 = -{resolve_refmut_Formatter f}- s9
+    | s9 = return {_ret} ]
+  | bb6 = s0
+    [ s0 = elim_Collision {self} (fun (rdistance: Float64.t) -> [ &__self_0 <- rdistance ] s1)
+    | s1 = [ &_7 <- [%#swoodcock] "Collision" ] s2
+    | s2 = [ &_9 <- [%#swoodcock'2] "distance" ] s3
+    | s3 = [ &_12 <- __self_0 ] s4
+    | s4 = [ &_10 <- dyn_Debug_of_ref_f64 _12 ] s5
+    | s5 = MutBorrow.borrow_final <t_Formatter> {f.current} {MutBorrow.get_id f}
+        (fun (_bor: MutBorrow.t t_Formatter) ->
+          [ &_5 <- _bor ] -{inv_Formatter _bor.final}-
+          [ &f <- { f with current = _bor.final } ] s6)
+      [ _ck -> (! {[@expl:type invariant] inv_Formatter f.current} any) ]
+    | s6 = debug_struct_field1_finish [%#swoodcock] {_5} {_7} {_9} {_10}
+        (fun (_x: t_Result_unit_Error) -> [ &_ret <- _x ] s7)
+    | s7 = s8 [ _ck -> (! {[@expl:type invariant] inv_refmut_Formatter f} any) ]
+    | s8 = -{resolve_refmut_Formatter f}- s9
+    | s9 = return {_ret} ] ]
+  [ & _ret: t_Result_unit_Error = Any.any_l ()
+  | & self: t_DeltaStep = self
+  | & f: MutBorrow.t t_Formatter = f
+  | & __self_0: Float64.t = Any.any_l ()
+  | & _5: MutBorrow.t t_Formatter = Any.any_l ()
+  | & _7: string = Any.any_l ()
+  | & _9: string = Any.any_l ()
+  | & _10: dyn_Debug = Any.any_l ()
+  | & _12: Float64.t = Any.any_l ()
+  | & __self_0'0: Float64.t = Any.any_l ()
+  | & _14: MutBorrow.t t_Formatter = Any.any_l ()
+  | & _16: string = Any.any_l ()
+  | & _18: string = Any.any_l ()
+  | & _19: dyn_Debug = Any.any_l ()
+  | & _21: Float64.t = Any.any_l ()
+  | & __self_0'1: Float64.t = Any.any_l ()
+  | & _23: MutBorrow.t t_Formatter = Any.any_l ()
+  | & _25: string = Any.any_l ()
+  | & _27: string = Any.any_l ()
+  | & _28: dyn_Debug = Any.any_l ()
+  | & _30: Float64.t = Any.any_l () ]) [ return (result: t_Result_unit_Error) -> (! return {result}) ]

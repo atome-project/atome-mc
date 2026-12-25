@@ -1,0 +1,56 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 159 4 165 29 *)
+
+(* <search::GridSearch as search::BracketSearch> *)
+
+let%span ssearch = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 165 9 165 29
+let%span ssearch'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 96 9 96 29
+
+use creusot.slice.Slice64
+use creusot.float.Float64
+use creusot.int.UInt64
+
+type t_Bracket = { lo: UInt64.t; hi: UInt64.t; t: Float64.t }
+
+type t_String
+
+type t_McError =
+  | Geometry t_String
+  | Tracking t_String
+  | Search t_String
+  | Rng t_String
+  | Compaction t_String
+  | Launch t_String
+  | Estimator t_String
+
+type t_Result_f64_McError = Ok Float64.t | Err t_McError
+
+predicate inv_String (_1: t_String)
+
+predicate inv_McError (_1: t_McError)
+
+axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _1
+    = match _1 with
+      | Geometry f0 -> inv_String f0
+      | Tracking f0 -> inv_String f0
+      | Search f0 -> inv_String f0
+      | Rng f0 -> inv_String f0
+      | Compaction f0 -> inv_String f0
+      | Launch f0 -> inv_String f0
+      | Estimator f0 -> inv_String f0
+      end
+
+predicate inv_Result_f64_McError (_1: t_Result_f64_McError)
+
+axiom inv_axiom'0 [@rewrite]: forall _1: t_Result_f64_McError [inv_Result_f64_McError _1]. inv_Result_f64_McError _1
+    = match _1 with
+      | Ok f0 -> true
+      | Err f0 -> inv_McError f0
+      end
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+goal refines:
+  forall self: (), grid: Slice64.slice Float64.t, values: Slice64.slice Float64.t, b: t_Bracket, e: Float64.t. forall result: t_Result_f64_McError. ([%#ssearch] inv_Result_f64_McError result)
+      -> ([%#ssearch'0] inv_Result_f64_McError result)

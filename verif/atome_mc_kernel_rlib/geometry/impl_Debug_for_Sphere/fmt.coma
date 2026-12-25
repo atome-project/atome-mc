@@ -1,0 +1,84 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 109 27 109 42 *)
+
+(* <geometry::Sphere as std::fmt::Debug> *)
+
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 98 20 98 44
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 109 27 109 42
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 112 4 112 17
+let%span sgeometry'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 114 4 114 15
+
+use creusot.float.Float64
+use creusot.prelude.MutBorrow
+use creusot.prelude.Any
+
+type t_Point = { x: Float64.t; y: Float64.t; z: Float64.t }
+
+type t_Sphere = { center: t_Point; radius: Float64.t }
+
+type dyn_Debug
+
+function dyn_Debug_of_Point (x'0: t_Point) : dyn_Debug
+
+function dyn_Debug_of_ref_f64 (x'0: Float64.t) : dyn_Debug
+
+type t_Formatter
+
+predicate inv_Formatter (_1: t_Formatter)
+
+type t_Result_unit_Error = Ok () | Err ()
+
+predicate invariant_refmut_Formatter [@inline:trivial] (self: MutBorrow.t t_Formatter) =
+  [%#sinvariant] inv_Formatter self.current /\ inv_Formatter self.final
+
+meta "rewrite_def" predicate invariant_refmut_Formatter
+
+predicate inv_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatter) = invariant_refmut_Formatter _1
+
+meta "rewrite_def" predicate inv_refmut_Formatter
+
+let debug_struct_field2_finish (self: MutBorrow.t t_Formatter) (name: string) (name1: string) (value1: dyn_Debug)
+  (name2: string) (value2: dyn_Debug) (return (x'0: t_Result_unit_Error)) =
+{[@stop_split] [@expl:debug_struct_field2_finish 'self' type invariant] inv_refmut_Formatter self}
+  any [ return (result: t_Result_unit_Error) -> (! return {result}) ]
+
+predicate resolve_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatter) = _1.final = _1.current
+
+meta "rewrite_def" predicate resolve_refmut_Formatter
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let fmt_Sphere [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 109 27 109 42]
+  (self: t_Sphere) (f: MutBorrow.t t_Formatter) (return (x'0: t_Result_unit_Error)) =
+{[@stop_split] [@expl:fmt 'f' type invariant] [%#sgeometry] inv_refmut_Formatter f}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_5 <- [%#sgeometry] "Sphere" ] s1
+    | s1 = [ &_7 <- [%#sgeometry'0] "center" ] s2
+    | s2 = [ &_10 <- self.center ] s3
+    | s3 = [ &_8 <- dyn_Debug_of_Point _10 ] s4
+    | s4 = [ &_12 <- [%#sgeometry'1] "radius" ] s5
+    | s5 = [ &_15 <- self.radius ] s6
+    | s6 = [ &_13 <- dyn_Debug_of_ref_f64 _15 ] s7
+    | s7 = MutBorrow.borrow_final <t_Formatter> {f.current} {MutBorrow.get_id f}
+        (fun (_bor: MutBorrow.t t_Formatter) ->
+          [ &_3 <- _bor ] -{inv_Formatter _bor.final}-
+          [ &f <- { f with current = _bor.final } ] s8)
+      [ _ck -> (! {[@expl:type invariant] inv_Formatter f.current} any) ]
+    | s8 = debug_struct_field2_finish [%#sgeometry] {_3} {_5} {_7} {_8} {_12} {_13}
+        (fun (_x: t_Result_unit_Error) -> [ &_ret <- _x ] s9)
+    | s9 = s10 [ _ck -> (! {[@expl:type invariant] inv_refmut_Formatter f} any) ]
+    | s10 = -{resolve_refmut_Formatter f}- s11
+    | s11 = return {_ret} ] ]
+  [ & _ret: t_Result_unit_Error = Any.any_l ()
+  | & self: t_Sphere = self
+  | & f: MutBorrow.t t_Formatter = f
+  | & _3: MutBorrow.t t_Formatter = Any.any_l ()
+  | & _5: string = Any.any_l ()
+  | & _7: string = Any.any_l ()
+  | & _8: dyn_Debug = Any.any_l ()
+  | & _10: t_Point = Any.any_l ()
+  | & _12: string = Any.any_l ()
+  | & _13: dyn_Debug = Any.any_l ()
+  | & _15: Float64.t = Any.any_l () ]) [ return (result: t_Result_unit_Error) -> (! return {result}) ]

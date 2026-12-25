@@ -1,0 +1,14 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 101 29 101 36 *)
+
+(* <search::GridSearch as std::default::Default> *)
+
+use creusot.prelude.Any
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let default_GridSearch [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 101 29 101 36]
+  (return (x: ())) = (! bb0
+  [ bb0 = s0 [ s0 = [ &_ret <- () ] s1 | s1 = return {_ret} ] ] [ & _ret: () = Any.any_l () ])
+  [ return (result: ()) -> (! return {result}) ]

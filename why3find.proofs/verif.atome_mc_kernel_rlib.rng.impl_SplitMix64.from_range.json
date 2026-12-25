@@ -1,0 +1,23 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_branch_Result_u64_McError": { "prover": "alt-ergo", "time": 0.023 },
+      "vc_checked_add": { "prover": "alt-ergo", "time": 0.018 },
+      "vc_closure0": { "prover": "alt-ergo", "time": 0.018 },
+      "vc_elim_Break": { "prover": "alt-ergo", "time": 0.023 },
+      "vc_elim_Continue": { "prover": "alt-ergo", "time": 0.028 },
+      "vc_from_McError": { "prover": "alt-ergo", "time": 0.021 },
+      "vc_from_String": { "prover": "alt-ergo", "time": 0.021 },
+      "vc_from_range": { "prover": "alt-ergo", "time": 0.109 },
+      "vc_from_residual_Result_SplitMix64_McError": {
+        "prover": "alt-ergo",
+        "time": 0.021
+      },
+      "vc_into_ref_str": { "prover": "alt-ergo", "time": 0.02 },
+      "vc_ok_or_else_u64": { "prover": "alt-ergo", "time": 0.019 },
+      "vc_wrapping_add": { "prover": "alt-ergo", "time": 0.026 },
+      "vc_wrapping_mul": { "prover": "alt-ergo", "time": 0.025 }
+    }
+  }
+}

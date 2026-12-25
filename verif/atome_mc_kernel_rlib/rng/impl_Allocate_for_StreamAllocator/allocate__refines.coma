@@ -1,0 +1,61 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 197 4 197 80 *)
+
+(* <rng::StreamAllocator as rng::Allocate> *)
+
+let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 197 52 197 80
+let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 189 14 196 5
+let%span srng'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 185 52 185 80
+
+use creusot.int.UInt64
+
+type t_StreamAllocator = { stride: UInt64.t; histories_per_batch: UInt64.t }
+
+type t_StreamRange = { batch'0: UInt64.t; history'0: UInt64.t; base'0: UInt64.t; stride'0: UInt64.t }
+
+type t_String
+
+type t_McError =
+  | Geometry t_String
+  | Tracking t_String
+  | Search t_String
+  | Rng t_String
+  | Compaction t_String
+  | Launch t_String
+  | Estimator t_String
+
+type t_Result_StreamRange_McError = Ok t_StreamRange | Err t_McError
+
+predicate inv_String (_1: t_String)
+
+predicate inv_McError (_1: t_McError)
+
+axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _1
+    = match _1 with
+      | Geometry f0 -> inv_String f0
+      | Tracking f0 -> inv_String f0
+      | Search f0 -> inv_String f0
+      | Rng f0 -> inv_String f0
+      | Compaction f0 -> inv_String f0
+      | Launch f0 -> inv_String f0
+      | Estimator f0 -> inv_String f0
+      end
+
+predicate inv_Result_StreamRange_McError (_1: t_Result_StreamRange_McError)
+
+axiom inv_axiom'0 [@rewrite]:
+  forall _1: t_Result_StreamRange_McError [inv_Result_StreamRange_McError _1]. inv_Result_StreamRange_McError _1
+    = match _1 with
+      | Ok f0 -> true
+      | Err f0 -> inv_McError f0
+      end
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+goal refines:
+  forall self: t_StreamAllocator, batch: UInt64.t, history: UInt64.t. forall result: t_Result_StreamRange_McError. ([%#srng] inv_Result_StreamRange_McError result)
+        /\ ([%#srng'0] match result with
+          | Ok range -> range.batch'0 = batch /\ range.history'0 = history /\ range.stride'0 = self.stride
+          | Err _ -> true
+          end) -> ([%#srng'1] inv_Result_StreamRange_McError result)

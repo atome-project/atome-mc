@@ -1,0 +1,50 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 329 0 329 43 *)
+
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 330 12 330 26
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 329 29 329 43
+let%span sarray = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/array.rs" 11 20 11 51
+
+use creusot.slice.Slice64
+use creusot.float.Float64
+use creusot.prelude.Any
+use seq.Seq
+use creusot.int.UInt64
+
+type t_Direction = { u: Float64.t; v: Float64.t; w: Float64.t }
+
+predicate inv_Seq_Direction [@inline:trivial] (_1: Seq.seq t_Direction) = true
+
+meta "rewrite_def" predicate inv_Seq_Direction
+
+predicate invariant_array_Direction_6 (self: Slice64.array t_Direction) =
+  [%#sarray] inv_Seq_Direction (Slice64.view self) /\ Seq.length (Slice64.view self) = UInt64.t'int (6: UInt64.t)
+
+predicate inv_array_Direction_6 [@inline:trivial] (_1: Slice64.array t_Direction) = invariant_array_Direction_6 _1
+
+meta "rewrite_def" predicate inv_array_Direction_6
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let hex_edge_normals [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 329 0 329 43]
+  (return (x: Slice64.array t_Direction)) = (! bb0
+  [ bb0 = {[%#sgeometry] false} any ]
+  [ & _ret: Slice64.array t_Direction = Any.any_l ()
+  | & h: Float64.t = Any.any_l ()
+  | & _2: Float64.t = Any.any_l ()
+  | & _3: t_Direction = Any.any_l ()
+  | & _4: t_Direction = Any.any_l ()
+  | & _5: Float64.t = Any.any_l ()
+  | & _6: t_Direction = Any.any_l ()
+  | & _7: Float64.t = Any.any_l ()
+  | & _8: t_Direction = Any.any_l ()
+  | & _9: t_Direction = Any.any_l ()
+  | & _10: Float64.t = Any.any_l ()
+  | & _11: Float64.t = Any.any_l ()
+  | & _12: t_Direction = Any.any_l ()
+  | & _13: Float64.t = Any.any_l ()
+  | & _14: Float64.t = Any.any_l () ])
+  [ return (result: Slice64.array t_Direction) ->
+  {[@stop_split] [@expl:hex_edge_normals result type invariant] [%#sgeometry'0] inv_array_Direction_6 result}
+    (! return {result}) ]

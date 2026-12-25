@@ -1,0 +1,197 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 300 4 304 20 *)
+
+(* geometry::HexLattice *)
+
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 98 20 98 44
+let%span siter = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/iter.rs" 120 26 123 17
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 305 23 305 44
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 305 47 305 50
+let%span sgeometry'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 307 22 307 40
+let%span sgeometry'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 307 22 307 40
+let%span sgeometry'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 308 24 308 39
+let%span sgeometry'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 309 15 309 26
+let%span sgeometry'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 329 29 329 43
+let%span sarray = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/array.rs" 168 18 168 22
+let%span sarray'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/array.rs" 88 20 88 58
+let%span sarray'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/array.rs" 83 20 83 47
+let%span sarray'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/array.rs" 11 20 11 51
+let%span sarray'3 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/array.rs" 92 14 92 47
+let%span sarray'4 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/array.rs" 98 15 98 32
+let%span sarray'5 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/array.rs" 99 15 99 32
+let%span sarray'6 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/array.rs" 100 14 100 42
+
+use creusot.int.UInt32
+use creusot.float.Float64
+use creusot.slice.Slice64
+use seq.Seq
+use creusot.int.UInt64
+use creusot.prelude.MutBorrow
+use creusot.prelude.Any
+
+type t_HexLattice = { pitch: Float64.t; rings: UInt32.t }
+
+let from_f64 (value: UInt32.t) (return (x: Float64.t)) = any [ return (result: Float64.t) -> (! return {result}) ]
+
+type t_Option_f64 = None | Some Float64.t
+
+type t_Direction = { u: Float64.t; v: Float64.t; w: Float64.t }
+
+predicate inv_Seq_Direction [@inline:trivial] (_1: Seq.seq t_Direction) = true
+
+meta "rewrite_def" predicate inv_Seq_Direction
+
+predicate invariant_array_Direction_6 (self: Slice64.array t_Direction) =
+  [%#sarray'2] inv_Seq_Direction (Slice64.view self) /\ Seq.length (Slice64.view self) = UInt64.t'int (6: UInt64.t)
+
+predicate inv_array_Direction_6 [@inline:trivial] (_1: Slice64.array t_Direction) = invariant_array_Direction_6 _1
+
+meta "rewrite_def" predicate inv_array_Direction_6
+
+let hex_edge_normals (return (x: Slice64.array t_Direction)) = any
+  [ return (result: Slice64.array t_Direction) ->
+  {[@stop_split] [@expl:hex_edge_normals result type invariant] [%#sgeometry'5] inv_array_Direction_6 result}
+    (! return {result}) ]
+
+type t_IntoIter_Direction
+
+predicate inv_IntoIter_Direction (_1: t_IntoIter_Direction)
+
+function view_IntoIter_Direction (self: t_IntoIter_Direction) : Seq.seq t_Direction
+
+let into_iter_array_Direction_6 (self: Slice64.array t_Direction) (return (x: t_IntoIter_Direction)) =
+{[@stop_split] [@expl:into_iter 'self' type invariant] inv_array_Direction_6 self}
+  any
+  [ return (result: t_IntoIter_Direction) ->
+  {[@stop_split] [@expl:into_iter_array_Direction_6 ensures] ([@stop_split] [@expl:into_iter result type invariant] inv_IntoIter_Direction result)
+    /\ ([@stop_split] [@expl:into_iter ensures] [%#sarray] Slice64.view self = view_IntoIter_Direction result)}
+    (! return {result}) ]
+
+type t_Option_Direction = None'0 | Some'0 t_Direction
+
+predicate invariant_refmut_IntoIter_Direction [@inline:trivial] (self: MutBorrow.t t_IntoIter_Direction) =
+  [%#sinvariant] inv_IntoIter_Direction self.current /\ inv_IntoIter_Direction self.final
+
+meta "rewrite_def" predicate invariant_refmut_IntoIter_Direction
+
+predicate inv_refmut_IntoIter_Direction [@inline:trivial] (_1: MutBorrow.t t_IntoIter_Direction) =
+  invariant_refmut_IntoIter_Direction _1
+
+meta "rewrite_def" predicate inv_refmut_IntoIter_Direction
+
+predicate produces_IntoIter_Direction (self: t_IntoIter_Direction) (visited: Seq.seq t_Direction) (o: t_IntoIter_Direction) =
+  [%#sarray'1] view_IntoIter_Direction self = Seq.(++) visited (view_IntoIter_Direction o)
+
+function produces_trans_IntoIter_Direction (a: t_IntoIter_Direction) (ab: Seq.seq t_Direction) (b: t_IntoIter_Direction) (bc: Seq.seq t_Direction) (c: t_IntoIter_Direction) : ()
+
+axiom produces_trans_IntoIter_Direction_spec:
+  forall a: t_IntoIter_Direction, ab: Seq.seq t_Direction, b: t_IntoIter_Direction, bc: Seq.seq t_Direction, c: t_IntoIter_Direction. ([%#sarray'4] produces_IntoIter_Direction a ab b)
+    -> ([%#sarray'5] produces_IntoIter_Direction b bc c)
+    -> ([%#sarray'6] produces_IntoIter_Direction a (Seq.(++) ab bc) c)
+
+function produces_refl_IntoIter_Direction (self: t_IntoIter_Direction) : ()
+
+axiom produces_refl_IntoIter_Direction_spec:
+  forall self: t_IntoIter_Direction. [%#sarray'3] produces_IntoIter_Direction self (Seq.empty: Seq.seq t_Direction) self
+
+predicate resolve_refmut_IntoIter_Direction [@inline:trivial] (_1: MutBorrow.t t_IntoIter_Direction) =
+  _1.final = _1.current
+
+meta "rewrite_def" predicate resolve_refmut_IntoIter_Direction
+
+predicate completed_IntoIter_Direction (self: MutBorrow.t t_IntoIter_Direction) =
+  [%#sarray'0] resolve_refmut_IntoIter_Direction self
+  /\ view_IntoIter_Direction self.current = (Seq.empty: Seq.seq t_Direction)
+
+let next_IntoIter_Direction (self: MutBorrow.t t_IntoIter_Direction) (return (x: t_Option_Direction)) =
+{[@stop_split] [@expl:next 'self' type invariant] inv_refmut_IntoIter_Direction self}
+  any
+  [ return (result: t_Option_Direction) -> {[@stop_split] [@expl:next ensures] [%#siter] match result with
+      | None'0 -> completed_IntoIter_Direction self
+      | Some'0 v'0 -> produces_IntoIter_Direction self.current (Seq.singleton v'0) self.final
+      end}
+    (! return {result}) ]
+
+let elim_Some (_x: t_Option_Direction) (return (f0: t_Direction)) = any
+  [ _k (f0: t_Direction) -> {Some'0 f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Some] match _x with
+      | Some'0 _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let dot (self: t_Direction) (o: t_Direction) (return (x: Float64.t)) = any
+  [ return (result: Float64.t) -> (! return {result}) ]
+
+predicate resolve_IntoIter_Direction (_1: t_IntoIter_Direction)
+
+type t_Point = { x: Float64.t; y: Float64.t; z: Float64.t }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let distance_to_lattice_boundary [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 300 4 304 20]
+  (self: t_HexLattice) (p: t_Point) (dir: t_Direction) (return (x'0: t_Option_f64)) = (! bb0
+  [ bb0 = s0
+    [ s0 = from_f64 [%#sgeometry] {self.rings} (fun (_x: Float64.t) -> [ &_6 <- _x ] s1)
+    | s1 = [ &_5 <- Float64.add _6 ([%#sgeometry'0] (0x1.000000000000p-1: Float64.t)) ] s2
+    | s2 = [ &apothem <- Float64.mul _5 self.pitch ] s3
+    | s3 = [ &best <- None ] s4
+    | s4 = hex_edge_normals [%#sgeometry'1] (fun (_x: Slice64.array t_Direction) -> [ &_12 <- _x ] s5)
+    | s5 = into_iter_array_Direction_6 [%#sgeometry'2] {_12} (fun (_x: t_IntoIter_Direction) -> [ &_11 <- _x ] s6)
+    | s6 = [ &iter <- _11 ] s7
+    | s7 = MutBorrow.borrow_mut <t_IntoIter_Direction> {iter}
+        (fun (_bor: MutBorrow.t t_IntoIter_Direction) ->
+          [ &_18 <- _bor ] -{inv_IntoIter_Direction _bor.final}-
+          [ &iter <- _bor.final ] s8) [ _ck -> (! {[@expl:type invariant] inv_IntoIter_Direction iter} any) ]
+    | s8 = MutBorrow.borrow_final <t_IntoIter_Direction> {_18.current} {MutBorrow.get_id _18}
+        (fun (_bor: MutBorrow.t t_IntoIter_Direction) ->
+          [ &_17 <- _bor ] -{inv_IntoIter_Direction _bor.final}-
+          [ &_18 <- { _18 with current = _bor.final } ] s9)
+      [ _ck -> (! {[@expl:type invariant] inv_IntoIter_Direction _18.current} any) ]
+    | s9 = next_IntoIter_Direction [%#sgeometry'2] {_17} (fun (_x: t_Option_Direction) -> [ &_16 <- _x ] s10)
+    | s10 = s11 [ _ck -> (! {[@expl:type invariant] inv_refmut_IntoIter_Direction _18} any) ]
+    | s11 = -{resolve_refmut_IntoIter_Direction _18}- s12
+    | s12 = any [ br0 -> {_16 = None'0} (! bb8) | br1 (x0: t_Direction) -> {_16 = Some'0 x0} (! bb9) ] ]
+  | bb9 = s0
+    [ s0 = elim_Some {_16} (fun (r0: t_Direction) -> [ &normal <- r0 ] s1)
+    | s1 = dot [%#sgeometry'3] {normal} {dir} (fun (_x: Float64.t) -> [ &denom <- _x ] s2)
+    | s2 = {[%#sgeometry'4] false} any ]
+  | bb8 = s0
+    [ s0 = s1 [ _ck -> (! {[@expl:type invariant] inv_IntoIter_Direction iter} any) ]
+    | s1 = -{resolve_IntoIter_Direction iter}- s2
+    | s2 = [ &_ret <- best ] s3
+    | s3 = return {_ret} ] ]
+  [ & _ret: t_Option_f64 = Any.any_l ()
+  | & self: t_HexLattice = self
+  | & p: t_Point = p
+  | & dir: t_Direction = dir
+  | & apothem: Float64.t = Any.any_l ()
+  | & _5: Float64.t = Any.any_l ()
+  | & _6: Float64.t = Any.any_l ()
+  | & best: t_Option_f64 = Any.any_l ()
+  | & _11: t_IntoIter_Direction = Any.any_l ()
+  | & _12: Slice64.array t_Direction = Any.any_l ()
+  | & iter: t_IntoIter_Direction = Any.any_l ()
+  | & _16: t_Option_Direction = Any.any_l ()
+  | & _17: MutBorrow.t t_IntoIter_Direction = Any.any_l ()
+  | & _18: MutBorrow.t t_IntoIter_Direction = Any.any_l ()
+  | & normal: t_Direction = Any.any_l ()
+  | & denom: Float64.t = Any.any_l ()
+  | & _26: bool = Any.any_l ()
+  | & _27: Float64.t = Any.any_l ()
+  | & num: Float64.t = Any.any_l ()
+  | & _31: Float64.t = Any.any_l ()
+  | & _32: Float64.t = Any.any_l ()
+  | & _33: t_Point = Any.any_l ()
+  | & _34: t_Direction = Any.any_l ()
+  | & _35: t_Direction = Any.any_l ()
+  | & t: Float64.t = Any.any_l ()
+  | & _37: Float64.t = Any.any_l ()
+  | & _38: Float64.t = Any.any_l ()
+  | & _39: bool = Any.any_l ()
+  | & _40: Float64.t = Any.any_l ()
+  | & _41: bool = Any.any_l ()
+  | & _44: Float64.t = Any.any_l ()
+  | & _45: t_Option_f64 = Any.any_l ()
+  | & _46: Float64.t = Any.any_l () ]) [ return (result: t_Option_f64) -> (! return {result}) ]

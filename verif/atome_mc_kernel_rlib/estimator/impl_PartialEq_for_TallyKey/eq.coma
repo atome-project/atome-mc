@@ -1,0 +1,37 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 78 23 78 32 *)
+
+(* <estimator::TallyKey as std::cmp::PartialEq> *)
+
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 81 4 81 19
+let%span sestimator'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 83 4 83 27
+
+use creusot.int.UInt32
+use creusot.prelude.Any
+
+type t_TallyId = { cell: UInt32.t; reaction: UInt32.t; energy_bin: UInt32.t }
+
+type t_EstimatorKind = TrackLength | Collision | SurfaceCurrent
+
+type t_TallyKey = { id: t_TallyId; kind: t_EstimatorKind }
+
+let eq_TallyId (self: t_TallyId) (other: t_TallyId) (return (x: bool)) = any
+  [ return (result: bool) -> (! return {result}) ]
+
+let eq_EstimatorKind (self: t_EstimatorKind) (other: t_EstimatorKind) (return (x: bool)) = any
+  [ return (result: bool) -> (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let eq_TallyKey [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 78 23 78 32]
+  (self: t_TallyKey) (other: t_TallyKey) (return (x: bool)) = (! bb0
+  [ bb0 = s0
+    [ s0 = eq_TallyId [%#sestimator] {self.id} {other.id} (fun (_x: bool) -> [ &_3 <- _x ] s1)
+    | s1 = any [ br0 -> {_3 = false} (! bb3) | br1 -> {_3} (! bb2) ] ]
+  | bb2 = s0
+    [ s0 = eq_EstimatorKind [%#sestimator'0] {self.kind} {other.kind} (fun (_x: bool) -> [ &_ret <- _x ] s1)
+    | s1 = return {_ret} ]
+  | bb3 = s0 [ s0 = [ &_ret <- [%#sestimator'0] false ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l () | & self: t_TallyKey = self | & other: t_TallyKey = other | & _3: bool = Any.any_l () ])
+  [ return (result: bool) -> (! return {result}) ]

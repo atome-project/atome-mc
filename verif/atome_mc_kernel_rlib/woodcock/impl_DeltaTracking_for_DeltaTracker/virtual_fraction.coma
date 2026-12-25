@@ -1,0 +1,71 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 333 4 333 37 *)
+
+(* <woodcock::DeltaTracker as woodcock::DeltaTracking> *)
+
+let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 447 20 448 51
+let%span snum'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 451 26 451 83
+let%span snum'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 452 26 452 83
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span swoodcock = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 334 25 334 85
+let%span swoodcock'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 335 25 335 26
+let%span swoodcock'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 336 19 336 22
+let%span swoodcock'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 338 8 338 42
+let%span swoodcock'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 338 45 338 66
+
+use creusot.int.UInt32
+use creusot.float.Float64
+use creusot.prelude.Any
+use int.Int
+
+type t_DeltaTracker = { real_collisions: UInt32.t; virtual_collisions: UInt32.t; boundary_events: UInt32.t }
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+constant const_MIN: UInt32.t = (0: UInt32.t)
+
+constant const_MAX: UInt32.t = (4294967295: UInt32.t)
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+let saturating_add (self: UInt32.t) (rhs: UInt32.t) (return (x: UInt32.t)) = any
+  [ return (result: UInt32.t) ->
+  {[@stop_split] [@expl:saturating_add ensures] ([@stop_split] [@expl:saturating_add ensures #0] [%#snum] ge_log_Int (UInt32.t'int self
+          + UInt32.t'int rhs) (UInt32.t'int const_MIN)
+        /\ UInt32.t'int self + UInt32.t'int rhs <= UInt32.t'int const_MAX
+      -> UInt32.t'int result = UInt32.t'int self + UInt32.t'int rhs)
+    /\ ([@stop_split] [@expl:saturating_add ensures #1] [%#snum'0] UInt32.t'int self + UInt32.t'int rhs
+        < UInt32.t'int const_MIN -> UInt32.t'int result = UInt32.t'int const_MIN)
+    /\ ([@stop_split] [@expl:saturating_add ensures #2] [%#snum'1] gt_log_Int (UInt32.t'int self
+      + UInt32.t'int rhs) (UInt32.t'int const_MAX) -> UInt32.t'int result = UInt32.t'int const_MAX)}
+    (! return {result}) ]
+
+let from_f64 (value: UInt32.t) (return (x: Float64.t)) = any [ return (result: Float64.t) -> (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let virtual_fraction_DeltaTracker [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 333 4 333 37]
+  (self: t_DeltaTracker) (return (x: Float64.t)) = (! bb0
+  [ bb0 = s0
+    [ s0 = saturating_add [%#swoodcock] {self.real_collisions} {self.virtual_collisions}
+        (fun (_x: UInt32.t) -> [ &collisions <- _x ] s1)
+    | s1 = [ &_6 <- collisions = ([%#swoodcock'0] (0: UInt32.t)) ] s2
+    | s2 = any [ br0 -> {_6 = false} (! bb3) | br1 -> {_6} (! bb2) ] ]
+  | bb2 = s0 [ s0 = [ &_ret <- [%#swoodcock'1] (0.0: Float64.t) ] s1 | s1 = return {_ret} ]
+  | bb3 = s0
+    [ s0 = from_f64 [%#swoodcock'2] {self.virtual_collisions} (fun (_x: Float64.t) -> [ &_9 <- _x ] s1)
+    | s1 = from_f64 [%#swoodcock'3] {collisions} (fun (_x: Float64.t) -> [ &_11 <- _x ] s2)
+    | s2 = [ &_ret <- Float64.div _9 _11 ] s3
+    | s3 = return {_ret} ] ]
+  [ & _ret: Float64.t = Any.any_l ()
+  | & self: t_DeltaTracker = self
+  | & collisions: UInt32.t = Any.any_l ()
+  | & _6: bool = Any.any_l ()
+  | & _9: Float64.t = Any.any_l ()
+  | & _11: Float64.t = Any.any_l () ]) [ return (result: Float64.t) -> (! return {result}) ]

@@ -1,0 +1,40 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 222 44 222 61 *)
+
+(* <geometry::HexLattice as std::clone::Clone> *)
+
+let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 89 26 89 33
+let%span sclone = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/clone.rs" 42 29 42 33
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 225 4 225 14
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 227 4 227 14
+
+use creusot.float.Float64
+use creusot.int.UInt32
+use creusot.prelude.Any
+
+type t_HexLattice = { pitch: Float64.t; rings: UInt32.t }
+
+let clone_f64 (self: Float64.t) (return (x: Float64.t)) = any
+  [ return (result: Float64.t) -> {[@stop_split] [@expl:clone ensures] [%#sclone] result = self} (! return {result}) ]
+
+let clone_u32 (self: UInt32.t) (return (x: UInt32.t)) = any
+  [ return (result: UInt32.t) -> {[@stop_split] [@expl:clone ensures] [%#snum] result = self} (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let clone_HexLattice [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 222 44 222 61]
+  (self: t_HexLattice) (return (x: t_HexLattice)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_4 <- self.pitch ] s1
+    | s1 = clone_f64 [%#sgeometry] {_4} (fun (_x: Float64.t) -> [ &_2 <- _x ] s2)
+    | s2 = [ &_7 <- self.rings ] s3
+    | s3 = clone_u32 [%#sgeometry'0] {_7} (fun (_x: UInt32.t) -> [ &_5 <- _x ] s4)
+    | s4 = [ &_ret <- { pitch = _2; rings = _5 } ] s5
+    | s5 = return {_ret} ] ]
+  [ & _ret: t_HexLattice = Any.any_l ()
+  | & self: t_HexLattice = self
+  | & _2: Float64.t = Any.any_l ()
+  | & _4: Float64.t = Any.any_l ()
+  | & _5: UInt32.t = Any.any_l ()
+  | & _7: UInt32.t = Any.any_l () ]) [ return (result: t_HexLattice) -> (! return {result}) ]

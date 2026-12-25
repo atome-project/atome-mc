@@ -1,0 +1,20 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 78 34 78 36 *)
+
+(* <estimator::TallyKey as std::cmp::Eq> *)
+
+use creusot.prelude.Any
+use creusot.int.UInt32
+
+type t_TallyId = { cell: UInt32.t; reaction: UInt32.t; energy_bin: UInt32.t }
+
+type t_EstimatorKind = TrackLength | Collision | SurfaceCurrent
+
+type t_TallyKey = { id: t_TallyId; kind: t_EstimatorKind }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let assert_fields_are_eq_TallyKey [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 78 34 78 36]
+  (self: t_TallyKey) (return (x: ())) = (! bb0
+  [ bb0 = return {_ret} ] [ & _ret: () = Any.any_l () ]) [ return (result: ()) -> (! return {result}) ]

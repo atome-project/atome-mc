@@ -1,0 +1,65 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 31 16 31 21 *)
+
+(* <compact::CompactionPlan as std::clone::Clone> *)
+
+let%span scompact = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 37 4 37 25
+let%span scompact'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 39 4 39 17
+let%span svec = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 247 18 247 22
+let%span svec'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 248 18 248 18
+let%span svec'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 18 14 18 41
+let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 89 26 89 33
+
+use creusot.int.UInt32
+use seq.Seq
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+type t_Vec_u32_Global
+
+type t_CompactionPlan = { offsets: t_Vec_u32_Global; kept: UInt32.t }
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+function view_Vec_u32_Global (self: t_Vec_u32_Global) : Seq.seq UInt32.t
+
+axiom view_Vec_u32_Global_spec:
+  forall self: t_Vec_u32_Global [view_Vec_u32_Global self]. [%#svec'1] Seq.length (view_Vec_u32_Global self)
+    <= UInt64.t'int const_MAX
+
+predicate postcondition_clone (self: ()) (args: UInt32.t) (result: UInt32.t) =
+  let self'0 = args in [%#snum] result = self'0
+
+meta "rewrite_def" predicate postcondition_clone
+
+let clone_u32 (self: UInt32.t) (return (x: UInt32.t)) = any
+  [ return (result: UInt32.t) -> {[@stop_split] [@expl:clone ensures] [%#snum] result = self} (! return {result}) ]
+
+let clone_Vec_u32_Global (self: t_Vec_u32_Global) (return (x: t_Vec_u32_Global)) = any
+  [ return (result: t_Vec_u32_Global) ->
+  {[@stop_split] [@expl:clone_Vec_u32_Global ensures] ([@stop_split] [@expl:clone ensures #0] [%#svec] Seq.length (view_Vec_u32_Global self)
+      = Seq.length (view_Vec_u32_Global result))
+    /\ ([@stop_split] [@expl:clone ensures #1] [%#svec'0] forall i: int. 0 <= i
+        /\ i < Seq.length (view_Vec_u32_Global self)
+      -> postcondition_clone () (Seq.get (view_Vec_u32_Global self) i) (Seq.get (view_Vec_u32_Global result) i))}
+    (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let clone_CompactionPlan [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 31 16 31 21]
+  (self: t_CompactionPlan) (return (x: t_CompactionPlan)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_4 <- self.offsets ] s1
+    | s1 = clone_Vec_u32_Global [%#scompact] {_4} (fun (_x: t_Vec_u32_Global) -> [ &_2 <- _x ] s2)
+    | s2 = [ &_7 <- self.kept ] s3
+    | s3 = clone_u32 [%#scompact'0] {_7} (fun (_x: UInt32.t) -> [ &_5 <- _x ] s4)
+    | s4 = [ &_ret <- { offsets = _2; kept = _5 } ] s5
+    | s5 = return {_ret} ] ]
+  [ & _ret: t_CompactionPlan = Any.any_l ()
+  | & self: t_CompactionPlan = self
+  | & _2: t_Vec_u32_Global = Any.any_l ()
+  | & _4: t_Vec_u32_Global = Any.any_l ()
+  | & _5: UInt32.t = Any.any_l ()
+  | & _7: UInt32.t = Any.any_l () ]) [ return (result: t_CompactionPlan) -> (! return {result}) ]

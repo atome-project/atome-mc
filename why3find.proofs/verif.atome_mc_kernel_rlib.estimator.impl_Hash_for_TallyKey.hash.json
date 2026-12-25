@@ -1,0 +1,10 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_hash_EstimatorKind": { "prover": "alt-ergo", "time": 0.018 },
+      "vc_hash_TallyId": { "prover": "alt-ergo", "time": 0.018 },
+      "vc_hash_TallyKey": { "prover": "alt-ergo", "time": 0.021 }
+    }
+  }
+}

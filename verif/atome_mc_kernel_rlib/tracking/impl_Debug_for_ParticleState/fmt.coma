@@ -1,0 +1,173 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 97 27 97 42 *)
+
+(* <tracking::ParticleState as std::fmt::Debug> *)
+
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 98 20 98 44
+let%span stracking = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 102 4 102 28
+let%span stracking'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 104 4 104 19
+let%span stracking'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 106 4 106 19
+let%span stracking'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 108 4 108 26
+let%span stracking'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 110 4 110 22
+let%span stracking'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 112 4 112 20
+let%span stracking'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 100 4 100 23
+let%span stracking'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 97 27 97 42
+
+use creusot.slice.Slice64
+use creusot.prelude.Any
+use creusot.float.Float64
+use creusot.int.UInt32
+use creusot.prelude.MutBorrow
+
+type t_Point = { x: Float64.t; y: Float64.t; z: Float64.t }
+
+type t_Direction = { u: Float64.t; v: Float64.t; w: Float64.t }
+
+type t_ParticleLife = Flying | Crossed | Collided | Absorbed | Fissioned | Leaked
+
+type t_ParticleState = {
+  position: t_Point;
+  direction: t_Direction;
+  energy: Float64.t;
+  weight: Float64.t;
+  life: t_ParticleLife;
+  crossings: UInt32.t;
+  cell: UInt32.t }
+
+type dyn_Debug
+
+function dyn_Debug_of_Point (x'0: t_Point) : dyn_Debug
+
+function dyn_Debug_of_Direction (x'0: t_Direction) : dyn_Debug
+
+function dyn_Debug_of_f64 (x'0: Float64.t) : dyn_Debug
+
+function dyn_Debug_of_ParticleLife (x'0: t_ParticleLife) : dyn_Debug
+
+function dyn_Debug_of_u32 (x'0: UInt32.t) : dyn_Debug
+
+function dyn_Debug_of_ref_u32 (x'0: UInt32.t) : dyn_Debug
+
+type t_Formatter
+
+predicate inv_Formatter (_1: t_Formatter)
+
+type t_Result_unit_Error = Ok () | Err ()
+
+predicate invariant_refmut_Formatter [@inline:trivial] (self: MutBorrow.t t_Formatter) =
+  [%#sinvariant] inv_Formatter self.current /\ inv_Formatter self.final
+
+meta "rewrite_def" predicate invariant_refmut_Formatter
+
+predicate inv_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatter) = invariant_refmut_Formatter _1
+
+meta "rewrite_def" predicate inv_refmut_Formatter
+
+let debug_struct_fields_finish (self: MutBorrow.t t_Formatter) (name: string) (names: Slice64.slice string)
+  (values: Slice64.slice dyn_Debug) (return (x'0: t_Result_unit_Error)) =
+{[@stop_split] [@expl:debug_struct_fields_finish 'self' type invariant] inv_refmut_Formatter self}
+  any [ return (result: t_Result_unit_Error) -> (! return {result}) ]
+
+predicate resolve_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatter) = _1.final = _1.current
+
+meta "rewrite_def" predicate resolve_refmut_Formatter
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let fmt_ParticleState [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 97 27 97 42]
+  (self: t_ParticleState) (f: MutBorrow.t t_Formatter) (return (x'0: t_Result_unit_Error)) =
+{[@stop_split] [@expl:fmt 'f' type invariant] [%#stracking'6] inv_refmut_Formatter f}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = bb0'0
+      [ bb0'0 = s0'0
+        [ s0'0 = [ &_3 <- [%#stracking] "direction" ] s1'0
+        | s1'0 = [ &_5 <- [%#stracking'0] "energy" ] s2'0
+        | s2'0 = [ &_7 <- [%#stracking'1] "weight" ] s3'0
+        | s3'0 = [ &_9 <- [%#stracking'2] "life" ] s4'0
+        | s4'0 = [ &_11 <- [%#stracking'3] "crossings" ] s5'0
+        | s5'0 = [ &_13 <- [%#stracking'4] "cell" ] s6'0
+        | s6'0 = any
+          [ any_ (__arr_temp: Slice64.array string) -> (! -{Seq.get __arr_temp.Slice64.elts 0
+              = ([%#stracking'5] "position")
+            /\ Seq.get __arr_temp.Slice64.elts 1 = _3
+            /\ Seq.get __arr_temp.Slice64.elts 2 = _5
+            /\ Seq.get __arr_temp.Slice64.elts 3 = _7
+            /\ Seq.get __arr_temp.Slice64.elts 4 = _9
+            /\ Seq.get __arr_temp.Slice64.elts 5 = _11
+            /\ Seq.get __arr_temp.Slice64.elts 6 = _13 /\ Seq.length __arr_temp.Slice64.elts = 7}-
+            [ &_1 <- __arr_temp ] s7'0) ]
+        | s7'0 = [ &_ret'0 <- _1 ] s8'0
+        | s8'0 = _const_ret {_ret'0} ] ]
+      [ & _ret'0: Slice64.array string = Any.any_l ()
+      | & _1: Slice64.array string = Any.any_l ()
+      | & _3: string = Any.any_l ()
+      | & _5: string = Any.any_l ()
+      | & _7: string = Any.any_l ()
+      | & _9: string = Any.any_l ()
+      | & _11: string = Any.any_l ()
+      | & _13: string = Any.any_l () ] [ _const_ret (_const: Slice64.array string) -> [ &_50 <- _const ] s1 ]
+    | s1 = [ &_4 <- _50 ] s2
+    | s2 = [ &names <- _4 ] s3
+    | s3 = [ &_24 <- self.position ] s4
+    | s4 = [ &_22 <- dyn_Debug_of_Point _24 ] s5
+    | s5 = [ &_27 <- self.direction ] s6
+    | s6 = [ &_25 <- dyn_Debug_of_Direction _27 ] s7
+    | s7 = [ &_30 <- self.energy ] s8
+    | s8 = [ &_28 <- dyn_Debug_of_f64 _30 ] s9
+    | s9 = [ &_33 <- self.weight ] s10
+    | s10 = [ &_31 <- dyn_Debug_of_f64 _33 ] s11
+    | s11 = [ &_36 <- self.life ] s12
+    | s12 = [ &_34 <- dyn_Debug_of_ParticleLife _36 ] s13
+    | s13 = [ &_39 <- self.crossings ] s14
+    | s14 = [ &_37 <- dyn_Debug_of_u32 _39 ] s15
+    | s15 = [ &_42 <- self.cell ] s16
+    | s16 = [ &_40 <- dyn_Debug_of_ref_u32 _42 ] s17
+    | s17 = any
+      [ any_ (__arr_temp: Slice64.array dyn_Debug) -> (! -{Seq.get __arr_temp.Slice64.elts 0 = _22
+        /\ Seq.get __arr_temp.Slice64.elts 1 = _25
+        /\ Seq.get __arr_temp.Slice64.elts 2 = _28
+        /\ Seq.get __arr_temp.Slice64.elts 3 = _31
+        /\ Seq.get __arr_temp.Slice64.elts 4 = _34
+        /\ Seq.get __arr_temp.Slice64.elts 5 = _37
+        /\ Seq.get __arr_temp.Slice64.elts 6 = _40 /\ Seq.length __arr_temp.Slice64.elts = 7}-
+        [ &_21 <- __arr_temp ] s18) ]
+    | s18 = [ &_20 <- _21 ] s19
+    | s19 = [ &values <- _20 ] s20
+    | s20 = [ &_46 <- [%#stracking'6] "ParticleState" ] s21
+    | s21 = MutBorrow.borrow_final <t_Formatter> {f.current} {MutBorrow.get_id f}
+        (fun (_bor: MutBorrow.t t_Formatter) ->
+          [ &_44 <- _bor ] -{inv_Formatter _bor.final}-
+          [ &f <- { f with current = _bor.final } ] s22)
+      [ _ck -> (! {[@expl:type invariant] inv_Formatter f.current} any) ]
+    | s22 = debug_struct_fields_finish [%#stracking'6] {_44} {_46} {names} {values}
+        (fun (_x: t_Result_unit_Error) -> [ &_ret <- _x ] s23)
+    | s23 = s24 [ _ck -> (! {[@expl:type invariant] inv_refmut_Formatter f} any) ]
+    | s24 = -{resolve_refmut_Formatter f}- s25
+    | s25 = return {_ret} ] ]
+  [ & _ret: t_Result_unit_Error = Any.any_l ()
+  | & self: t_ParticleState = self
+  | & f: MutBorrow.t t_Formatter = f
+  | & names: Slice64.array string = Any.any_l ()
+  | & _4: Slice64.array string = Any.any_l ()
+  | & values: Slice64.slice dyn_Debug = Any.any_l ()
+  | & _20: Slice64.array dyn_Debug = Any.any_l ()
+  | & _21: Slice64.array dyn_Debug = Any.any_l ()
+  | & _22: dyn_Debug = Any.any_l ()
+  | & _24: t_Point = Any.any_l ()
+  | & _25: dyn_Debug = Any.any_l ()
+  | & _27: t_Direction = Any.any_l ()
+  | & _28: dyn_Debug = Any.any_l ()
+  | & _30: Float64.t = Any.any_l ()
+  | & _31: dyn_Debug = Any.any_l ()
+  | & _33: Float64.t = Any.any_l ()
+  | & _34: dyn_Debug = Any.any_l ()
+  | & _36: t_ParticleLife = Any.any_l ()
+  | & _37: dyn_Debug = Any.any_l ()
+  | & _39: UInt32.t = Any.any_l ()
+  | & _40: dyn_Debug = Any.any_l ()
+  | & _42: UInt32.t = Any.any_l ()
+  | & _44: MutBorrow.t t_Formatter = Any.any_l ()
+  | & _46: string = Any.any_l ()
+  | & _50: Slice64.array string = Any.any_l () ]) [ return (result: t_Result_unit_Error) -> (! return {result}) ]

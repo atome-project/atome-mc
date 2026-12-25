@@ -1,0 +1,88 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 101 44 101 61 *)
+
+(* <geometry::Plane as std::clone::Clone> *)
+
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span sclone = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/clone.rs" 42 29 42 33
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 104 4 104 20
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 101 44 101 61
+let%span sarray = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/array.rs" 173 18 173 18
+let%span sarray'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/array.rs" 11 20 11 51
+
+use creusot.slice.Slice64
+use creusot.float.Float64
+use seq.Seq
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+type t_Plane = { coeffs: Slice64.array Float64.t }
+
+predicate inv_Seq_f64 [@inline:trivial] (_1: Seq.seq Float64.t) = true
+
+meta "rewrite_def" predicate inv_Seq_f64
+
+predicate invariant_array_f64_4 (self: Slice64.array Float64.t) =
+  [%#sarray'0] inv_Seq_f64 (Slice64.view self) /\ Seq.length (Slice64.view self) = UInt64.t'int (4: UInt64.t)
+
+predicate inv_array_f64_4 [@inline:trivial] (_1: Slice64.array Float64.t) = invariant_array_f64_4 _1
+
+meta "rewrite_def" predicate inv_array_f64_4
+
+predicate invariant_ref_array_f64_4 [@inline:trivial] (self: Slice64.array Float64.t) =
+  [%#sinvariant] inv_array_f64_4 self
+
+meta "rewrite_def" predicate invariant_ref_array_f64_4
+
+predicate inv_ref_array_f64_4 [@inline:trivial] (_1: Slice64.array Float64.t) = invariant_ref_array_f64_4 _1
+
+meta "rewrite_def" predicate inv_ref_array_f64_4
+
+predicate postcondition_clone (self: ()) (args: Float64.t) (result: Float64.t) =
+  let self'0 = args in [%#sclone] result = self'0
+
+meta "rewrite_def" predicate postcondition_clone
+
+let clone_f64 (self: Float64.t) (return (x: Float64.t)) = any
+  [ return (result: Float64.t) -> {[@stop_split] [@expl:clone ensures] [%#sclone] result = self} (! return {result}) ]
+
+let clone_array_f64_4 (self: Slice64.array Float64.t) (return (x: Slice64.array Float64.t)) =
+{[@stop_split] [@expl:clone 'self' type invariant] inv_ref_array_f64_4 self}
+  any
+  [ return (result: Slice64.array Float64.t) ->
+  {[@stop_split] [@expl:clone_array_f64_4 ensures] ([@stop_split] [@expl:clone result type invariant] inv_array_f64_4 result)
+    /\ ([@stop_split] [@expl:clone ensures] [%#sarray] forall i: int. 0 <= i /\ i < Seq.length (Slice64.view self)
+      -> postcondition_clone () (Seq.get (Slice64.view self) i) (Seq.get (Slice64.view result) i))}
+    (! return {result}) ]
+
+predicate inv_Plane (_1: t_Plane)
+
+axiom inv_axiom [@rewrite]: forall _1: t_Plane [inv_Plane _1]. inv_Plane _1 = inv_array_f64_4 _1.coeffs
+
+predicate invariant_ref_Plane [@inline:trivial] (self: t_Plane) = [%#sinvariant] inv_Plane self
+
+meta "rewrite_def" predicate invariant_ref_Plane
+
+predicate inv_ref_Plane [@inline:trivial] (_1: t_Plane) = invariant_ref_Plane _1
+
+meta "rewrite_def" predicate inv_ref_Plane
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let clone_Plane [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 101 44 101 61]
+  (self: t_Plane) (return (x: t_Plane)) =
+{[@stop_split] [@expl:clone 'self' type invariant] [%#sgeometry'0] inv_ref_Plane self}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_4 <- self.coeffs ] s1
+    | s1 = clone_array_f64_4 [%#sgeometry] {_4} (fun (_x: Slice64.array Float64.t) -> [ &_2 <- _x ] s2)
+    | s2 = [ &_ret <- { coeffs = _2 } ] s3
+    | s3 = return {_ret} ] ]
+  [ & _ret: t_Plane = Any.any_l ()
+  | & self: t_Plane = self
+  | & _2: Slice64.array Float64.t = Any.any_l ()
+  | & _4: Slice64.array Float64.t = Any.any_l () ])
+  [ return (result: t_Plane) -> {[@stop_split] [@expl:clone result type invariant] [%#sgeometry'0] inv_Plane result}
+    (! return {result}) ]

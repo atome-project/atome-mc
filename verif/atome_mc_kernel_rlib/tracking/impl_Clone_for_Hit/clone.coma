@@ -1,0 +1,49 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 59 44 59 61 *)
+
+(* <tracking::Hit as std::clone::Clone> *)
+
+let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 89 26 89 33
+let%span sclone = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/clone.rs" 42 29 42 33
+let%span stracking = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 62 4 62 21
+let%span stracking'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 64 4 64 26
+let%span stracking'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 66 4 66 20
+
+use creusot.float.Float64
+use creusot.int.UInt64
+use creusot.prelude.Any
+
+type t_Sense = Positive | Negative
+
+type t_Hit = { distance: Float64.t; surface: UInt64.t; sense: t_Sense }
+
+let clone_f64 (self: Float64.t) (return (x: Float64.t)) = any
+  [ return (result: Float64.t) -> {[@stop_split] [@expl:clone ensures] [%#sclone] result = self} (! return {result}) ]
+
+let clone_usize (self: UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:clone ensures] [%#snum] result = self} (! return {result}) ]
+
+let clone_Sense (self: t_Sense) (return (x: t_Sense)) = any [ return (result: t_Sense) -> (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let clone_Hit [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 59 44 59 61]
+  (self: t_Hit) (return (x: t_Hit)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_4 <- self.distance ] s1
+    | s1 = clone_f64 [%#stracking] {_4} (fun (_x: Float64.t) -> [ &_2 <- _x ] s2)
+    | s2 = [ &_7 <- self.surface ] s3
+    | s3 = clone_usize [%#stracking'0] {_7} (fun (_x: UInt64.t) -> [ &_5 <- _x ] s4)
+    | s4 = [ &_10 <- self.sense ] s5
+    | s5 = clone_Sense [%#stracking'1] {_10} (fun (_x: t_Sense) -> [ &_8 <- _x ] s6)
+    | s6 = [ &_ret <- { distance = _2; surface = _5; sense = _8 } ] s7
+    | s7 = return {_ret} ] ]
+  [ & _ret: t_Hit = Any.any_l ()
+  | & self: t_Hit = self
+  | & _2: Float64.t = Any.any_l ()
+  | & _4: Float64.t = Any.any_l ()
+  | & _5: UInt64.t = Any.any_l ()
+  | & _7: UInt64.t = Any.any_l ()
+  | & _8: t_Sense = Any.any_l ()
+  | & _10: t_Sense = Any.any_l () ]) [ return (result: t_Hit) -> (! return {result}) ]

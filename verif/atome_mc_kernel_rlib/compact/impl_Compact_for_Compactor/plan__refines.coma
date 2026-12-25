@@ -1,0 +1,58 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 85 4 85 68 *)
+
+(* <compact::Compactor as compact::Compact> *)
+
+let%span scompact = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 85 37 85 68
+let%span scompact'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 68 37 68 68
+
+use creusot.slice.Slice64
+use creusot.int.UInt32
+
+type t_Vec_u32_Global
+
+type t_CompactionPlan = { offsets: t_Vec_u32_Global; kept: UInt32.t }
+
+type t_String
+
+type t_McError =
+  | Geometry t_String
+  | Tracking t_String
+  | Search t_String
+  | Rng t_String
+  | Compaction t_String
+  | Launch t_String
+  | Estimator t_String
+
+type t_Result_CompactionPlan_McError = Ok t_CompactionPlan | Err t_McError
+
+predicate inv_String (_1: t_String)
+
+predicate inv_McError (_1: t_McError)
+
+axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _1
+    = match _1 with
+      | Geometry f0 -> inv_String f0
+      | Tracking f0 -> inv_String f0
+      | Search f0 -> inv_String f0
+      | Rng f0 -> inv_String f0
+      | Compaction f0 -> inv_String f0
+      | Launch f0 -> inv_String f0
+      | Estimator f0 -> inv_String f0
+      end
+
+predicate inv_Result_CompactionPlan_McError (_1: t_Result_CompactionPlan_McError)
+
+axiom inv_axiom'0 [@rewrite]:
+  forall _1: t_Result_CompactionPlan_McError [inv_Result_CompactionPlan_McError _1]. inv_Result_CompactionPlan_McError _1
+    = match _1 with
+      | Ok f0 -> true
+      | Err f0 -> inv_McError f0
+      end
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+goal refines:
+  forall self: (), keep: Slice64.slice bool. forall result: t_Result_CompactionPlan_McError. ([%#scompact] inv_Result_CompactionPlan_McError result)
+      -> ([%#scompact'0] inv_Result_CompactionPlan_McError result)

@@ -1,0 +1,51 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 176 4 176 36 *)
+
+(* estimator::TallyStore *)
+
+let%span svec = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 208 18 208 34
+let%span svec'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 18 14 18 41
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 177 8 177 20
+
+use creusot.slice.Slice64
+use creusot.float.Float64
+use creusot.int.UInt64
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+type t_Vec_TallyKey_Global
+
+type t_Vec_Score_Global
+
+type t_TallyStore = { keys: t_Vec_TallyKey_Global; scores: t_Vec_Score_Global }
+
+type t_Score = { value: Float64.t; events: UInt64.t; mean: Float64.t; m2: Float64.t }
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+function view_Vec_Score_Global (self: t_Vec_Score_Global) : Seq.seq t_Score
+
+axiom view_Vec_Score_Global_spec:
+  forall self: t_Vec_Score_Global [view_Vec_Score_Global self]. [%#svec'0] Seq.length (view_Vec_Score_Global self)
+    <= UInt64.t'int const_MAX
+
+let deref_Vec_Score_Global (self: t_Vec_Score_Global) (return (x: Slice64.slice t_Score)) = any
+  [ return (result: Slice64.slice t_Score) -> {[@stop_split] [@expl:deref ensures] [%#svec] Slice64.view result
+    = view_Vec_Score_Global self}
+    (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let scores'0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 176 4 176 36]
+  (self: t_TallyStore) (return (x: Slice64.slice t_Score)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_4 <- self.scores ] s1
+    | s1 = deref_Vec_Score_Global [%#sestimator] {_4} (fun (_x: Slice64.slice t_Score) -> [ &_2 <- _x ] s2)
+    | s2 = [ &_ret <- _2 ] s3
+    | s3 = return {_ret} ] ]
+  [ & _ret: Slice64.slice t_Score = Any.any_l ()
+  | & self: t_TallyStore = self
+  | & _2: Slice64.slice t_Score = Any.any_l ()
+  | & _4: t_Vec_Score_Global = Any.any_l () ]) [ return (result: Slice64.slice t_Score) -> (! return {result}) ]

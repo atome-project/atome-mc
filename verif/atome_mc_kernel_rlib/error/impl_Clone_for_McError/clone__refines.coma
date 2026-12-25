@@ -1,0 +1,48 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/error.rs" 29 16 29 21 *)
+
+(* <error::McError as std::clone::Clone> *)
+
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span serror = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/error.rs" 29 16 29 21
+
+type t_String
+
+type t_McError =
+  | Geometry t_String
+  | Tracking t_String
+  | Search t_String
+  | Rng t_String
+  | Compaction t_String
+  | Launch t_String
+  | Estimator t_String
+
+predicate inv_String (_1: t_String)
+
+predicate inv_McError (_1: t_McError)
+
+axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _1
+    = match _1 with
+      | Geometry f0 -> inv_String f0
+      | Tracking f0 -> inv_String f0
+      | Search f0 -> inv_String f0
+      | Rng f0 -> inv_String f0
+      | Compaction f0 -> inv_String f0
+      | Launch f0 -> inv_String f0
+      | Estimator f0 -> inv_String f0
+      end
+
+predicate invariant_ref_McError [@inline:trivial] (self: t_McError) = [%#sinvariant] inv_McError self
+
+meta "rewrite_def" predicate invariant_ref_McError
+
+predicate inv_ref_McError [@inline:trivial] (_1: t_McError) = invariant_ref_McError _1
+
+meta "rewrite_def" predicate inv_ref_McError
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+goal refines: forall self: t_McError. inv_ref_McError self
+    -> ([%#serror] inv_ref_McError self)
+    /\ (forall result: t_McError. ([%#serror] inv_McError result) -> inv_McError result)

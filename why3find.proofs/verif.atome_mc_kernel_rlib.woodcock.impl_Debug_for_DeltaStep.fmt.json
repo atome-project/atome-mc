@@ -1,0 +1,15 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_debug_struct_field1_finish": {
+        "prover": "alt-ergo",
+        "time": 0.045
+      },
+      "vc_elim_Boundary": { "prover": "alt-ergo", "time": 0.043 },
+      "vc_elim_Collision": { "prover": "alt-ergo", "time": 0.044 },
+      "vc_elim_Virtual": { "prover": "alt-ergo", "time": 0.044 },
+      "vc_fmt_DeltaStep": { "prover": "z3", "time": 0.01 }
+    }
+  }
+}

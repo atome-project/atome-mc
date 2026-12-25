@@ -1,0 +1,22 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 169 4 169 44 *)
+
+(* rng::StreamAllocator *)
+
+let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 167 14 167 48
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+
+type t_StreamAllocator = { stride: UInt64.t; histories_per_batch: UInt64.t }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let histories_per_batch'0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 169 4 169 44]
+  (self: t_StreamAllocator) (return (x: UInt64.t)) = (! bb0
+  [ bb0 = s0 [ s0 = [ &_ret <- self.histories_per_batch ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: UInt64.t = Any.any_l () | & self: t_StreamAllocator = self ])
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:histories_per_batch ensures] [%#srng] result
+    = self.histories_per_batch}
+    (! return {result}) ]

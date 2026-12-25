@@ -1,0 +1,39 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 109 44 109 61 *)
+
+(* <geometry::Sphere as std::clone::Clone> *)
+
+let%span sclone = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/clone.rs" 42 29 42 33
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 112 4 112 17
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 114 4 114 15
+
+use creusot.float.Float64
+use creusot.prelude.Any
+
+type t_Point = { x: Float64.t; y: Float64.t; z: Float64.t }
+
+type t_Sphere = { center: t_Point; radius: Float64.t }
+
+let clone_Point (self: t_Point) (return (x'0: t_Point)) = any [ return (result: t_Point) -> (! return {result}) ]
+
+let clone_f64 (self: Float64.t) (return (x'0: Float64.t)) = any
+  [ return (result: Float64.t) -> {[@stop_split] [@expl:clone ensures] [%#sclone] result = self} (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let clone_Sphere [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 109 44 109 61]
+  (self: t_Sphere) (return (x'0: t_Sphere)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_4 <- self.center ] s1
+    | s1 = clone_Point [%#sgeometry] {_4} (fun (_x: t_Point) -> [ &_2 <- _x ] s2)
+    | s2 = [ &_7 <- self.radius ] s3
+    | s3 = clone_f64 [%#sgeometry'0] {_7} (fun (_x: Float64.t) -> [ &_5 <- _x ] s4)
+    | s4 = [ &_ret <- { center = _2; radius = _5 } ] s5
+    | s5 = return {_ret} ] ]
+  [ & _ret: t_Sphere = Any.any_l ()
+  | & self: t_Sphere = self
+  | & _2: t_Point = Any.any_l ()
+  | & _4: t_Point = Any.any_l ()
+  | & _5: Float64.t = Any.any_l ()
+  | & _7: Float64.t = Any.any_l () ]) [ return (result: t_Sphere) -> (! return {result}) ]

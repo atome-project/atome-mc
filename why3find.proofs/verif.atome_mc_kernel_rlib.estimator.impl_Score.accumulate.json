@@ -1,0 +1,10 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_accumulate": { "prover": "alt-ergo", "time": 0.048 },
+      "vc_count_to_f64": { "prover": "alt-ergo", "time": 0.045 },
+      "vc_saturating_add": { "prover": "alt-ergo", "time": 0.048 }
+    }
+  }
+}

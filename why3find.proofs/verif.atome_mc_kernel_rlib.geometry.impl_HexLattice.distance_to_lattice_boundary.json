@@ -1,0 +1,34 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_distance_to_lattice_boundary": {
+        "tactic": "compute_specified",
+        "children": [
+          {
+            "tactic": "split_vc",
+            "children": [
+              { "prover": "alt-ergo", "time": 0.042 },
+              { "prover": "alt-ergo", "time": 0.039 },
+              { "prover": "alt-ergo", "time": 0.044 },
+              null,
+              { "prover": "alt-ergo", "time": 0.079 },
+              { "prover": "alt-ergo", "time": 0.046 },
+              { "prover": "alt-ergo", "time": 0.043 },
+              { "prover": "alt-ergo", "time": 0.041 }
+            ]
+          }
+        ]
+      },
+      "vc_dot": { "prover": "alt-ergo", "time": 0.048 },
+      "vc_elim_Some": { "prover": "alt-ergo", "time": 0.048 },
+      "vc_from_f64": { "prover": "alt-ergo", "time": 0.042 },
+      "vc_hex_edge_normals": { "prover": "alt-ergo", "time": 0.047 },
+      "vc_into_iter_array_Direction_6": {
+        "prover": "alt-ergo",
+        "time": 0.046
+      },
+      "vc_next_IntoIter_Direction": { "prover": "alt-ergo", "time": 0.048 }
+    }
+  }
+}

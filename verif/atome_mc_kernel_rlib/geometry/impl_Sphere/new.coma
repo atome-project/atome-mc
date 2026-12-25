@@ -1,0 +1,81 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 567 4 567 67 *)
+
+(* geometry::Sphere *)
+
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 568 12 568 32
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 567 46 567 67
+
+use creusot.float.Float64
+use creusot.prelude.Any
+
+type t_Point = { x: Float64.t; y: Float64.t; z: Float64.t }
+
+type t_Sphere = { center: t_Point; radius: Float64.t }
+
+type t_String
+
+type t_McError =
+  | Geometry t_String
+  | Tracking t_String
+  | Search t_String
+  | Rng t_String
+  | Compaction t_String
+  | Launch t_String
+  | Estimator t_String
+
+type t_Result_Sphere_McError = Ok t_Sphere | Err t_McError
+
+predicate inv_String (_1: t_String)
+
+predicate inv_McError (_1: t_McError)
+
+axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _1
+    = match _1 with
+      | Geometry f0 -> inv_String f0
+      | Tracking f0 -> inv_String f0
+      | Search f0 -> inv_String f0
+      | Rng f0 -> inv_String f0
+      | Compaction f0 -> inv_String f0
+      | Launch f0 -> inv_String f0
+      | Estimator f0 -> inv_String f0
+      end
+
+predicate inv_Result_Sphere_McError (_1: t_Result_Sphere_McError)
+
+axiom inv_axiom'0 [@rewrite]:
+  forall _1: t_Result_Sphere_McError [inv_Result_Sphere_McError _1]. inv_Result_Sphere_McError _1
+    = match _1 with
+      | Ok f0 -> true
+      | Err f0 -> inv_McError f0
+      end
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let new [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 567 4 567 67]
+  (center'0: t_Point) (radius'0: Float64.t) (return (x'0: t_Result_Sphere_McError)) = (! bb0
+  [ bb0 = {[%#sgeometry] false} any ]
+  [ & _ret: t_Result_Sphere_McError = Any.any_l ()
+  | & center'0: t_Point = center'0
+  | & radius'0: Float64.t = radius'0
+  | & _4: bool = Any.any_l ()
+  | & _6: bool = Any.any_l ()
+  | & _8: bool = Any.any_l ()
+  | & _11: t_McError = Any.any_l ()
+  | & _12: t_String = Any.any_l ()
+  | & _13: string = Any.any_l ()
+  | & _14: string = Any.any_l ()
+  | & _16: bool = Any.any_l ()
+  | & _18: bool = Any.any_l ()
+  | & _19: Float64.t = Any.any_l ()
+  | & _21: t_McError = Any.any_l ()
+  | & _22: t_String = Any.any_l ()
+  | & _23: string = Any.any_l ()
+  | & _24: string = Any.any_l ()
+  | & _25: t_Sphere = Any.any_l ()
+  | & _26: t_Point = Any.any_l ()
+  | & _27: Float64.t = Any.any_l () ])
+  [ return (result: t_Result_Sphere_McError) ->
+  {[@stop_split] [@expl:new result type invariant] [%#sgeometry'0] inv_Result_Sphere_McError result}
+    (! return {result}) ]

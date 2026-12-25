@@ -1,0 +1,23 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 313 4 313 32 *)
+
+(* rng::SplitMix64 *)
+
+let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 311 14 311 36
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+
+type t_Option_u64 = None | Some UInt64.t
+
+type t_SplitMix64 = { origin: UInt64.t; counter: UInt64.t; limit: t_Option_u64 }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let counter'0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 313 4 313 32]
+  (self: t_SplitMix64) (return (x: UInt64.t)) = (! bb0
+  [ bb0 = s0 [ s0 = [ &_ret <- self.counter ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: UInt64.t = Any.any_l () | & self: t_SplitMix64 = self ])
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:counter ensures] [%#srng] result = self.counter}
+    (! return {result}) ]

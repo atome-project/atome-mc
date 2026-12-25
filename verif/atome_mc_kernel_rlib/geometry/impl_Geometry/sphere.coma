@@ -1,0 +1,331 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 931 4 931 55 *)
+
+(* geometry::Geometry *)
+
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span svec = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 89 20 89 30
+let%span svec'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 18 14 18 41
+let%span sops = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 720 18 723 9
+let%span sops'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 733 18 736 9
+let%span sconvert = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 94 28 94 32
+let%span sseq = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/seq.rs" 693 20 693 20
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 932 44 932 47
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 932 49 932 52
+let%span sgeometry'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 932 54 932 57
+let%span sgeometry'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 932 33 932 58
+let%span sgeometry'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 932 21 932 67
+let%span sgeometry'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 932 21 932 68
+let%span sgeometry'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 931 34 931 55
+let%span sgeometry'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 567 46 567 67
+let%span sarray = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/array.rs" 11 20 11 51
+
+use creusot.float.Float64
+use creusot.int.UInt64
+use creusot.slice.Slice64
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+type t_Point = { x: Float64.t; y: Float64.t; z: Float64.t }
+
+let new (x'0: Float64.t) (y'0: Float64.t) (z'0: Float64.t) (return (x'1: t_Point)) = any
+  [ return (result: t_Point) -> (! return {result}) ]
+
+type t_Sphere = { center: t_Point; radius: Float64.t }
+
+type t_String
+
+type t_McError =
+  | Geometry t_String
+  | Tracking t_String
+  | Search t_String
+  | Rng t_String
+  | Compaction t_String
+  | Launch t_String
+  | Estimator t_String
+
+type t_Result_Sphere_McError = Ok t_Sphere | Err t_McError
+
+predicate inv_String (_1: t_String)
+
+predicate inv_McError (_1: t_McError)
+
+axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _1
+    = match _1 with
+      | Geometry f0 -> inv_String f0
+      | Tracking f0 -> inv_String f0
+      | Search f0 -> inv_String f0
+      | Rng f0 -> inv_String f0
+      | Compaction f0 -> inv_String f0
+      | Launch f0 -> inv_String f0
+      | Estimator f0 -> inv_String f0
+      end
+
+predicate inv_Result_Sphere_McError (_1: t_Result_Sphere_McError)
+
+axiom inv_axiom'0 [@rewrite]:
+  forall _1: t_Result_Sphere_McError [inv_Result_Sphere_McError _1]. inv_Result_Sphere_McError _1
+    = match _1 with
+      | Ok f0 -> true
+      | Err f0 -> inv_McError f0
+      end
+
+let new'0 (center'0: t_Point) (radius'0: Float64.t) (return (x'0: t_Result_Sphere_McError)) = any
+  [ return (result: t_Result_Sphere_McError) ->
+  {[@stop_split] [@expl:new result type invariant] [%#sgeometry'6] inv_Result_Sphere_McError result}
+    (! return {result}) ]
+
+type t_Result_never_McError = Ok'0 () | Err'0 t_McError
+
+type t_ControlFlow_Result_never_McError_Sphere = Continue t_Sphere | Break t_Result_never_McError
+
+predicate inv_never [@inline:trivial] (_1: ()) = false
+
+meta "rewrite_def" predicate inv_never
+
+predicate inv_Result_never_McError (_1: t_Result_never_McError)
+
+axiom inv_axiom'1 [@rewrite]:
+  forall _1: t_Result_never_McError [inv_Result_never_McError _1]. inv_Result_never_McError _1
+    = match _1 with
+      | Ok'0 f0 -> inv_never f0
+      | Err'0 f0 -> inv_McError f0
+      end
+
+predicate inv_ControlFlow_Result_never_McError_Sphere (_1: t_ControlFlow_Result_never_McError_Sphere)
+
+axiom inv_axiom'2 [@rewrite]:
+  forall _1: t_ControlFlow_Result_never_McError_Sphere [inv_ControlFlow_Result_never_McError_Sphere _1]. inv_ControlFlow_Result_never_McError_Sphere _1
+    = match _1 with
+      | Continue f0 -> true
+      | Break f0 -> inv_Result_never_McError f0
+      end
+
+let branch_Result_Sphere_McError (self: t_Result_Sphere_McError)
+  (return (x'0: t_ControlFlow_Result_never_McError_Sphere)) =
+{[@stop_split] [@expl:branch 'self' type invariant] inv_Result_Sphere_McError self}
+  any
+  [ return (result: t_ControlFlow_Result_never_McError_Sphere) ->
+  {[@stop_split] [@expl:branch_Result_Sphere_McError ensures] ([@stop_split] [@expl:branch result type invariant] inv_ControlFlow_Result_never_McError_Sphere result)
+    /\ ([@stop_split] [@expl:branch ensures] [%#sops] match self with
+      | Ok v -> result = Continue v
+      | Err e -> result = Break (Err'0 e)
+      end)}
+    (! return {result}) ]
+
+predicate resolve_String (_1: t_String)
+
+predicate resolve_McError (_1: t_McError)
+
+axiom resolve_axiom [@rewrite]: forall _1: t_McError [resolve_McError _1]. resolve_McError _1
+    = match _1 with
+      | Geometry x0 -> resolve_String x0
+      | Tracking x0 -> resolve_String x0
+      | Search x0 -> resolve_String x0
+      | Rng x0 -> resolve_String x0
+      | Compaction x0 -> resolve_String x0
+      | Launch x0 -> resolve_String x0
+      | Estimator x0 -> resolve_String x0
+      end
+
+predicate resolve_Result_never_McError (_1: t_Result_never_McError)
+
+axiom resolve_axiom'0 [@rewrite]:
+  forall _1: t_Result_never_McError [resolve_Result_never_McError _1]. resolve_Result_never_McError _1
+    = match _1 with
+      | Ok'0 x0 -> true
+      | Err'0 x0 -> resolve_McError x0
+      end
+
+predicate resolve_ControlFlow_Result_never_McError_Sphere (_1: t_ControlFlow_Result_never_McError_Sphere)
+
+axiom resolve_axiom'1 [@rewrite]:
+  forall _1: t_ControlFlow_Result_never_McError_Sphere [resolve_ControlFlow_Result_never_McError_Sphere _1]. resolve_ControlFlow_Result_never_McError_Sphere _1
+    = match _1 with
+      | Continue x0 -> true
+      | Break x0 -> resolve_Result_never_McError x0
+      end
+
+let elim_Break (_x: t_ControlFlow_Result_never_McError_Sphere) (return (f0: t_Result_never_McError)) = any
+  [ _k (f0: t_Result_never_McError) -> {Break f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Break] match _x with
+      | Break _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+type t_Vec_SurfaceKind_Global
+
+type t_Sense = Positive | Negative
+
+type t_CellOp = Union | Intersection
+
+type t_Cell = Region UInt64.t t_Sense | Op t_CellOp t_Cell t_Cell | Not t_Cell
+
+type t_Geometry = { surfaces: t_Vec_SurfaceKind_Global; root: t_Cell }
+
+type t_Result_Geometry_McError = Ok'1 t_Geometry | Err'1 t_McError
+
+type t_Plane = { coeffs: Slice64.array Float64.t }
+
+type t_Direction = { u: Float64.t; v: Float64.t; w: Float64.t }
+
+type t_Option_f64 = None | Some Float64.t
+
+type t_Cylinder = { axis'0: t_Direction; radius'0: Float64.t; half_height'0: t_Option_f64 }
+
+type t_SurfaceKind = Plane t_Plane | Sphere t_Sphere | Cylinder t_Cylinder
+
+predicate inv_Seq_f64 [@inline:trivial] (_1: Seq.seq Float64.t) = true
+
+meta "rewrite_def" predicate inv_Seq_f64
+
+predicate invariant_array_f64_4 (self: Slice64.array Float64.t) =
+  [%#sarray] inv_Seq_f64 (Slice64.view self) /\ Seq.length (Slice64.view self) = UInt64.t'int (4: UInt64.t)
+
+predicate inv_array_f64_4 [@inline:trivial] (_1: Slice64.array Float64.t) = invariant_array_f64_4 _1
+
+meta "rewrite_def" predicate inv_array_f64_4
+
+predicate inv_Plane (_1: t_Plane)
+
+axiom inv_axiom'3 [@rewrite]: forall _1: t_Plane [inv_Plane _1]. inv_Plane _1 = inv_array_f64_4 _1.coeffs
+
+predicate inv_SurfaceKind (_1: t_SurfaceKind)
+
+axiom inv_axiom'4 [@rewrite]: forall _1: t_SurfaceKind [inv_SurfaceKind _1]. inv_SurfaceKind _1
+    = match _1 with
+      | Plane f0 -> inv_Plane f0
+      | Sphere f0 -> true
+      | Cylinder f0 -> true
+      end
+
+predicate invariant_ref_SurfaceKind [@inline:trivial] (self: t_SurfaceKind) = [%#sinvariant] inv_SurfaceKind self
+
+meta "rewrite_def" predicate invariant_ref_SurfaceKind
+
+predicate inv_ref_SurfaceKind [@inline:trivial] (_1: t_SurfaceKind) = invariant_ref_SurfaceKind _1
+
+meta "rewrite_def" predicate inv_ref_SurfaceKind
+
+predicate invariant_Seq_SurfaceKind [@inline:trivial] (self: Seq.seq t_SurfaceKind) =
+  [%#sseq] forall i: int. 0 <= i /\ i < Seq.length self -> inv_ref_SurfaceKind (Seq.get self i)
+
+meta "rewrite_def" predicate invariant_Seq_SurfaceKind
+
+predicate inv_Seq_SurfaceKind [@inline:trivial] (_1: Seq.seq t_SurfaceKind) = invariant_Seq_SurfaceKind _1
+
+meta "rewrite_def" predicate inv_Seq_SurfaceKind
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+function view_Vec_SurfaceKind_Global (self: t_Vec_SurfaceKind_Global) : Seq.seq t_SurfaceKind
+
+axiom view_Vec_SurfaceKind_Global_spec:
+  forall self: t_Vec_SurfaceKind_Global [view_Vec_SurfaceKind_Global self]. [%#svec'0] Seq.length (view_Vec_SurfaceKind_Global self)
+    <= UInt64.t'int const_MAX
+
+predicate invariant_Vec_SurfaceKind_Global (self: t_Vec_SurfaceKind_Global) =
+  [%#svec] inv_Seq_SurfaceKind (view_Vec_SurfaceKind_Global self)
+
+predicate inv_Vec_SurfaceKind_Global (_1: t_Vec_SurfaceKind_Global)
+
+axiom inv_axiom'5: forall _1: t_Vec_SurfaceKind_Global [inv_Vec_SurfaceKind_Global _1]. inv_Vec_SurfaceKind_Global _1
+    -> invariant_Vec_SurfaceKind_Global _1
+
+predicate inv_Geometry (_1: t_Geometry)
+
+axiom inv_axiom'6 [@rewrite]: forall _1: t_Geometry [inv_Geometry _1]. inv_Geometry _1
+    = inv_Vec_SurfaceKind_Global _1.surfaces
+
+predicate inv_Result_Geometry_McError (_1: t_Result_Geometry_McError)
+
+axiom inv_axiom'7 [@rewrite]:
+  forall _1: t_Result_Geometry_McError [inv_Result_Geometry_McError _1]. inv_Result_Geometry_McError _1
+    = match _1 with
+      | Ok'1 f0 -> inv_Geometry f0
+      | Err'1 f0 -> inv_McError f0
+      end
+
+type tup2_Result_Geometry_McError_Result_never_McError = { f0: t_Result_Geometry_McError; f1: t_Result_never_McError }
+
+predicate postcondition_from (self: ()) (args: t_McError) (result: t_McError) =
+  let t = args in inv_McError result /\ ([%#sconvert] result = t)
+
+meta "rewrite_def" predicate postcondition_from
+
+let from_McError (t: t_McError) (return (x'0: t_McError)) =
+{[@stop_split] [@expl:from 't' type invariant] inv_McError t}
+  any
+  [ return (result: t_McError) ->
+  {[@stop_split] [@expl:from_McError ensures] ([@stop_split] [@expl:from result type invariant] inv_McError result)
+    /\ ([@stop_split] [@expl:from ensures] [%#sconvert] result = t)}
+    (! return {result}) ]
+
+let from_residual_Result_Geometry_McError (residual: t_Result_never_McError) (return (x'0: t_Result_Geometry_McError)) =
+{[@stop_split] [@expl:from_residual 'residual' type invariant] inv_Result_never_McError residual}
+  any
+  [ return (result: t_Result_Geometry_McError) ->
+  {[@stop_split] [@expl:from_residual_Result_Geometry_McError ensures] ([@stop_split] [@expl:from_residual result type invariant] inv_Result_Geometry_McError result)
+    /\ ([@stop_split] [@expl:from_residual ensures] [%#sops'0] match { f0 = result; f1 = residual } with
+      | {f0 = Err'1 result'0; f1 = Err'0 residual'0} -> postcondition_from () residual'0 result'0
+      | _ -> false
+      end)}
+    (! return {result}) ]
+
+let elim_Continue (_x: t_ControlFlow_Result_never_McError_Sphere) (return (f0'0: t_Sphere)) = any
+  [ _k (f0'0: t_Sphere) -> {Continue f0'0 = _x} (! return {f0'0})
+  | _chk -> (! {[@expl:elim Continue] match _x with
+      | Continue _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+type t_MaybeUninit_array_SurfaceKind_1
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let sphere [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 931 4 931 55]
+  (radius'1: Float64.t) (return (x'0: t_Result_Geometry_McError)) = (! bb0
+  [ bb0 = s0
+    [ s0 = new [%#sgeometry'2] {[%#sgeometry] (0.0: Float64.t)} {[%#sgeometry'0] (0.0: Float64.t)}
+        {[%#sgeometry'1] (0.0: Float64.t)} (fun (_x: t_Point) -> [ &_5 <- _x ] s1)
+    | s1 = new'0 [%#sgeometry'3] {_5} {radius'1} (fun (_x: t_Result_Sphere_McError) -> [ &_4 <- _x ] s2)
+    | s2 = branch_Result_Sphere_McError [%#sgeometry'4] {_4}
+        (fun (_x: t_ControlFlow_Result_never_McError_Sphere) -> [ &_3 <- _x ] s3)
+    | s3 = any
+      [ br0 (x0: t_Sphere) -> {_3 = Continue x0} (! bb6)
+      | br1 (x0: t_Result_never_McError) -> {_3 = Break x0} (! bb5) ] ]
+  | bb5 = s0
+    [ s0 = s1 [ _ck -> (! {[@expl:type invariant] inv_ControlFlow_Result_never_McError_Sphere _3} any) ]
+    | s1 = -{resolve_ControlFlow_Result_never_McError_Sphere _3}- s2
+    | s2 = elim_Break {_3} (fun (r0: t_Result_never_McError) -> [ &residual <- r0 ] s3)
+    | s3 = from_residual_Result_Geometry_McError [%#sgeometry'4] {residual}
+        (fun (_x: t_Result_Geometry_McError) -> [ &_ret <- _x ] s4)
+    | s4 = return {_ret} ]
+  | bb6 = s0
+    [ s0 = s1 [ _ck -> (! {[@expl:type invariant] inv_ControlFlow_Result_never_McError_Sphere _3} any) ]
+    | s1 = -{resolve_ControlFlow_Result_never_McError_Sphere _3}- s2
+    | s2 = elim_Continue {_3} (fun (r0: t_Sphere) -> [ &val' <- r0 ] s3)
+    | s3 = [ &sphere <- val' ] s4
+    | s4 = {false} any ] ]
+  [ & _ret: t_Result_Geometry_McError = Any.any_l ()
+  | & radius'1: Float64.t = radius'1
+  | & sphere: t_Sphere = Any.any_l ()
+  | & _3: t_ControlFlow_Result_never_McError_Sphere = Any.any_l ()
+  | & _4: t_Result_Sphere_McError = Any.any_l ()
+  | & _5: t_Point = Any.any_l ()
+  | & residual: t_Result_never_McError = Any.any_l ()
+  | & val': t_Sphere = Any.any_l ()
+  | & _12: t_Geometry = Any.any_l ()
+  | & _13: t_Vec_SurfaceKind_Global = Any.any_l ()
+  | & _15: t_MaybeUninit_array_SurfaceKind_1 = Any.any_l ()
+  | & _16: t_SurfaceKind = Any.any_l ()
+  | & _17: t_Sphere = Any.any_l ()
+  | & _18: t_Cell = Any.any_l ()
+  | & _19: t_Sense = Any.any_l () ])
+  [ return (result: t_Result_Geometry_McError) ->
+  {[@stop_split] [@expl:sphere result type invariant] [%#sgeometry'5] inv_Result_Geometry_McError result}
+    (! return {result}) ]

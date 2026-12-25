@@ -1,0 +1,29 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 522 4 522 38 *)
+
+(* geometry::Direction *)
+
+use creusot.float.Float64
+use creusot.prelude.Any
+
+type t_Direction = { u: Float64.t; v: Float64.t; w: Float64.t }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let dot [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 522 4 522 38]
+  (self: t_Direction) (o: t_Direction) (return (x: Float64.t)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_4 <- Float64.mul self.u o.u ] s1
+    | s1 = [ &_7 <- Float64.mul self.v o.v ] s2
+    | s2 = [ &_3 <- Float64.add _4 _7 ] s3
+    | s3 = [ &_10 <- Float64.mul self.w o.w ] s4
+    | s4 = [ &_ret <- Float64.add _3 _10 ] s5
+    | s5 = return {_ret} ] ]
+  [ & _ret: Float64.t = Any.any_l ()
+  | & self: t_Direction = self
+  | & o: t_Direction = o
+  | & _3: Float64.t = Any.any_l ()
+  | & _4: Float64.t = Any.any_l ()
+  | & _7: Float64.t = Any.any_l ()
+  | & _10: Float64.t = Any.any_l () ]) [ return (result: Float64.t) -> (! return {result}) ]

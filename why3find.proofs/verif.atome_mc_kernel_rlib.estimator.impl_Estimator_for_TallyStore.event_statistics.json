@@ -1,0 +1,30 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_branch_Option_ref_Score": { "prover": "alt-ergo", "time": 0.052 },
+      "vc_count_to_f64": { "prover": "alt-ergo", "time": 0.046 },
+      "vc_elim_Break": { "prover": "alt-ergo", "time": 0.05 },
+      "vc_elim_Continue": { "prover": "alt-ergo", "time": 0.047 },
+      "vc_event_statistics_TallyStore": {
+        "tactic": "compute_specified",
+        "children": [
+          {
+            "tactic": "split_vc",
+            "children": [
+              null,
+              { "prover": "alt-ergo", "time": 0.086 },
+              { "prover": "alt-ergo", "time": 0.152 },
+              { "prover": "alt-ergo", "time": 0.096 }
+            ]
+          }
+        ]
+      },
+      "vc_from_residual_Option_tup2_f64_f64": {
+        "prover": "alt-ergo",
+        "time": 0.046
+      },
+      "vc_score": { "prover": "alt-ergo", "time": 0.048 }
+    }
+  }
+}

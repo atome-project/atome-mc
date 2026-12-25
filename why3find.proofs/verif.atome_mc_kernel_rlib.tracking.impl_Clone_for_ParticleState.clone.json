@@ -1,0 +1,13 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_clone_Direction": { "prover": "alt-ergo", "time": 0.046 },
+      "vc_clone_ParticleLife": { "prover": "alt-ergo", "time": 0.046 },
+      "vc_clone_ParticleState": { "prover": "alt-ergo", "time": 0.045 },
+      "vc_clone_Point": { "prover": "alt-ergo", "time": 0.048 },
+      "vc_clone_f64": { "prover": "alt-ergo", "time": 0.05 },
+      "vc_clone_u32": { "prover": "alt-ergo", "time": 0.051 }
+    }
+  }
+}

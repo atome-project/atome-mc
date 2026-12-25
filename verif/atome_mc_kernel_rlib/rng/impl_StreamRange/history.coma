@@ -1,0 +1,21 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 104 4 104 32 *)
+
+(* rng::StreamRange *)
+
+let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 102 14 102 36
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+
+type t_StreamRange = { batch: UInt64.t; history: UInt64.t; base: UInt64.t; stride: UInt64.t }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let history'0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 104 4 104 32]
+  (self: t_StreamRange) (return (x: UInt64.t)) = (! bb0
+  [ bb0 = s0 [ s0 = [ &_ret <- self.history ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: UInt64.t = Any.any_l () | & self: t_StreamRange = self ])
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:history ensures] [%#srng] result = self.history}
+    (! return {result}) ]

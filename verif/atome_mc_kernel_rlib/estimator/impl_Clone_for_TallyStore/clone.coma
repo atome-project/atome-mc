@@ -1,0 +1,99 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 152 28 152 45 *)
+
+(* <estimator::TallyStore as std::clone::Clone> *)
+
+let%span svec = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 247 18 247 22
+let%span svec'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 248 18 248 18
+let%span svec'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 18 14 18 41
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 156 4 156 23
+let%span sestimator'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 158 4 158 22
+let%span sestimator'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 78 16 78 21
+let%span sestimator'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 105 28 105 45
+
+use seq.Seq
+use creusot.int.UInt32
+use creusot.int.UInt64
+use creusot.float.Float64
+use creusot.prelude.Any
+use int.Int
+
+type t_Vec_TallyKey_Global
+
+type t_Vec_Score_Global
+
+type t_TallyStore = { keys: t_Vec_TallyKey_Global; scores: t_Vec_Score_Global }
+
+type t_TallyId = { cell: UInt32.t; reaction: UInt32.t; energy_bin: UInt32.t }
+
+type t_EstimatorKind = TrackLength | Collision | SurfaceCurrent
+
+type t_TallyKey = { id: t_TallyId; kind: t_EstimatorKind }
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+function view_Vec_TallyKey_Global (self: t_Vec_TallyKey_Global) : Seq.seq t_TallyKey
+
+axiom view_Vec_TallyKey_Global_spec:
+  forall self: t_Vec_TallyKey_Global [view_Vec_TallyKey_Global self]. [%#svec'1] Seq.length (view_Vec_TallyKey_Global self)
+    <= UInt64.t'int const_MAX
+
+predicate postcondition_clone (self: ()) (args: t_TallyKey) (result: t_TallyKey) =
+  [%#sestimator'1] let self'0 = args in true
+
+meta "rewrite_def" predicate postcondition_clone
+
+let clone_TallyKey (self: t_TallyKey) (return (x: t_TallyKey)) = any
+  [ return (result: t_TallyKey) -> (! return {result}) ]
+
+let clone_Vec_TallyKey_Global (self: t_Vec_TallyKey_Global) (return (x: t_Vec_TallyKey_Global)) = any
+  [ return (result: t_Vec_TallyKey_Global) ->
+  {[@stop_split] [@expl:clone_Vec_TallyKey_Global ensures] ([@stop_split] [@expl:clone ensures #0] [%#svec] Seq.length (view_Vec_TallyKey_Global self)
+      = Seq.length (view_Vec_TallyKey_Global result))
+    /\ ([@stop_split] [@expl:clone ensures #1] [%#svec'0] forall i: int. 0 <= i
+        /\ i < Seq.length (view_Vec_TallyKey_Global self)
+      -> postcondition_clone () (Seq.get (view_Vec_TallyKey_Global self) i) (Seq.get (view_Vec_TallyKey_Global result) i))}
+    (! return {result}) ]
+
+type t_Score = { value: Float64.t; events: UInt64.t; mean: Float64.t; m2: Float64.t }
+
+function view_Vec_Score_Global (self: t_Vec_Score_Global) : Seq.seq t_Score
+
+axiom view_Vec_Score_Global_spec:
+  forall self: t_Vec_Score_Global [view_Vec_Score_Global self]. [%#svec'1] Seq.length (view_Vec_Score_Global self)
+    <= UInt64.t'int const_MAX
+
+predicate postcondition_clone'0 (self: ()) (args: t_Score) (result: t_Score) =
+  [%#sestimator'2] let self'0 = args in true
+
+meta "rewrite_def" predicate postcondition_clone'0
+
+let clone_Score (self: t_Score) (return (x: t_Score)) = any [ return (result: t_Score) -> (! return {result}) ]
+
+let clone_Vec_Score_Global (self: t_Vec_Score_Global) (return (x: t_Vec_Score_Global)) = any
+  [ return (result: t_Vec_Score_Global) ->
+  {[@stop_split] [@expl:clone_Vec_Score_Global ensures] ([@stop_split] [@expl:clone ensures #0] [%#svec] Seq.length (view_Vec_Score_Global self)
+      = Seq.length (view_Vec_Score_Global result))
+    /\ ([@stop_split] [@expl:clone ensures #1] [%#svec'0] forall i: int. 0 <= i
+        /\ i < Seq.length (view_Vec_Score_Global self)
+      -> postcondition_clone'0 () (Seq.get (view_Vec_Score_Global self) i) (Seq.get (view_Vec_Score_Global result) i))}
+    (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let clone_TallyStore [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 152 28 152 45]
+  (self: t_TallyStore) (return (x: t_TallyStore)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_4 <- self.keys ] s1
+    | s1 = clone_Vec_TallyKey_Global [%#sestimator] {_4} (fun (_x: t_Vec_TallyKey_Global) -> [ &_2 <- _x ] s2)
+    | s2 = [ &_7 <- self.scores ] s3
+    | s3 = clone_Vec_Score_Global [%#sestimator'0] {_7} (fun (_x: t_Vec_Score_Global) -> [ &_5 <- _x ] s4)
+    | s4 = [ &_ret <- { keys = _2; scores = _5 } ] s5
+    | s5 = return {_ret} ] ]
+  [ & _ret: t_TallyStore = Any.any_l ()
+  | & self: t_TallyStore = self
+  | & _2: t_Vec_TallyKey_Global = Any.any_l ()
+  | & _4: t_Vec_TallyKey_Global = Any.any_l ()
+  | & _5: t_Vec_Score_Global = Any.any_l ()
+  | & _7: t_Vec_Score_Global = Any.any_l () ]) [ return (result: t_TallyStore) -> (! return {result}) ]

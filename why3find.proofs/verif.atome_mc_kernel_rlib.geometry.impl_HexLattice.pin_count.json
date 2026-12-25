@@ -1,0 +1,17 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_from_u64": { "prover": "alt-ergo", "time": 0.046 },
+      "vc_pin_count": {
+        "tactic": "split_vc",
+        "children": [
+          { "prover": "alt-ergo", "time": 0.134 },
+          { "prover": "alt-ergo", "time": 0.118 },
+          null,
+          { "prover": "z3", "time": 0.014 }
+        ]
+      }
+    }
+  }
+}

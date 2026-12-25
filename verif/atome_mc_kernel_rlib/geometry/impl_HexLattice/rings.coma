@@ -1,0 +1,22 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 261 4 261 30 *)
+
+(* geometry::HexLattice *)
+
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 259 14 259 34
+
+use creusot.float.Float64
+use creusot.int.UInt32
+use creusot.prelude.Any
+
+type t_HexLattice = { pitch: Float64.t; rings: UInt32.t }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let rings'0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 261 4 261 30]
+  (self: t_HexLattice) (return (x: UInt32.t)) = (! bb0
+  [ bb0 = s0 [ s0 = [ &_ret <- self.rings ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: UInt32.t = Any.any_l () | & self: t_HexLattice = self ])
+  [ return (result: UInt32.t) -> {[@stop_split] [@expl:rings ensures] [%#sgeometry] result = self.rings}
+    (! return {result}) ]

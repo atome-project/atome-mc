@@ -1,0 +1,22 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 251 4 251 24 *)
+
+(* woodcock::DeltaTracker *)
+
+let%span swoodcock = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 252 8 252 23
+
+use creusot.int.UInt32
+use creusot.prelude.Any
+
+type t_DeltaTracker = { real_collisions: UInt32.t; virtual_collisions: UInt32.t; boundary_events: UInt32.t }
+
+let default_DeltaTracker (return (x: t_DeltaTracker)) = any [ return (result: t_DeltaTracker) -> (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let new [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 251 4 251 24]
+  (return (x: t_DeltaTracker)) = (! bb0
+  [ bb0 = s0
+    [ s0 = default_DeltaTracker [%#swoodcock] (fun (_x: t_DeltaTracker) -> [ &_ret <- _x ] s1) | s1 = return {_ret} ] ]
+  [ & _ret: t_DeltaTracker = Any.any_l () ]) [ return (result: t_DeltaTracker) -> (! return {result}) ]

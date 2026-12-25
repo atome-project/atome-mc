@@ -1,0 +1,29 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 51 23 51 32 *)
+
+(* <estimator::TallyId as std::cmp::PartialEq> *)
+
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 58 4 58 23
+
+use creusot.int.UInt32
+use creusot.prelude.Any
+
+type t_TallyId = { cell: UInt32.t; reaction: UInt32.t; energy_bin: UInt32.t }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let eq_TallyId [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 51 23 51 32]
+  (self: t_TallyId) (other: t_TallyId) (return (x: bool)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_3 <- self.cell = other.cell ] s1 | s1 = any [ br0 -> {_3 = false} (! bb5) | br1 -> {_3} (! bb1) ] ]
+  | bb1 = s0
+    [ s0 = [ &_6 <- self.reaction = other.reaction ] s1
+    | s1 = any [ br0 -> {_6 = false} (! bb5) | br1 -> {_6} (! bb2) ] ]
+  | bb2 = s0 [ s0 = [ &_ret <- self.energy_bin = other.energy_bin ] s1 | s1 = return {_ret} ]
+  | bb5 = s0 [ s0 = [ &_ret <- [%#sestimator] false ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l ()
+  | & self: t_TallyId = self
+  | & other: t_TallyId = other
+  | & _3: bool = Any.any_l ()
+  | & _6: bool = Any.any_l () ]) [ return (result: bool) -> (! return {result}) ]

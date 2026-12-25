@@ -1,0 +1,26 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 90 4 90 56 *)
+
+(* estimator::TallyKey *)
+
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 88 14 88 52
+
+use creusot.int.UInt32
+use creusot.prelude.Any
+
+type t_TallyId = { cell: UInt32.t; reaction: UInt32.t; energy_bin: UInt32.t }
+
+type t_EstimatorKind = TrackLength | Collision | SurfaceCurrent
+
+type t_TallyKey = { id: t_TallyId; kind: t_EstimatorKind }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let new [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 90 4 90 56]
+  (id'0: t_TallyId) (kind'0: t_EstimatorKind) (return (x: t_TallyKey)) = (! bb0
+  [ bb0 = s0 [ s0 = [ &_ret <- { id = id'0; kind = kind'0 } ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: t_TallyKey = Any.any_l () | & id'0: t_TallyId = id'0 | & kind'0: t_EstimatorKind = kind'0 ])
+  [ return (result: t_TallyKey) -> {[@stop_split] [@expl:new ensures] [%#sestimator] result.id = id'0
+    /\ result.kind = kind'0}
+    (! return {result}) ]

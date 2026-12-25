@@ -1,0 +1,81 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 202 4 202 47 *)
+
+(* estimator::Score *)
+
+let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 447 20 448 51
+let%span snum'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 451 26 451 83
+let%span snum'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 452 26 452 83
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 204 49 204 50
+let%span sestimator'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 204 22 204 51
+let%span sestimator'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 205 16 205 41
+
+use creusot.float.Float64
+use creusot.int.UInt64
+use creusot.prelude.MutBorrow
+use creusot.prelude.Any
+use int.Int
+
+type t_Score = { value: Float64.t; events: UInt64.t; mean: Float64.t; m2: Float64.t }
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+constant const_MIN: UInt64.t = (0: UInt64.t)
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+let saturating_add (self: UInt64.t) (rhs: UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) ->
+  {[@stop_split] [@expl:saturating_add ensures] ([@stop_split] [@expl:saturating_add ensures #0] [%#snum] ge_log_Int (UInt64.t'int self
+          + UInt64.t'int rhs) (UInt64.t'int const_MIN)
+        /\ UInt64.t'int self + UInt64.t'int rhs <= UInt64.t'int const_MAX
+      -> UInt64.t'int result = UInt64.t'int self + UInt64.t'int rhs)
+    /\ ([@stop_split] [@expl:saturating_add ensures #1] [%#snum'0] UInt64.t'int self + UInt64.t'int rhs
+        < UInt64.t'int const_MIN -> UInt64.t'int result = UInt64.t'int const_MIN)
+    /\ ([@stop_split] [@expl:saturating_add ensures #2] [%#snum'1] gt_log_Int (UInt64.t'int self
+      + UInt64.t'int rhs) (UInt64.t'int const_MAX) -> UInt64.t'int result = UInt64.t'int const_MAX)}
+    (! return {result}) ]
+
+let count_to_f64 (value'0: UInt64.t) (return (x: Float64.t)) = any [ return (result: Float64.t) -> (! return {result}) ]
+
+predicate resolve_refmut_Score [@inline:trivial] (_1: MutBorrow.t t_Score) = _1.final = _1.current
+
+meta "rewrite_def" predicate resolve_refmut_Score
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let accumulate [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 202 4 202 47]
+  (self: MutBorrow.t t_Score) (contribution: Float64.t) (return (x: ())) = (! bb0
+  [ bb0 = s0
+    [ s0 =
+      [ &self <- { self with current = { self.current with value = Float64.add self.current.value contribution } } ] s1
+    | s1 = saturating_add [%#sestimator'0] {self.current.events} {[%#sestimator] (1: UInt64.t)}
+        (fun (_x: UInt64.t) -> [ &_4 <- _x ] s2)
+    | s2 = [ &self <- { self with current = { self.current with events = _4 } } ] s3
+    | s3 = count_to_f64 [%#sestimator'1] {self.current.events} (fun (_x: Float64.t) -> [ &n <- _x ] s4)
+    | s4 = [ &delta <- Float64.sub contribution self.current.mean ] s5
+    | s5 = [ &_11 <- Float64.div delta n ] s6
+    | s6 = [ &self <- { self with current = { self.current with mean = Float64.add self.current.mean _11 } } ] s7
+    | s7 = [ &delta_after <- Float64.sub contribution self.current.mean ] s8
+    | s8 = [ &_17 <- Float64.mul delta delta_after ] s9
+    | s9 = [ &self <- { self with current = { self.current with m2 = Float64.add self.current.m2 _17 } } ] s10
+    | s10 = -{resolve_refmut_Score self}- s11
+    | s11 = return {_ret} ] ]
+  [ & _ret: () = Any.any_l ()
+  | & self: MutBorrow.t t_Score = self
+  | & contribution: Float64.t = contribution
+  | & _4: UInt64.t = Any.any_l ()
+  | & n: Float64.t = Any.any_l ()
+  | & delta: Float64.t = Any.any_l ()
+  | & _11: Float64.t = Any.any_l ()
+  | & delta_after: Float64.t = Any.any_l ()
+  | & _17: Float64.t = Any.any_l () ]) [ return (result: ()) -> (! return {result}) ]

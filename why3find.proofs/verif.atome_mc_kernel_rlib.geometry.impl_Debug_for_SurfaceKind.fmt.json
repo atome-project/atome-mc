@@ -1,0 +1,12 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_debug_tuple_field1_finish": { "prover": "alt-ergo", "time": 0.045 },
+      "vc_elim_Cylinder": { "prover": "alt-ergo", "time": 0.047 },
+      "vc_elim_Plane": { "prover": "alt-ergo", "time": 0.046 },
+      "vc_elim_Sphere": { "prover": "alt-ergo", "time": 0.045 },
+      "vc_fmt_SurfaceKind": { "prover": "z3", "time": 0.027 }
+    }
+  }
+}

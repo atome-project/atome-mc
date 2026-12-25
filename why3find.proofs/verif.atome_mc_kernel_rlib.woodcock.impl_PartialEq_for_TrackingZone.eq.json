@@ -1,0 +1,12 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_discriminant_value_TrackingZone'0": {
+        "prover": "alt-ergo",
+        "time": 0.019
+      },
+      "vc_eq_TrackingZone": { "prover": "alt-ergo", "time": 0.019 }
+    }
+  }
+}

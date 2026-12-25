@@ -1,0 +1,19 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_bracket_GridSearch": {
+        "tactic": "compute_specified",
+        "children": [
+          {
+            "tactic": "split_vc",
+            "children": [ null, { "prover": "alt-ergo", "time": 0.044 } ]
+          }
+        ]
+      },
+      "vc_from_String": { "prover": "alt-ergo", "time": 0.046 },
+      "vc_into_ref_str": { "prover": "alt-ergo", "time": 0.043 },
+      "vc_len_f64": { "prover": "alt-ergo", "time": 0.042 }
+    }
+  }
+}

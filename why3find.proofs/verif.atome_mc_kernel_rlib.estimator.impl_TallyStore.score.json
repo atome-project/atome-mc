@@ -1,0 +1,13 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_deref_Vec_TallyKey_Global": { "prover": "alt-ergo", "time": 0.048 },
+      "vc_iter_TallyKey": { "prover": "alt-ergo", "time": 0.048 },
+      "vc_score": {
+        "tactic": "split_vc",
+        "children": [ null, { "prover": "alt-ergo", "time": 0.046 } ]
+      }
+    }
+  }
+}

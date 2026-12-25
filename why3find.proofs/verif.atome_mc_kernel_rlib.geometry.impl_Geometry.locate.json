@@ -1,0 +1,9 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_contains": { "prover": "alt-ergo", "time": 0.048 },
+      "vc_locate": { "prover": "alt-ergo", "time": 0.051 }
+    }
+  }
+}

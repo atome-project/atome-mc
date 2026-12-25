@@ -1,0 +1,92 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 164 4 164 55 *)
+
+(* estimator::TallyStore *)
+
+let%span svec = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 208 18 208 34
+let%span svec'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 18 14 18 41
+let%span sslice = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 493 29 493 33
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 165 29 165 45
+let%span sestimator'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 165 29 165 84
+
+use creusot.slice.Slice64
+use creusot.int.UInt32
+use seq.Seq
+use creusot.int.UInt64
+use creusot.prelude.MutBorrow
+use creusot.prelude.Any
+use creusot.float.Float64
+use int.Int
+
+type t_Vec_TallyKey_Global
+
+type t_Vec_Score_Global
+
+type t_TallyStore = { keys: t_Vec_TallyKey_Global; scores: t_Vec_Score_Global }
+
+type t_TallyId = { cell: UInt32.t; reaction: UInt32.t; energy_bin: UInt32.t }
+
+type t_EstimatorKind = TrackLength | Collision | SurfaceCurrent
+
+type t_TallyKey = { id: t_TallyId; kind: t_EstimatorKind }
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+function view_Vec_TallyKey_Global (self: t_Vec_TallyKey_Global) : Seq.seq t_TallyKey
+
+axiom view_Vec_TallyKey_Global_spec:
+  forall self: t_Vec_TallyKey_Global [view_Vec_TallyKey_Global self]. [%#svec'0] Seq.length (view_Vec_TallyKey_Global self)
+    <= UInt64.t'int const_MAX
+
+let deref_Vec_TallyKey_Global (self: t_Vec_TallyKey_Global) (return (x: Slice64.slice t_TallyKey)) = any
+  [ return (result: Slice64.slice t_TallyKey) -> {[@stop_split] [@expl:deref ensures] [%#svec] Slice64.view result
+    = view_Vec_TallyKey_Global self}
+    (! return {result}) ]
+
+type t_Iter_TallyKey
+
+predicate inv_Iter_TallyKey (_1: t_Iter_TallyKey)
+
+function view_Iter_TallyKey (self: t_Iter_TallyKey) : Slice64.slice t_TallyKey
+
+let iter_TallyKey (self: Slice64.slice t_TallyKey) (return (x: t_Iter_TallyKey)) = any
+  [ return (result: t_Iter_TallyKey) ->
+  {[@stop_split] [@expl:iter_TallyKey ensures] ([@stop_split] [@expl:iter result type invariant] inv_Iter_TallyKey result)
+    /\ ([@stop_split] [@expl:iter ensures] [%#sslice] view_Iter_TallyKey result = self)}
+    (! return {result}) ]
+
+type t_Option_usize = None | Some UInt64.t
+
+type t_Score = { value: Float64.t; events: UInt64.t; mean: Float64.t; m2: Float64.t }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let register [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 164 4 164 55]
+  (self: MutBorrow.t t_TallyStore) (key: t_TallyKey) (return (x: UInt64.t)) = (! bb0
+  [ bb0 = s0
+    [ s0 = deref_Vec_TallyKey_Global [%#sestimator] {self.current.keys}
+        (fun (_x: Slice64.slice t_TallyKey) -> [ &_8 <- _x ] s1)
+    | s1 = iter_TallyKey [%#sestimator] {_8} (fun (_x: t_Iter_TallyKey) -> [ &_6 <- _x ] s2)
+    | s2 = MutBorrow.borrow_mut <t_Iter_TallyKey> {_6}
+        (fun (_bor: MutBorrow.t t_Iter_TallyKey) ->
+          [ &_5 <- _bor ] -{inv_Iter_TallyKey _bor.final}-
+          [ &_6 <- _bor.final ] s3) [ _ck -> (! {[@expl:type invariant] inv_Iter_TallyKey _6} any) ]
+    | s3 = {[%#sestimator'0] false} any ] ]
+  [ & _ret: UInt64.t = Any.any_l ()
+  | & self: MutBorrow.t t_TallyStore = self
+  | & key: t_TallyKey = key
+  | & _4: t_Option_usize = Any.any_l ()
+  | & _5: MutBorrow.t t_Iter_TallyKey = Any.any_l ()
+  | & _6: t_Iter_TallyKey = Any.any_l ()
+  | & _8: Slice64.slice t_TallyKey = Any.any_l ()
+  | & index: UInt64.t = Any.any_l ()
+  | & index'0: UInt64.t = Any.any_l ()
+  | & _16: t_Vec_Score_Global = Any.any_l ()
+  | & _17: () = Any.any_l ()
+  | & _18: MutBorrow.t t_Vec_TallyKey_Global = Any.any_l ()
+  | & _19: t_TallyKey = Any.any_l ()
+  | & _20: t_TallyKey = Any.any_l ()
+  | & _21: () = Any.any_l ()
+  | & _22: MutBorrow.t t_Vec_Score_Global = Any.any_l ()
+  | & _23: t_Score = Any.any_l () ]) [ return (result: UInt64.t) -> (! return {result}) ]

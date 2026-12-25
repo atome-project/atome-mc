@@ -1,0 +1,45 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 80 16 80 21 *)
+
+(* <rng::StreamRange as std::clone::Clone> *)
+
+let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 89 26 89 33
+let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 84 4 84 14
+let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 86 4 86 16
+let%span srng'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 88 4 88 13
+let%span srng'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 90 4 90 15
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+
+type t_StreamRange = { batch: UInt64.t; history: UInt64.t; base: UInt64.t; stride: UInt64.t }
+
+let clone_u64 (self: UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:clone ensures] [%#snum] result = self} (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let clone_StreamRange [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 80 16 80 21]
+  (self: t_StreamRange) (return (x: t_StreamRange)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_4 <- self.batch ] s1
+    | s1 = clone_u64 [%#srng] {_4} (fun (_x: UInt64.t) -> [ &_2 <- _x ] s2)
+    | s2 = [ &_7 <- self.history ] s3
+    | s3 = clone_u64 [%#srng'0] {_7} (fun (_x: UInt64.t) -> [ &_5 <- _x ] s4)
+    | s4 = [ &_10 <- self.base ] s5
+    | s5 = clone_u64 [%#srng'1] {_10} (fun (_x: UInt64.t) -> [ &_8 <- _x ] s6)
+    | s6 = [ &_13 <- self.stride ] s7
+    | s7 = clone_u64 [%#srng'2] {_13} (fun (_x: UInt64.t) -> [ &_11 <- _x ] s8)
+    | s8 = [ &_ret <- { batch = _2; history = _5; base = _8; stride = _11 } ] s9
+    | s9 = return {_ret} ] ]
+  [ & _ret: t_StreamRange = Any.any_l ()
+  | & self: t_StreamRange = self
+  | & _2: UInt64.t = Any.any_l ()
+  | & _4: UInt64.t = Any.any_l ()
+  | & _5: UInt64.t = Any.any_l ()
+  | & _7: UInt64.t = Any.any_l ()
+  | & _8: UInt64.t = Any.any_l ()
+  | & _10: UInt64.t = Any.any_l ()
+  | & _11: UInt64.t = Any.any_l ()
+  | & _13: UInt64.t = Any.any_l () ]) [ return (result: t_StreamRange) -> (! return {result}) ]

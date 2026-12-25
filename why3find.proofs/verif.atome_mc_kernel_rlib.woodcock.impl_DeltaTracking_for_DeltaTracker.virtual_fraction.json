@@ -1,0 +1,13 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_from_f64": { "prover": "alt-ergo", "time": 0.043 },
+      "vc_saturating_add": { "prover": "alt-ergo", "time": 0.045 },
+      "vc_virtual_fraction_DeltaTracker": {
+        "prover": "alt-ergo",
+        "time": 0.046
+      }
+    }
+  }
+}

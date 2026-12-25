@@ -1,0 +1,501 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 846 4 846 86 *)
+
+(* geometry::Cell *)
+
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span svec = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 208 18 208 34
+let%span svec'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 18 14 18 41
+let%span svec'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 89 20 89 30
+let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 447 20 448 51
+let%span snum'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 451 26 451 83
+let%span snum'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 452 26 452 83
+let%span sslice = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 349 18 349 96
+let%span sslice'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 350 18 350 55
+let%span sslice'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 155 20 155 37
+let%span sslice'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 160 20 160 37
+let%span sslice'3 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 20 20 20 30
+let%span sops = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 690 18 693 9
+let%span sops'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 704 18 704 32
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sseq = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/seq.rs" 693 20 693 20
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 847 20 847 33
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 869 81 869 82
+let%span sgeometry'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 869 60 869 83
+let%span sgeometry'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 869 29 869 84
+let%span sgeometry'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 869 29 869 85
+let%span sgeometry'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 860 54 860 55
+let%span sgeometry'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 860 33 860 56
+let%span sgeometry'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 861 24 861 66
+let%span sgeometry'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 861 24 861 67
+let%span sgeometry'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 862 24 862 67
+let%span sgeometry'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 862 24 862 68
+let%span sgeometry'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 865 44 865 50
+let%span sgeometry'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 864 37 864 43
+let%span sgeometry'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 852 30 852 56
+let%span sgeometry'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 852 30 852 57
+let%span sgeometry'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 853 28 853 44
+let%span sgeometry'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 856 47 856 50
+let%span sgeometry'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 855 47 855 50
+let%span sgeometry'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 846 32 846 35
+let%span sgeometry'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 846 4 846 86
+let%span sgeometry'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 791 14 791 18
+let%span sarray = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/array.rs" 11 20 11 51
+
+use creusot.int.UInt32
+use creusot.int.UInt64
+use creusot.float.Float64
+use creusot.slice.Slice64
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+constant const_MAX_CSG_DEPTH: UInt32.t = [%#sgeometry'18] (64: UInt32.t)
+
+type t_Option_bool = None | Some bool
+
+type t_Sense = Positive | Negative
+
+type t_CellOp = Union | Intersection
+
+type t_Cell = Region UInt64.t t_Sense | Op t_CellOp t_Cell t_Cell | Not t_Cell
+
+let elim_Not (_x: t_Cell) (return (cell: t_Cell)) = any
+  [ _k (cell: t_Cell) -> {Not cell = _x} (! return {cell})
+  | _chk -> (! {[@expl:elim Not] match _x with
+      | Not _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+constant const_MIN: UInt32.t = (0: UInt32.t)
+
+constant const_MAX: UInt32.t = (4294967295: UInt32.t)
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+let saturating_add (self: UInt32.t) (rhs: UInt32.t) (return (x: UInt32.t)) = any
+  [ return (result: UInt32.t) ->
+  {[@stop_split] [@expl:saturating_add ensures] ([@stop_split] [@expl:saturating_add ensures #0] [%#snum] ge_log_Int (UInt32.t'int self
+          + UInt32.t'int rhs) (UInt32.t'int const_MIN)
+        /\ UInt32.t'int self + UInt32.t'int rhs <= UInt32.t'int const_MAX
+      -> UInt32.t'int result = UInt32.t'int self + UInt32.t'int rhs)
+    /\ ([@stop_split] [@expl:saturating_add ensures #1] [%#snum'0] UInt32.t'int self + UInt32.t'int rhs
+        < UInt32.t'int const_MIN -> UInt32.t'int result = UInt32.t'int const_MIN)
+    /\ ([@stop_split] [@expl:saturating_add ensures #2] [%#snum'1] gt_log_Int (UInt32.t'int self
+      + UInt32.t'int rhs) (UInt32.t'int const_MAX) -> UInt32.t'int result = UInt32.t'int const_MAX)}
+    (! return {result}) ]
+
+type t_Vec_SurfaceKind_Global
+
+type t_Geometry = { surfaces: t_Vec_SurfaceKind_Global; root: t_Cell }
+
+type t_Point = { x: Float64.t; y: Float64.t; z: Float64.t }
+
+type t_Plane = { coeffs: Slice64.array Float64.t }
+
+type t_Sphere = { center: t_Point; radius: Float64.t }
+
+type t_Direction = { u: Float64.t; v: Float64.t; w: Float64.t }
+
+type t_Option_f64 = None'0 | Some'0 Float64.t
+
+type t_Cylinder = { axis'0: t_Direction; radius'0: Float64.t; half_height'0: t_Option_f64 }
+
+type t_SurfaceKind = Plane t_Plane | Sphere t_Sphere | Cylinder t_Cylinder
+
+predicate inv_Seq_f64 [@inline:trivial] (_1: Seq.seq Float64.t) = true
+
+meta "rewrite_def" predicate inv_Seq_f64
+
+predicate invariant_array_f64_4 (self: Slice64.array Float64.t) =
+  [%#sarray] inv_Seq_f64 (Slice64.view self) /\ Seq.length (Slice64.view self) = UInt64.t'int (4: UInt64.t)
+
+predicate inv_array_f64_4 [@inline:trivial] (_1: Slice64.array Float64.t) = invariant_array_f64_4 _1
+
+meta "rewrite_def" predicate inv_array_f64_4
+
+predicate inv_Plane (_1: t_Plane)
+
+axiom inv_axiom [@rewrite]: forall _1: t_Plane [inv_Plane _1]. inv_Plane _1 = inv_array_f64_4 _1.coeffs
+
+predicate inv_SurfaceKind (_1: t_SurfaceKind)
+
+axiom inv_axiom'0 [@rewrite]: forall _1: t_SurfaceKind [inv_SurfaceKind _1]. inv_SurfaceKind _1
+    = match _1 with
+      | Plane f0 -> inv_Plane f0
+      | Sphere f0 -> true
+      | Cylinder f0 -> true
+      end
+
+predicate invariant_ref_SurfaceKind [@inline:trivial] (self: t_SurfaceKind) = [%#sinvariant] inv_SurfaceKind self
+
+meta "rewrite_def" predicate invariant_ref_SurfaceKind
+
+predicate inv_ref_SurfaceKind [@inline:trivial] (_1: t_SurfaceKind) = invariant_ref_SurfaceKind _1
+
+meta "rewrite_def" predicate inv_ref_SurfaceKind
+
+predicate invariant_Seq_SurfaceKind [@inline:trivial] (self: Seq.seq t_SurfaceKind) =
+  [%#sseq] forall i: int. 0 <= i /\ i < Seq.length self -> inv_ref_SurfaceKind (Seq.get self i)
+
+meta "rewrite_def" predicate invariant_Seq_SurfaceKind
+
+predicate inv_Seq_SurfaceKind [@inline:trivial] (_1: Seq.seq t_SurfaceKind) = invariant_Seq_SurfaceKind _1
+
+meta "rewrite_def" predicate inv_Seq_SurfaceKind
+
+constant const_MAX'0: UInt64.t = (18446744073709551615: UInt64.t)
+
+function view_Vec_SurfaceKind_Global (self: t_Vec_SurfaceKind_Global) : Seq.seq t_SurfaceKind
+
+axiom view_Vec_SurfaceKind_Global_spec:
+  forall self: t_Vec_SurfaceKind_Global [view_Vec_SurfaceKind_Global self]. [%#svec'0] Seq.length (view_Vec_SurfaceKind_Global self)
+    <= UInt64.t'int const_MAX'0
+
+predicate invariant_Vec_SurfaceKind_Global (self: t_Vec_SurfaceKind_Global) =
+  [%#svec'1] inv_Seq_SurfaceKind (view_Vec_SurfaceKind_Global self)
+
+predicate inv_Vec_SurfaceKind_Global (_1: t_Vec_SurfaceKind_Global)
+
+axiom inv_axiom'1: forall _1: t_Vec_SurfaceKind_Global [inv_Vec_SurfaceKind_Global _1]. inv_Vec_SurfaceKind_Global _1
+    -> invariant_Vec_SurfaceKind_Global _1
+
+predicate inv_Geometry (_1: t_Geometry)
+
+axiom inv_axiom'2 [@rewrite]: forall _1: t_Geometry [inv_Geometry _1]. inv_Geometry _1
+    = inv_Vec_SurfaceKind_Global _1.surfaces
+
+predicate invariant_ref_Geometry [@inline:trivial] (self: t_Geometry) = [%#sinvariant] inv_Geometry self
+
+meta "rewrite_def" predicate invariant_ref_Geometry
+
+predicate inv_ref_Geometry [@inline:trivial] (_1: t_Geometry) = invariant_ref_Geometry _1
+
+meta "rewrite_def" predicate inv_ref_Geometry
+
+let contains_at_depth (self: t_Cell) (geo: t_Geometry) (p: t_Point) (depth: UInt32.t) (return (x'0: t_Option_bool)) =
+{[@stop_split] [@expl:contains_at_depth 'geo' type invariant] [%#sgeometry'17] inv_ref_Geometry geo}
+  any [ return (result: t_Option_bool) -> (! return {result}) ]
+
+type t_Option_never = None'1 | Some'1 ()
+
+type t_ControlFlow_Option_never_bool = Continue bool | Break t_Option_never
+
+predicate inv_never [@inline:trivial] (_1: ()) = false
+
+meta "rewrite_def" predicate inv_never
+
+predicate inv_Option_never (_1: t_Option_never)
+
+axiom inv_axiom'3 [@rewrite]: forall _1: t_Option_never [inv_Option_never _1]. inv_Option_never _1
+    = match _1 with
+      | None'1 -> true
+      | Some'1 f0 -> inv_never f0
+      end
+
+predicate inv_ControlFlow_Option_never_bool (_1: t_ControlFlow_Option_never_bool)
+
+axiom inv_axiom'4 [@rewrite]:
+  forall _1: t_ControlFlow_Option_never_bool [inv_ControlFlow_Option_never_bool _1]. inv_ControlFlow_Option_never_bool _1
+    = match _1 with
+      | Continue f0 -> true
+      | Break f0 -> inv_Option_never f0
+      end
+
+let branch_Option_bool (self: t_Option_bool) (return (x'0: t_ControlFlow_Option_never_bool)) = any
+  [ return (result: t_ControlFlow_Option_never_bool) ->
+  {[@stop_split] [@expl:branch_Option_bool ensures] ([@stop_split] [@expl:branch result type invariant] inv_ControlFlow_Option_never_bool result)
+    /\ ([@stop_split] [@expl:branch ensures] [%#sops] match self with
+      | Some v'0 -> result = Continue v'0
+      | None -> result = Break (None'1)
+      end)}
+    (! return {result}) ]
+
+let elim_Break (_x: t_ControlFlow_Option_never_bool) (return (f0: t_Option_never)) = any
+  [ _k (f0: t_Option_never) -> {Break f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Break] match _x with
+      | Break _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let from_residual_Option_bool (residual: t_Option_never) (return (x'0: t_Option_bool)) =
+{[@stop_split] [@expl:from_residual 'residual' type invariant] inv_Option_never residual}
+  any
+  [ return (result: t_Option_bool) -> {[@stop_split] [@expl:from_residual ensures] [%#sops'0] result = None}
+    (! return {result}) ]
+
+let elim_Continue (_x: t_ControlFlow_Option_never_bool) (return (f0: bool)) = any
+  [ _k (f0: bool) -> {Continue f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Continue] match _x with
+      | Continue _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let elim_Op (_x: t_Cell) (return (op: t_CellOp) (left: t_Cell) (right: t_Cell)) = any
+  [ _k (op: t_CellOp) (left: t_Cell) (right: t_Cell) -> {Op op left right = _x} (! return {op} {left} {right})
+  | _chk -> (! {[@expl:elim Op] match _x with
+      | Op _ _ _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let elim_Region (_x: t_Cell) (return (surface: UInt64.t) (sense: t_Sense)) = any
+  [ _k (surface: UInt64.t) (sense: t_Sense) -> {Region surface sense = _x} (! return {surface} {sense})
+  | _chk -> (! {[@expl:elim Region] match _x with
+      | Region _ _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+predicate invariant_ref_Vec_SurfaceKind_Global [@inline:trivial] (self: t_Vec_SurfaceKind_Global) =
+  [%#sinvariant] inv_Vec_SurfaceKind_Global self
+
+meta "rewrite_def" predicate invariant_ref_Vec_SurfaceKind_Global
+
+predicate inv_ref_Vec_SurfaceKind_Global [@inline:trivial] (_1: t_Vec_SurfaceKind_Global) =
+  invariant_ref_Vec_SurfaceKind_Global _1
+
+meta "rewrite_def" predicate inv_ref_Vec_SurfaceKind_Global
+
+predicate invariant_slice_SurfaceKind (self: Slice64.slice t_SurfaceKind) =
+  [%#sslice'3] inv_Seq_SurfaceKind (Slice64.view self)
+
+predicate inv_slice_SurfaceKind [@inline:trivial] (_1: Slice64.slice t_SurfaceKind) = invariant_slice_SurfaceKind _1
+
+meta "rewrite_def" predicate inv_slice_SurfaceKind
+
+predicate invariant_ref_slice_SurfaceKind [@inline:trivial] (self: Slice64.slice t_SurfaceKind) =
+  [%#sinvariant] inv_slice_SurfaceKind self
+
+meta "rewrite_def" predicate invariant_ref_slice_SurfaceKind
+
+predicate inv_ref_slice_SurfaceKind [@inline:trivial] (_1: Slice64.slice t_SurfaceKind) =
+  invariant_ref_slice_SurfaceKind _1
+
+meta "rewrite_def" predicate inv_ref_slice_SurfaceKind
+
+let deref_Vec_SurfaceKind_Global (self: t_Vec_SurfaceKind_Global) (return (x'0: Slice64.slice t_SurfaceKind)) =
+{[@stop_split] [@expl:deref 'self' type invariant] inv_ref_Vec_SurfaceKind_Global self}
+  any
+  [ return (result: Slice64.slice t_SurfaceKind) ->
+  {[@stop_split] [@expl:deref_Vec_SurfaceKind_Global ensures] ([@stop_split] [@expl:deref result type invariant] inv_ref_slice_SurfaceKind result)
+    /\ ([@stop_split] [@expl:deref ensures] [%#svec] Slice64.view result = view_Vec_SurfaceKind_Global self)}
+    (! return {result}) ]
+
+type t_Option_ref_SurfaceKind = None'2 | Some'2 t_SurfaceKind
+
+predicate inv_Option_ref_SurfaceKind (_1: t_Option_ref_SurfaceKind)
+
+axiom inv_axiom'5 [@rewrite]:
+  forall _1: t_Option_ref_SurfaceKind [inv_Option_ref_SurfaceKind _1]. inv_Option_ref_SurfaceKind _1
+    = match _1 with
+      | None'2 -> true
+      | Some'2 f0 -> inv_ref_SurfaceKind f0
+      end
+
+predicate in_bounds_usize [@inline:trivial] (self: UInt64.t) (seq: Seq.seq t_SurfaceKind) =
+  [%#sslice'1] UInt64.t'int self < Seq.length seq
+
+meta "rewrite_def" predicate in_bounds_usize
+
+predicate has_value_usize [@inline:trivial] (self: UInt64.t) (seq: Seq.seq t_SurfaceKind) (out: t_SurfaceKind) =
+  [%#sslice'2] Seq.get seq (UInt64.t'int self) = out
+
+meta "rewrite_def" predicate has_value_usize
+
+let get_SurfaceKind (self: Slice64.slice t_SurfaceKind) (index: UInt64.t) (return (x'0: t_Option_ref_SurfaceKind)) =
+{[@stop_split] [@expl:get 'self' type invariant] inv_ref_slice_SurfaceKind self}
+  any
+  [ return (result: t_Option_ref_SurfaceKind) ->
+  {[@stop_split] [@expl:get_SurfaceKind ensures] ([@stop_split] [@expl:get result type invariant] inv_Option_ref_SurfaceKind result)
+    /\ ([@stop_split] [@expl:get ensures #0] [%#sslice] in_bounds_usize index (Slice64.view self)
+      -> (exists r: t_SurfaceKind. result = Some'2 r /\ has_value_usize index (Slice64.view self) r))
+    /\ ([@stop_split] [@expl:get ensures #1] [%#sslice'0] in_bounds_usize index (Slice64.view self) \/ result = None'2)}
+    (! return {result}) ]
+
+type t_ControlFlow_Option_never_ref_SurfaceKind = Continue'0 t_SurfaceKind | Break'0 t_Option_never
+
+predicate inv_ControlFlow_Option_never_ref_SurfaceKind (_1: t_ControlFlow_Option_never_ref_SurfaceKind)
+
+axiom inv_axiom'6 [@rewrite]:
+  forall _1: t_ControlFlow_Option_never_ref_SurfaceKind [inv_ControlFlow_Option_never_ref_SurfaceKind _1]. inv_ControlFlow_Option_never_ref_SurfaceKind _1
+    = match _1 with
+      | Continue'0 f0 -> inv_ref_SurfaceKind f0
+      | Break'0 f0 -> inv_Option_never f0
+      end
+
+let branch_Option_ref_SurfaceKind (self: t_Option_ref_SurfaceKind)
+  (return (x'0: t_ControlFlow_Option_never_ref_SurfaceKind)) =
+{[@stop_split] [@expl:branch 'self' type invariant] inv_Option_ref_SurfaceKind self}
+  any
+  [ return (result: t_ControlFlow_Option_never_ref_SurfaceKind) ->
+  {[@stop_split] [@expl:branch_Option_ref_SurfaceKind ensures] ([@stop_split] [@expl:branch result type invariant] inv_ControlFlow_Option_never_ref_SurfaceKind result)
+    /\ ([@stop_split] [@expl:branch ensures] [%#sops] match self with
+      | Some'2 v'0 -> result = Continue'0 v'0
+      | None'2 -> result = Break'0 (None'1)
+      end)}
+    (! return {result}) ]
+
+let elim_Break'0 (_x: t_ControlFlow_Option_never_ref_SurfaceKind) (return (f0: t_Option_never)) = any
+  [ _k (f0: t_Option_never) -> {Break'0 f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Break] match _x with
+      | Break'0 _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let elim_Continue'0 (_x: t_ControlFlow_Option_never_ref_SurfaceKind) (return (f0: t_SurfaceKind)) = any
+  [ _k (f0: t_SurfaceKind) -> {Continue'0 f0 = _x} (! return {f0})
+  | _chk -> (! {[@expl:elim Continue] match _x with
+      | Continue'0 _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let level_SurfaceKind (self: t_SurfaceKind) (p: t_Point) (return (x'0: Float64.t)) =
+{[@stop_split] [@expl:level 'self' type invariant] [%#sgeometry'19] inv_ref_SurfaceKind self}
+  any [ return (result: Float64.t) -> (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let contains_at_depth'0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 846 4 846 86]
+  (self: t_Cell) (geo: t_Geometry) (p: t_Point) (depth: UInt32.t) (return (x'0: t_Option_bool)) =
+{[@stop_split] [@expl:contains_at_depth 'geo' type invariant] [%#sgeometry'17] inv_ref_Geometry geo}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_6 <- UInt32.ge depth ([%#sgeometry] const_MAX_CSG_DEPTH) ] s1
+    | s1 = any [ br0 -> {_6 = false} (! bb2) | br1 -> {_6} (! bb1) ] ]
+  | bb1 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb2 = any
+    [ br0 (x0: UInt64.t) (x1: t_Sense) -> {self = Region x0 x1} (! bb8)
+    | br1 (x0: t_CellOp) (x1: t_Cell) (x2: t_Cell) -> {self = Op x0 x1 x2} (! bb7)
+    | br2 (x0: t_Cell) -> {self = Not x0} (! bb6) ]
+  | bb6 = s0
+    [ s0 = elim_Not {self} (fun (rcell: t_Cell) -> [ &cell <- rcell ] s1)
+    | s1 = saturating_add [%#sgeometry'1] {depth} {[%#sgeometry'0] (1: UInt32.t)}
+        (fun (_x: UInt32.t) -> [ &_71 <- _x ] s2)
+    | s2 = contains_at_depth [%#sgeometry'2] {cell} {geo} {p} {_71} (fun (_x: t_Option_bool) -> [ &_67 <- _x ] s3)
+    | s3 = branch_Option_bool [%#sgeometry'3] {_67} (fun (_x: t_ControlFlow_Option_never_bool) -> [ &_66 <- _x ] s4)
+    | s4 = any
+      [ br0 (x0: bool) -> {_66 = Continue x0} (! bb54) | br1 (x0: t_Option_never) -> {_66 = Break x0} (! bb55) ] ]
+  | bb55 = s0
+    [ s0 = elim_Break {_66} (fun (r0: t_Option_never) -> [ &residual'2 <- r0 ] s1)
+    | s1 = from_residual_Option_bool [%#sgeometry'3] {residual'2} (fun (_x: t_Option_bool) -> [ &_ret <- _x ] s2)
+    | s2 = return {_ret} ]
+  | bb54 = s0
+    [ s0 = elim_Continue {_66} (fun (r0: bool) -> [ &val''2 <- r0 ] s1)
+    | s1 = [ &inside <- val''2 ] s2
+    | s2 = [ &_78 <- not inside ] s3
+    | s3 = [ &_ret <- Some _78 ] s4
+    | s4 = return {_ret} ]
+  | bb7 = s0
+    [ s0 = elim_Op {self} (fun (rop: t_CellOp) (rleft: t_Cell) (rright: t_Cell) -> [ &op <- rop ] s1)
+    | s1 = elim_Op {self} (fun (rop: t_CellOp) (rleft: t_Cell) (rright: t_Cell) -> [ &left <- rleft ] s2)
+    | s2 = elim_Op {self} (fun (rop: t_CellOp) (rleft: t_Cell) (rright: t_Cell) -> [ &right <- rright ] s3)
+    | s3 = saturating_add [%#sgeometry'5] {depth} {[%#sgeometry'4] (1: UInt32.t)}
+        (fun (_x: UInt32.t) -> [ &next_depth <- _x ] s4)
+    | s4 = contains_at_depth [%#sgeometry'6] {left} {geo} {p} {next_depth}
+        (fun (_x: t_Option_bool) -> [ &_38 <- _x ] s5)
+    | s5 = branch_Option_bool [%#sgeometry'7] {_38} (fun (_x: t_ControlFlow_Option_never_bool) -> [ &_37 <- _x ] s6)
+    | s6 = any
+      [ br0 (x0: bool) -> {_37 = Continue x0} (! bb28) | br1 (x0: t_Option_never) -> {_37 = Break x0} (! bb29) ] ]
+  | bb29 = s0
+    [ s0 = elim_Break {_37} (fun (r0: t_Option_never) -> [ &residual'0 <- r0 ] s1)
+    | s1 = from_residual_Option_bool [%#sgeometry'7] {residual'0} (fun (_x: t_Option_bool) -> [ &_ret <- _x ] s2)
+    | s2 = return {_ret} ]
+  | bb28 = s0
+    [ s0 = elim_Continue {_37} (fun (r0: bool) -> [ &val''0 <- r0 ] s1)
+    | s1 = [ &l <- val''0 ] s2
+    | s2 = contains_at_depth [%#sgeometry'8] {right} {geo} {p} {next_depth}
+        (fun (_x: t_Option_bool) -> [ &_50 <- _x ] s3)
+    | s3 = branch_Option_bool [%#sgeometry'9] {_50} (fun (_x: t_ControlFlow_Option_never_bool) -> [ &_49 <- _x ] s4)
+    | s4 = any
+      [ br0 (x0: bool) -> {_49 = Continue x0} (! bb35) | br1 (x0: t_Option_never) -> {_49 = Break x0} (! bb36) ] ]
+  | bb36 = s0
+    [ s0 = elim_Break {_49} (fun (r0: t_Option_never) -> [ &residual'1 <- r0 ] s1)
+    | s1 = from_residual_Option_bool [%#sgeometry'9] {residual'1} (fun (_x: t_Option_bool) -> [ &_ret <- _x ] s2)
+    | s2 = return {_ret} ]
+  | bb35 = s0
+    [ s0 = elim_Continue {_49} (fun (r0: bool) -> [ &val''1 <- r0 ] s1)
+    | s1 = [ &r <- val''1 ] s2
+    | s2 = any [ br0 -> {op = Union} (! bb41) | br1 -> {op = Intersection} (! bb40) ] ]
+  | bb40 = any [ br0 -> {l = false} (! bb46) | br1 -> {l} (! bb45) ]
+  | bb45 = s0 [ s0 = [ &_60 <- r ] s1 | s1 = bb48 ]
+  | bb46 = s0 [ s0 = [ &_60 <- [%#sgeometry'10] false ] s1 | s1 = bb48 ]
+  | bb41 = any [ br0 -> {l = false} (! bb43) | br1 -> {l} (! bb42) ]
+  | bb42 = s0 [ s0 = [ &_60 <- [%#sgeometry'11] true ] s1 | s1 = bb48 ]
+  | bb43 = s0 [ s0 = [ &_60 <- r ] s1 | s1 = bb48 ]
+  | bb48 = s0 [ s0 = [ &_ret <- Some _60 ] s1 | s1 = return {_ret} ]
+  | bb8 = s0
+    [ s0 = elim_Region {self} (fun (rsurface: UInt64.t) (rsense: t_Sense) -> [ &surface <- rsurface ] s1)
+    | s1 = elim_Region {self} (fun (rsurface: UInt64.t) (rsense: t_Sense) -> [ &sense <- rsense ] s2)
+    | s2 = deref_Vec_SurfaceKind_Global [%#sgeometry'12] {geo.surfaces}
+        (fun (_x: Slice64.slice t_SurfaceKind) -> [ &_16 <- _x ] s3)
+    | s3 = get_SurfaceKind [%#sgeometry'12] {_16} {surface} (fun (_x: t_Option_ref_SurfaceKind) -> [ &_14 <- _x ] s4)
+    | s4 = branch_Option_ref_SurfaceKind [%#sgeometry'13] {_14}
+        (fun (_x: t_ControlFlow_Option_never_ref_SurfaceKind) -> [ &_13 <- _x ] s5)
+    | s5 = any
+      [ br0 (x0: t_SurfaceKind) -> {_13 = Continue'0 x0} (! bb14)
+      | br1 (x0: t_Option_never) -> {_13 = Break'0 x0} (! bb15) ] ]
+  | bb15 = s0
+    [ s0 = elim_Break'0 {_13} (fun (r0: t_Option_never) -> [ &residual <- r0 ] s1)
+    | s1 = from_residual_Option_bool [%#sgeometry'13] {residual} (fun (_x: t_Option_bool) -> [ &_ret <- _x ] s2)
+    | s2 = return {_ret} ]
+  | bb14 = s0
+    [ s0 = elim_Continue'0 {_13} (fun (r0: t_SurfaceKind) -> [ &val' <- r0 ] s1)
+    | s1 = [ &surface'0 <- val' ] s2
+    | s2 = level_SurfaceKind [%#sgeometry'14] {surface'0} {p} (fun (_x: Float64.t) -> [ &level <- _x ] s3)
+    | s3 = any [ br0 -> {sense = Positive} (! bb21) | br1 -> {sense = Negative} (! bb20) ] ]
+  | bb20 = s0 [ s0 = [ &_27 <- Float64.lt level ([%#sgeometry'15] (0.0: Float64.t)) ] s1 | s1 = bb22 ]
+  | bb21 = s0 [ s0 = [ &_27 <- Float64.gt level ([%#sgeometry'16] (0.0: Float64.t)) ] s1 | s1 = bb22 ]
+  | bb22 = s0 [ s0 = [ &_ret <- Some _27 ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: t_Option_bool = Any.any_l ()
+  | & self: t_Cell = self
+  | & geo: t_Geometry = geo
+  | & p: t_Point = p
+  | & depth: UInt32.t = depth
+  | & _6: bool = Any.any_l ()
+  | & surface: UInt64.t = Any.any_l ()
+  | & sense: t_Sense = Any.any_l ()
+  | & surface'0: t_SurfaceKind = Any.any_l ()
+  | & _13: t_ControlFlow_Option_never_ref_SurfaceKind = Any.any_l ()
+  | & _14: t_Option_ref_SurfaceKind = Any.any_l ()
+  | & _16: Slice64.slice t_SurfaceKind = Any.any_l ()
+  | & residual: t_Option_never = Any.any_l ()
+  | & val': t_SurfaceKind = Any.any_l ()
+  | & level: Float64.t = Any.any_l ()
+  | & _27: bool = Any.any_l ()
+  | & op: t_CellOp = Any.any_l ()
+  | & left: t_Cell = Any.any_l ()
+  | & right: t_Cell = Any.any_l ()
+  | & next_depth: UInt32.t = Any.any_l ()
+  | & l: bool = Any.any_l ()
+  | & _37: t_ControlFlow_Option_never_bool = Any.any_l ()
+  | & _38: t_Option_bool = Any.any_l ()
+  | & residual'0: t_Option_never = Any.any_l ()
+  | & val''0: bool = Any.any_l ()
+  | & r: bool = Any.any_l ()
+  | & _49: t_ControlFlow_Option_never_bool = Any.any_l ()
+  | & _50: t_Option_bool = Any.any_l ()
+  | & residual'1: t_Option_never = Any.any_l ()
+  | & val''1: bool = Any.any_l ()
+  | & _60: bool = Any.any_l ()
+  | & cell: t_Cell = Any.any_l ()
+  | & inside: bool = Any.any_l ()
+  | & _66: t_ControlFlow_Option_never_bool = Any.any_l ()
+  | & _67: t_Option_bool = Any.any_l ()
+  | & _71: UInt32.t = Any.any_l ()
+  | & residual'2: t_Option_never = Any.any_l ()
+  | & val''2: bool = Any.any_l ()
+  | & _78: bool = Any.any_l () ]) [ return (result: t_Option_bool) -> (! return {result}) ]

@@ -1,0 +1,89 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 240 11 240 26 *)
+
+(* <woodcock::DeltaTracker as std::fmt::Debug> *)
+
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 98 20 98 44
+let%span swoodcock = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 240 11 240 26
+let%span swoodcock'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 243 4 243 24
+let%span swoodcock'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 244 4 244 27
+let%span swoodcock'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 245 4 245 24
+
+use creusot.int.UInt32
+use creusot.prelude.MutBorrow
+use creusot.prelude.Any
+
+type t_DeltaTracker = { real_collisions: UInt32.t; virtual_collisions: UInt32.t; boundary_events: UInt32.t }
+
+type dyn_Debug
+
+function dyn_Debug_of_u32 (x: UInt32.t) : dyn_Debug
+
+function dyn_Debug_of_ref_u32 (x: UInt32.t) : dyn_Debug
+
+type t_Formatter
+
+predicate inv_Formatter (_1: t_Formatter)
+
+type t_Result_unit_Error = Ok () | Err ()
+
+predicate invariant_refmut_Formatter [@inline:trivial] (self: MutBorrow.t t_Formatter) =
+  [%#sinvariant] inv_Formatter self.current /\ inv_Formatter self.final
+
+meta "rewrite_def" predicate invariant_refmut_Formatter
+
+predicate inv_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatter) = invariant_refmut_Formatter _1
+
+meta "rewrite_def" predicate inv_refmut_Formatter
+
+let debug_struct_field3_finish (self: MutBorrow.t t_Formatter) (name: string) (name1: string) (value1: dyn_Debug)
+  (name2: string) (value2: dyn_Debug) (name3: string) (value3: dyn_Debug) (return (x: t_Result_unit_Error)) =
+{[@stop_split] [@expl:debug_struct_field3_finish 'self' type invariant] inv_refmut_Formatter self}
+  any [ return (result: t_Result_unit_Error) -> (! return {result}) ]
+
+predicate resolve_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatter) = _1.final = _1.current
+
+meta "rewrite_def" predicate resolve_refmut_Formatter
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let fmt_DeltaTracker [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 240 11 240 26]
+  (self: t_DeltaTracker) (f: MutBorrow.t t_Formatter) (return (x: t_Result_unit_Error)) =
+{[@stop_split] [@expl:fmt 'f' type invariant] [%#swoodcock] inv_refmut_Formatter f}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_5 <- [%#swoodcock] "DeltaTracker" ] s1
+    | s1 = [ &_7 <- [%#swoodcock'0] "real_collisions" ] s2
+    | s2 = [ &_10 <- self.real_collisions ] s3
+    | s3 = [ &_8 <- dyn_Debug_of_u32 _10 ] s4
+    | s4 = [ &_12 <- [%#swoodcock'1] "virtual_collisions" ] s5
+    | s5 = [ &_15 <- self.virtual_collisions ] s6
+    | s6 = [ &_13 <- dyn_Debug_of_u32 _15 ] s7
+    | s7 = [ &_17 <- [%#swoodcock'2] "boundary_events" ] s8
+    | s8 = [ &_20 <- self.boundary_events ] s9
+    | s9 = [ &_18 <- dyn_Debug_of_ref_u32 _20 ] s10
+    | s10 = MutBorrow.borrow_final <t_Formatter> {f.current} {MutBorrow.get_id f}
+        (fun (_bor: MutBorrow.t t_Formatter) ->
+          [ &_3 <- _bor ] -{inv_Formatter _bor.final}-
+          [ &f <- { f with current = _bor.final } ] s11)
+      [ _ck -> (! {[@expl:type invariant] inv_Formatter f.current} any) ]
+    | s11 = debug_struct_field3_finish [%#swoodcock] {_3} {_5} {_7} {_8} {_12} {_13} {_17} {_18}
+        (fun (_x: t_Result_unit_Error) -> [ &_ret <- _x ] s12)
+    | s12 = s13 [ _ck -> (! {[@expl:type invariant] inv_refmut_Formatter f} any) ]
+    | s13 = -{resolve_refmut_Formatter f}- s14
+    | s14 = return {_ret} ] ]
+  [ & _ret: t_Result_unit_Error = Any.any_l ()
+  | & self: t_DeltaTracker = self
+  | & f: MutBorrow.t t_Formatter = f
+  | & _3: MutBorrow.t t_Formatter = Any.any_l ()
+  | & _5: string = Any.any_l ()
+  | & _7: string = Any.any_l ()
+  | & _8: dyn_Debug = Any.any_l ()
+  | & _10: UInt32.t = Any.any_l ()
+  | & _12: string = Any.any_l ()
+  | & _13: dyn_Debug = Any.any_l ()
+  | & _15: UInt32.t = Any.any_l ()
+  | & _17: string = Any.any_l ()
+  | & _18: dyn_Debug = Any.any_l ()
+  | & _20: UInt32.t = Any.any_l () ]) [ return (result: t_Result_unit_Error) -> (! return {result}) ]

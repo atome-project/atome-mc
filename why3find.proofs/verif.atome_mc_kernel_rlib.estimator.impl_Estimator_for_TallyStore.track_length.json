@@ -1,0 +1,12 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_accumulate": { "prover": "alt-ergo", "time": 0.042 },
+      "vc_clone_TallyId": { "prover": "alt-ergo", "time": 0.047 },
+      "vc_new": { "prover": "alt-ergo", "time": 0.051 },
+      "vc_score_mut": { "prover": "alt-ergo", "time": 0.044 },
+      "vc_track_length_TallyStore": { "prover": "alt-ergo", "time": 0.051 }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 588 4 588 31 *)
+
+(* geometry::Sphere *)
+
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 586 14 586 35
+
+use creusot.float.Float64
+use creusot.prelude.Any
+
+type t_Point = { x: Float64.t; y: Float64.t; z: Float64.t }
+
+type t_Sphere = { center: t_Point; radius: Float64.t }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let radius'0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 588 4 588 31]
+  (self: t_Sphere) (return (x'0: Float64.t)) = (! bb0
+  [ bb0 = s0 [ s0 = [ &_ret <- self.radius ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: Float64.t = Any.any_l () | & self: t_Sphere = self ])
+  [ return (result: Float64.t) -> {[@stop_split] [@expl:radius ensures] [%#sgeometry] result = self.radius}
+    (! return {result}) ]

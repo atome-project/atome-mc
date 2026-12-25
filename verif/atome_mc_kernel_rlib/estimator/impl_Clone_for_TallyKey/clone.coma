@@ -1,0 +1,40 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 78 16 78 21 *)
+
+(* <estimator::TallyKey as std::clone::Clone> *)
+
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 81 4 81 19
+let%span sestimator'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 83 4 83 27
+
+use creusot.int.UInt32
+use creusot.prelude.Any
+
+type t_TallyId = { cell: UInt32.t; reaction: UInt32.t; energy_bin: UInt32.t }
+
+type t_EstimatorKind = TrackLength | Collision | SurfaceCurrent
+
+type t_TallyKey = { id: t_TallyId; kind: t_EstimatorKind }
+
+let clone_TallyId (self: t_TallyId) (return (x: t_TallyId)) = any [ return (result: t_TallyId) -> (! return {result}) ]
+
+let clone_EstimatorKind (self: t_EstimatorKind) (return (x: t_EstimatorKind)) = any
+  [ return (result: t_EstimatorKind) -> (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let clone_TallyKey [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 78 16 78 21]
+  (self: t_TallyKey) (return (x: t_TallyKey)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_4 <- self.id ] s1
+    | s1 = clone_TallyId [%#sestimator] {_4} (fun (_x: t_TallyId) -> [ &_2 <- _x ] s2)
+    | s2 = [ &_7 <- self.kind ] s3
+    | s3 = clone_EstimatorKind [%#sestimator'0] {_7} (fun (_x: t_EstimatorKind) -> [ &_5 <- _x ] s4)
+    | s4 = [ &_ret <- { id = _2; kind = _5 } ] s5
+    | s5 = return {_ret} ] ]
+  [ & _ret: t_TallyKey = Any.any_l ()
+  | & self: t_TallyKey = self
+  | & _2: t_TallyId = Any.any_l ()
+  | & _4: t_TallyId = Any.any_l ()
+  | & _5: t_EstimatorKind = Any.any_l ()
+  | & _7: t_EstimatorKind = Any.any_l () ]) [ return (result: t_TallyKey) -> (! return {result}) ]
