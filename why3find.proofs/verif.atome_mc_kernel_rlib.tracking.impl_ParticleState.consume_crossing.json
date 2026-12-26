@@ -1,0 +1,10 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_consume_crossing": { "prover": "z3", "time": 0.049 },
+      "vc_from_String": { "prover": "alt-ergo", "time": 0.035 },
+      "vc_into_ref_str": { "prover": "alt-ergo", "time": 0.034 }
+    }
+  }
+}

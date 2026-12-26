@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: MIT
+name: atome-mc weekly verification
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  proof-replay:
+    name: weekly Creusot / Kani / Rocq replay
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      # Toolchain-guarded replay: skip with a note when the runner
+      # lacks the toolchain (mirrors the scripts' guard discipline)
+      # instead of firing red on every scheduled run.
+      - name: Creusot replay
+        run: |
+          if command -v cargo-creusot >/dev/null 2>&1; then make creusot;
+          else echo "skip: cargo-creusot absent on this runner"; fi
+      - name: Kani replay
+        run: |
+          if command -v cargo-kani >/dev/null 2>&1; then make kani;
+          else echo "skip: cargo-kani absent on this runner"; fi
+      - name: Rocq replay
+        run: |
+          if command -v opam >/dev/null 2>&1 && \
+             grep -qx atome-rocq <<< "$(opam switch list --color=never --short 2>/dev/null || true)"; then
+            make rocq
+          else echo "skip: atome-rocq opam switch absent on this runner"; fi
+
+  gpu-parity-and-sanitizers:
+    name: GPU parity harness + compute-sanitizer + benchmarks
+    # Activates at MC-5 on self-hosted GPU runners (sm_120 primary;
+    # sm_90 / L4 secondary — benchmark infra mirrors
+    # atome-results/benchmarks/results_gpu/).
+    runs-on: [self-hosted, gpu]
+    steps:
+      - uses: actions/checkout@v6
+      - run: make cuda-check
+      - run: make cuda-sanitize
+      # MC-6: add benchmark runners + ncu roofline capture here
+      # (throughput vs the 13,400 / 3,252 p/s VPS baseline).

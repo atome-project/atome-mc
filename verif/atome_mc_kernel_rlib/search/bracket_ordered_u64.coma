@@ -1,0 +1,258 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 325 0 325 83 *)
+
+let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sslice = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 335 18 335 22
+let%span sconvert = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 100 19 100 61
+let%span sconvert'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 101 18 101 69
+let%span sconvert'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 242 18 242 31
+let%span ssearch = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 326 7 326 17
+let%span ssearch'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 326 20 326 21
+let%span ssearch'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 327 35 327 65
+let%span ssearch'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 327 35 327 72
+let%span ssearch'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 329 15 329 25
+let%span ssearch'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 329 28 329 29
+let%span ssearch'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 329 15 329 29
+let%span ssearch'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 330 16 330 17
+let%span ssearch'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 330 11 330 18
+let%span ssearch'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 330 26 330 36
+let%span ssearch'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 331 35 331 62
+let%span ssearch'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 331 35 331 69
+let%span ssearch'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 333 17 333 24
+let%span ssearch'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 339 14 339 19
+let%span ssearch'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 340 17 340 18
+let%span ssearch'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 338 16 338 41
+let%span ssearch'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 337 16 337 33
+let%span ssearch'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 336 16 336 36
+let%span ssearch'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 335 16 335 26
+let%span ssearch'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 341 26 341 27
+let%span ssearch'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 341 19 341 27
+let%span ssearch'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 342 18 342 27
+let%span ssearch'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 343 11 343 20
+let%span ssearch'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 346 8 346 20
+let%span ssearch'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 348 17 348 18
+let%span ssearch'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 348 12 348 18
+let%span ssearch'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 315 11 315 11
+let%span ssearch'26 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 325 52 325 83
+let%span ssearch'27 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 317 10 324 1
+
+use creusot.slice.Slice64
+use creusot.int.UInt64
+use seq.Seq
+use creusot.prelude.Char
+use creusot.prelude.Any
+use int.Int
+
+let len_u64 (self: Slice64.slice UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self)
+    = UInt64.t'int result}
+    (! return {result}) ]
+
+type t_String
+
+predicate precondition_from (self: ()) (args: string) = let s = args in true
+
+meta "rewrite_def" predicate precondition_from
+
+predicate inv_String (_1: t_String)
+
+function view_String (self: t_String) : Seq.seq Char.t
+
+function view_str (self: string) : Seq.seq Char.t
+
+let from_String (s: string) (return (x: t_String)) = any
+  [ return (result: t_String) ->
+  {[@stop_split] [@expl:from_String ensures] ([@stop_split] [@expl:from result type invariant] inv_String result)
+    /\ ([@stop_split] [@expl:from ensures] [%#sconvert'1] view_String result = view_str s)}
+    (! return {result}) ]
+
+predicate postcondition_from (self: ()) (args: string) (result: t_String) =
+  let s = args in inv_String result /\ ([%#sconvert'1] view_String result = view_str s)
+
+meta "rewrite_def" predicate postcondition_from
+
+let into_ref_str (self: string) (return (x: t_String)) =
+{[@stop_split] [@expl:into requires] [%#sconvert] precondition_from () self}
+  any
+  [ return (result: t_String) ->
+  {[@stop_split] [@expl:into_ref_str ensures] ([@stop_split] [@expl:into result type invariant] inv_String result)
+    /\ ([@stop_split] [@expl:into ensures] [%#sconvert'0] postcondition_from () self result)}
+    (! return {result}) ]
+
+type t_McError =
+  | Geometry t_String
+  | Tracking t_String
+  | Search t_String
+  | Rng t_String
+  | Compaction t_String
+  | Launch t_String
+  | Estimator t_String
+
+type tup2_usize_usize = { f0: UInt64.t; f1: UInt64.t }
+
+type t_Result_tup2_usize_usize_McError = Ok tup2_usize_usize | Err t_McError
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+predicate inv_McError (_1: t_McError)
+
+axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _1
+    = match _1 with
+      | Geometry f0'0 -> inv_String f0'0
+      | Tracking f0'0 -> inv_String f0'0
+      | Search f0'0 -> inv_String f0'0
+      | Rng f0'0 -> inv_String f0'0
+      | Compaction f0'0 -> inv_String f0'0
+      | Launch f0'0 -> inv_String f0'0
+      | Estimator f0'0 -> inv_String f0'0
+      end
+
+predicate inv_Result_tup2_usize_usize_McError (_1: t_Result_tup2_usize_usize_McError)
+
+axiom inv_axiom'0 [@rewrite]:
+  forall _1: t_Result_tup2_usize_usize_McError [inv_Result_tup2_usize_usize_McError _1]. inv_Result_tup2_usize_usize_McError _1
+    = match _1 with
+      | Ok f0'0 -> true
+      | Err f0'0 -> inv_McError f0'0
+      end
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let bracket_ordered_u64 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 325 0 325 83]
+  (grid: Slice64.slice UInt64.t) (e: UInt64.t) (return (x: t_Result_tup2_usize_usize_McError)) =
+{[@stop_split] [@expl:bracket_ordered_u64 requires] [%#ssearch'25] forall i: int, j: int. 0 <= i
+      /\ i <= j /\ j < Seq.length (Slice64.view grid)
+    -> UInt64.t'int (Seq.get (Slice64.view grid) i) <= UInt64.t'int (Seq.get (Slice64.view grid) j)}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = len_u64 [%#ssearch] {grid} (fun (_x: UInt64.t) -> [ &_10 <- _x ] s1)
+    | s1 = [ &_9 <- UInt64.lt _10 ([%#ssearch'0] (2: UInt64.t)) ] s2
+    | s2 = any [ br0 -> {_9 = false} (! bb6) | br1 -> {_9} (! bb2) ] ]
+  | bb2 = s0
+    [ s0 = [ &_16 <- [%#ssearch'1] "grid needs at least 2 points" ] s1
+    | s1 = into_ref_str [%#ssearch'2] {_16} (fun (_x: t_String) -> [ &_14 <- _x ] s2)
+    | s2 = [ &_13 <- Search _14 ] s3
+    | s3 = [ &_ret <- Err _13 ] s4
+    | s4 = return {_ret} ]
+  | bb6 = s0
+    [ s0 = len_u64 [%#ssearch'3] {grid} (fun (_x: UInt64.t) -> [ &_18 <- _x ] s1)
+    | s1 = UInt64.sub [%#ssearch'5] {_18} {[%#ssearch'4] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &last <- _x ] s2)
+    | s2 = [ &_24 <- [%#ssearch'6] (0: UInt64.t) ] s3
+    | s3 = [ &_25 <- Slice64.length grid ] s4
+    | s4 = [ &_26 <- UInt64.lt _24 _25 ] s5
+    | s5 = {[@expl:index in bounds] [%#ssearch'7] _26} s6
+    | s6 = Slice64.get [%#ssearch'7] <UInt64.t> {grid} {_24} (fun (r: UInt64.t) -> [ &_23 <- r ] s7)
+    | s7 = [ &_21 <- UInt64.lt e _23 ] s8
+    | s8 = any [ br0 -> {_21 = false} (! bb10) | br1 -> {_21} (! bb13) ] ]
+  | bb10 = s0
+    [ s0 = [ &_30 <- last ] s1
+    | s1 = [ &_31 <- Slice64.length grid ] s2
+    | s2 = [ &_32 <- UInt64.lt _30 _31 ] s3
+    | s3 = {[@expl:index in bounds] [%#ssearch'8] _32} s4
+    | s4 = Slice64.get [%#ssearch'8] <UInt64.t> {grid} {_30} (fun (r: UInt64.t) -> [ &_29 <- r ] s5)
+    | s5 = [ &_27 <- UInt64.gt e _29 ] s6
+    | s6 = any [ br0 -> {_27 = false} (! bb17) | br1 -> {_27} (! bb13) ] ]
+  | bb13 = s0
+    [ s0 = [ &_37 <- [%#ssearch'9] "energy outside grid range" ] s1
+    | s1 = into_ref_str [%#ssearch'10] {_37} (fun (_x: t_String) -> [ &_35 <- _x ] s2)
+    | s2 = [ &_34 <- Search _35 ] s3
+    | s3 = [ &_ret <- Err _34 ] s4
+    | s4 = return {_ret} ]
+  | bb17 = s0 [ s0 = [ &lo <- [%#ssearch'11] (0: UInt64.t) ] s1 | s1 = [ &size <- last ] s2 | s2 = bb18 ]
+  | bb18 = bb18invariant
+    [ bb18 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb18 ([%#ssearch'12] UInt64.t'int size)}
+      bb18invariant
+    | bb18invariant = {[@expl:loop invariant #0] [%#ssearch'17] ge_log_Int (UInt64.t'int size) 1}
+      {[@expl:loop invariant #1] [%#ssearch'16] UInt64.t'int lo + UInt64.t'int size <= UInt64.t'int last}
+      {[@expl:loop invariant #2] [%#ssearch'15] UInt64.t'int (Seq.get (Slice64.view grid) (UInt64.t'int lo))
+      <= UInt64.t'int e}
+      {[@expl:loop invariant #3] [%#ssearch'14] UInt64.t'int e
+      <= UInt64.t'int (Seq.get (Slice64.view grid) (UInt64.t'int lo + UInt64.t'int size))}
+      (! [ &variant_old_bb18 <- [%#ssearch'12] UInt64.t'int size ] s0)
+      [ s0 = [ &_60 <- UInt64.gt size ([%#ssearch'13] (1: UInt64.t)) ] s1
+      | s1 = any [ br0 -> {_60 = false} (! bb26) | br1 -> {_60} (! bb20) ] ]
+      [ bb20 = s0
+        [ s0 = [ &_64 <- ([%#ssearch'18] (2: UInt64.t)) = ([%#ssearch'19] (0: UInt64.t)) ] s1
+        | s1 = {[@expl:division by zero] [%#ssearch'19] not _64} s2
+        | s2 = UInt64.div [%#ssearch'19] {size} {[%#ssearch'18] (2: UInt64.t)}
+            (fun (_x: UInt64.t) -> [ &half <- _x ] s3)
+        | s3 = UInt64.add [%#ssearch'20] {lo} {half} (fun (_x: UInt64.t) -> [ &mid <- _x ] s4)
+        | s4 = [ &_71 <- mid ] s5
+        | s5 = [ &_72 <- Slice64.length grid ] s6
+        | s6 = [ &_73 <- UInt64.lt _71 _72 ] s7
+        | s7 = {[@expl:index in bounds] [%#ssearch'21] _73} s8
+        | s8 = Slice64.get [%#ssearch'21] <UInt64.t> {grid} {_71} (fun (r: UInt64.t) -> [ &_70 <- r ] s9)
+        | s9 = [ &_69 <- UInt64.le _70 e ] s10
+        | s10 = any [ br0 -> {_69 = false} (! bb25) | br1 -> {_69} (! bb23) ] ]
+      | bb23 = s0 [ s0 = [ &lo <- mid ] s1 | s1 = bb25 ]
+      | bb25 = s0
+        [ s0 = UInt64.sub [%#ssearch'22] {size} {half} (fun (_x: UInt64.t) -> [ &size <- _x ] s1) | s1 = bb18 ] ] ]
+  | bb26 = s0
+    [ s0 = UInt64.add [%#ssearch'24] {lo} {[%#ssearch'23] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_80 <- _x ] s1)
+    | s1 = [ &_78 <- { f0 = lo; f1 = _80 } ] s2
+    | s2 = [ &_ret <- Ok _78 ] s3
+    | s3 = return {_ret} ] ]
+  [ & _ret: t_Result_tup2_usize_usize_McError = Any.any_l ()
+  | & grid: Slice64.slice UInt64.t = grid
+  | & e: UInt64.t = e
+  | & _9: bool = Any.any_l ()
+  | & _10: UInt64.t = Any.any_l ()
+  | & _13: t_McError = Any.any_l ()
+  | & _14: t_String = Any.any_l ()
+  | & _16: string = Any.any_l ()
+  | & last: UInt64.t = Any.any_l ()
+  | & _18: UInt64.t = Any.any_l ()
+  | & _21: bool = Any.any_l ()
+  | & _23: UInt64.t = Any.any_l ()
+  | & _24: UInt64.t = Any.any_l ()
+  | & _25: UInt64.t = Any.any_l ()
+  | & _26: bool = Any.any_l ()
+  | & _27: bool = Any.any_l ()
+  | & _29: UInt64.t = Any.any_l ()
+  | & _30: UInt64.t = Any.any_l ()
+  | & _31: UInt64.t = Any.any_l ()
+  | & _32: bool = Any.any_l ()
+  | & _34: t_McError = Any.any_l ()
+  | & _35: t_String = Any.any_l ()
+  | & _37: string = Any.any_l ()
+  | & lo: UInt64.t = Any.any_l ()
+  | & size: UInt64.t = Any.any_l ()
+  | & _60: bool = Any.any_l ()
+  | & half: UInt64.t = Any.any_l ()
+  | & _64: bool = Any.any_l ()
+  | & mid: UInt64.t = Any.any_l ()
+  | & _69: bool = Any.any_l ()
+  | & _70: UInt64.t = Any.any_l ()
+  | & _71: UInt64.t = Any.any_l ()
+  | & _72: UInt64.t = Any.any_l ()
+  | & _73: bool = Any.any_l ()
+  | & _78: tup2_usize_usize = Any.any_l ()
+  | & _80: UInt64.t = Any.any_l ()
+  | & variant_old_bb18: int = Any.any_l () ])
+  [ return (result: t_Result_tup2_usize_usize_McError) ->
+  {[@stop_split] [@expl:bracket_ordered_u64 ensures] ([@stop_split] [@expl:bracket_ordered_u64 result type invariant] [%#ssearch'26] inv_Result_tup2_usize_usize_McError result)
+    /\ ([@stop_split] [@expl:bracket_ordered_u64 ensures] [%#ssearch'27] match result with
+      | Ok {f0 = lo; f1 = hi} -> ge_log_Int (Seq.length (Slice64.view grid)) 2
+      /\ UInt64.t'int hi = UInt64.t'int lo + 1
+      /\ UInt64.t'int hi < Seq.length (Slice64.view grid)
+      /\ UInt64.t'int (Seq.get (Slice64.view grid) (UInt64.t'int lo)) <= UInt64.t'int e
+      /\ UInt64.t'int e <= UInt64.t'int (Seq.get (Slice64.view grid) (UInt64.t'int hi))
+      | Err _ -> Seq.length (Slice64.view grid) < 2
+      \/ UInt64.t'int e < UInt64.t'int (Seq.get (Slice64.view grid) 0)
+      \/ gt_log_Int (UInt64.t'int e) (UInt64.t'int (Seq.get (Slice64.view grid) (Seq.length (Slice64.view grid) - 1)))
+      end)}
+    (! return {result}) ]

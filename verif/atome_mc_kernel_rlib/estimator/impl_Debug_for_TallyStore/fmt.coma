@@ -1,14 +1,26 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 152 11 152 26 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 242 11 242 26 *)
 
 (* <estimator::TallyStore as std::fmt::Debug> *)
 
+let%span slib = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-proc-0.16.0/src/lib.rs" 94 0 94 44
+let%span slib'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-proc-0.16.0/src/lib.rs" 94 0 94 44
+let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 66 28 66 33
 let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 98 20 98 44
-let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 152 11 152 26
-let%span sestimator'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 156 4 156 23
-let%span sestimator'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 158 4 158 22
+let%span sinvariant'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span svec = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 18 14 18 41
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 242 11 242 26
+let%span sestimator'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 246 4 246 23
+let%span sestimator'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 248 4 248 22
+let%span sestimator'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 256 12 258 81
+let%span sestimator'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 130 8 130 39
 
 use creusot.prelude.MutBorrow
 use creusot.prelude.Any
+use seq.Seq
+use creusot.int.UInt32
+use creusot.int.UInt64
+use creusot.float.Float64
+use int.Int
 
 type t_Vec_TallyKey_Global
 
@@ -46,13 +58,79 @@ predicate resolve_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatte
 
 meta "rewrite_def" predicate resolve_refmut_Formatter
 
+type t_TallyId = { cell: UInt32.t; reaction: UInt32.t; energy_bin: UInt32.t }
+
+type t_EstimatorKind = TrackLength | Collision | SurfaceCurrent
+
+type t_TallyKey = { id: t_TallyId; kind: t_EstimatorKind }
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+function view_Vec_TallyKey_Global (self: t_Vec_TallyKey_Global) : Seq.seq t_TallyKey
+
+axiom view_Vec_TallyKey_Global_spec:
+  forall self: t_Vec_TallyKey_Global [view_Vec_TallyKey_Global self]. [%#svec] Seq.length (view_Vec_TallyKey_Global self)
+    <= UInt64.t'int const_MAX
+
+type t_Score = { value: Float64.t; events: UInt64.t; mean: Float64.t; m2: Float64.t }
+
+function view_Vec_Score_Global (self: t_Vec_Score_Global) : Seq.seq t_Score
+
+axiom view_Vec_Score_Global_spec:
+  forall self: t_Vec_Score_Global [view_Vec_Score_Global self]. [%#svec] Seq.length (view_Vec_Score_Global self)
+    <= UInt64.t'int const_MAX
+
+type t_TallyIdDeepModel = { cell'0: int; reaction'0: int; energy_bin'0: int }
+
+type t_EstimatorKindDeepModel = TrackLength'0 | Collision'0 | SurfaceCurrent'0
+
+type t_TallyKeyDeepModel = { id'0: t_TallyIdDeepModel; kind'0: t_EstimatorKindDeepModel }
+
+function deep_model_u32 [@inline:trivial] (self: UInt32.t) : int = [%#snum] UInt32.t'int self
+
+meta "rewrite_def" function deep_model_u32
+
+function deep_model_TallyId [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 109 8 109 39] (self: t_TallyId) : t_TallyIdDeepModel
+ = [%#slib'0] { cell'0 = deep_model_u32 self.cell;
+                reaction'0 = deep_model_u32 self.reaction;
+                energy_bin'0 = deep_model_u32 self.energy_bin }
+
+function deep_model_EstimatorKind [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 130 8 130 39] (self: t_EstimatorKind) : t_EstimatorKindDeepModel
+ = [%#sestimator'3] match self with
+    | TrackLength -> TrackLength'0
+    | Collision -> Collision'0
+    | SurfaceCurrent -> SurfaceCurrent'0
+    end
+
+function deep_model_TallyKey [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 154 8 154 39] (self: t_TallyKey) : t_TallyKeyDeepModel
+ = [%#slib] { id'0 = deep_model_TallyId self.id; kind'0 = deep_model_EstimatorKind self.kind }
+
+predicate invariant_TallyStore [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 254 4 254 30] (self: t_TallyStore) =
+  [%#sestimator'2] Seq.length (view_Vec_TallyKey_Global self.keys) = Seq.length (view_Vec_Score_Global self.scores)
+  /\ (forall i: int, j: int. 0 <= i /\ i < j /\ j < Seq.length (view_Vec_TallyKey_Global self.keys)
+    -> deep_model_TallyKey (Seq.get (view_Vec_TallyKey_Global self.keys) i)
+    <> deep_model_TallyKey (Seq.get (view_Vec_TallyKey_Global self.keys) j))
+
+predicate inv_TallyStore (_1: t_TallyStore)
+
+axiom inv_axiom [@rewrite]: forall _1: t_TallyStore [inv_TallyStore _1]. inv_TallyStore _1 = invariant_TallyStore _1
+
+predicate invariant_ref_TallyStore [@inline:trivial] (self: t_TallyStore) = [%#sinvariant'0] inv_TallyStore self
+
+meta "rewrite_def" predicate invariant_ref_TallyStore
+
+predicate inv_ref_TallyStore [@inline:trivial] (_1: t_TallyStore) = invariant_ref_TallyStore _1
+
+meta "rewrite_def" predicate inv_ref_TallyStore
+
 meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let fmt_TallyStore [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 152 11 152 26]
+let fmt_TallyStore [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 242 11 242 26]
   (self: t_TallyStore) (f: MutBorrow.t t_Formatter) (return (x: t_Result_unit_Error)) =
-{[@stop_split] [@expl:fmt 'f' type invariant] [%#sestimator] inv_refmut_Formatter f}
+{[@stop_split] [@expl:fmt_TallyStore requires] ([@stop_split] [@expl:fmt 'self' type invariant] [%#sestimator] inv_ref_TallyStore self)
+  /\ ([@stop_split] [@expl:fmt 'f' type invariant] [%#sestimator] inv_refmut_Formatter f)}
   (! bb0
   [ bb0 = s0
     [ s0 = [ &_5 <- [%#sestimator] "TallyStore" ] s1

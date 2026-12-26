@@ -1,4 +1,4 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 160 16 160 21 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 254 16 254 21 *)
 
 (* <geometry::CellOp as std::clone::Clone> *)
 
@@ -10,7 +10,7 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let clone_CellOp [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 160 16 160 21]
+let clone_CellOp [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 254 16 254 21]
   (self: t_CellOp) (return (x: t_CellOp)) = (! bb0
   [ bb0 = s0 [ s0 = [ &_ret <- self ] s1 | s1 = return {_ret} ] ]
   [ & _ret: t_CellOp = Any.any_l () | & self: t_CellOp = self ]) [ return (result: t_CellOp) -> (! return {result}) ]

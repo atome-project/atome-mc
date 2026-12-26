@@ -1,0 +1,27 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 56 0 56 46 *)
+
+let%span ssearch = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 54 10 54 47
+let%span ssearch'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 55 10 55 46
+let%span ssearch'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 48 16 48 34
+
+use real.Real
+
+function lerp_real [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 47 0 47 53] (v0: Real.real) (v1: Real.real) (t: Real.real) : Real.real
+ = [%#ssearch'1] Real.(+) v0 (Real.(*) t (Real.(-) v1 v0))
+
+type tup2_Real_Real = { f0: Real.real; f1: Real.real }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant v0 : Real.real
+
+constant v1 : Real.real
+
+function lerp_endpoints_real [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 56 0 56 46] (v0: Real.real) (v1: Real.real) : ()
+
+goal vc_lerp_endpoints_real:
+  [@stop_split] [@expl:lerp_endpoints_real ensures] ([@stop_split] [@expl:lerp_endpoints_real ensures #0] [%#ssearch] lerp_real v0 v1 Real.zero
+    = v0)
+  /\ ([@stop_split] [@expl:lerp_endpoints_real ensures #1] [%#ssearch'0] lerp_real v0 v1 Real.one = v1)

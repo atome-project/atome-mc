@@ -1,4 +1,4 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 197 4 197 80 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 225 4 225 80 *)
 
 (* <rng::StreamAllocator as rng::Allocate> *)
 
@@ -6,42 +6,45 @@ let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f
 let%span snum'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 432 26 432 26
 let%span snum'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 428 20 429 89
 let%span snum'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 432 26 432 26
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span sconvert = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 100 19 100 61
+let%span sconvert'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 101 18 101 69
+let%span sconvert'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 242 18 242 31
+let%span sconvert'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 94 28 94 32
 let%span soption = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 333 19 333 79
 let%span soption'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 334 18 337 9
 let%span soption'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 257 19 257 23
 let%span soption'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 258 18 261 9
 let%span sops = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 720 18 723 9
 let%span sops'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 733 18 736 9
-let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
-let%span sconvert = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 100 19 100 61
-let%span sconvert'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 101 18 101 69
-let%span sconvert'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 242 18 242 31
-let%span sconvert'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 94 28 94 32
-let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 200 16 200 56
-let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 200 16 200 63
-let%span srng'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 203 22 204 50
-let%span srng'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 203 22 205 57
-let%span srng'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 203 22 206 75
-let%span srng'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 203 22 206 76
-let%span srng'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 207 19 208 37
-let%span srng'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 207 19 209 74
-let%span srng'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 207 19 209 75
-let%span srng'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 210 8 210 37
-let%span srng'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 210 8 211 74
-let%span srng'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 210 8 211 75
-let%span srng'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 197 52 197 80
-let%span srng'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 189 14 196 5
-let%span srng'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 205 30 205 56
-let%span srng'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 206 40 206 66
-let%span srng'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 206 40 206 73
-let%span srng'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 206 24 206 26
-let%span srng'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 209 40 209 65
-let%span srng'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 209 40 209 72
-let%span srng'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 209 24 209 26
-let%span srng'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 211 40 211 65
-let%span srng'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 211 40 211 72
-let%span srng'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 211 24 211 26
-let%span srng'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 205 22 205 29
+let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 228 16 228 56
+let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 228 16 228 63
+let%span srng'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 231 22 232 50
+let%span srng'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 231 22 233 57
+let%span srng'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 231 22 234 75
+let%span srng'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 231 22 234 76
+let%span srng'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 235 19 236 37
+let%span srng'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 235 19 237 74
+let%span srng'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 235 19 237 75
+let%span srng'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 238 8 238 37
+let%span srng'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 238 8 239 74
+let%span srng'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 238 8 239 75
+let%span srng'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 225 17 225 21
+let%span srng'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 225 52 225 80
+let%span srng'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 213 14 224 5
+let%span srng'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 233 30 233 56
+let%span srng'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 234 40 234 66
+let%span srng'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 234 40 234 73
+let%span srng'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 234 24 234 26
+let%span srng'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 237 40 237 65
+let%span srng'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 237 40 237 72
+let%span srng'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 237 24 237 26
+let%span srng'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 239 40 239 65
+let%span srng'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 239 40 239 72
+let%span srng'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 239 24 239 26
+let%span srng'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 233 22 233 29
+let%span srng'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 148 20 148 69
 
 use creusot.int.UInt64
 use creusot.prelude.Char
@@ -125,10 +128,10 @@ let checked_add (self: UInt64.t) (rhs: UInt64.t) (return (x: t_Option_u64)) = an
       -> UInt64.t'int r = UInt64.t'int self + UInt64.t'int rhs)}
     (! return {result}) ]
 
-let closure0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 205 22 205 29] [@coma:extspec]
+let closure0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 233 22 233 29] [@coma:extspec]
   (self: closure0) (value: UInt64.t) (return (x: t_Option_u64)) = bb0
   [ bb0 = s0
-    [ s0 = checked_add [%#srng'13] {value} {self.c0} (fun (_x: t_Option_u64) -> [ &_ret <- _x ] s1)
+    [ s0 = checked_add [%#srng'14] {value} {self.c0} (fun (_x: t_Option_u64) -> [ &_ret <- _x ] s1)
     | s1 = return {_ret} ] ]
   [ & _ret: t_Option_u64 = Any.any_l () | & self: closure0 = self | & value: UInt64.t = value ]
   [ return (result: t_Option_u64) -> return {result} ]
@@ -138,7 +141,7 @@ meta "rewrite_def" predicate closure0'pre
 meta "rewrite_def" predicate closure0'post'return
 
 predicate precondition_closure0 (self: closure0) (args: UInt64.t) =
-  [%#srng'23] let value = args in closure0'pre self value
+  [%#srng'24] let value = args in closure0'pre self value
 
 meta "rewrite_def" predicate precondition_closure0
 
@@ -147,7 +150,7 @@ predicate resolve_closure0 [@inline:trivial] (_1: closure0) = true
 meta "rewrite_def" predicate resolve_closure0
 
 predicate postcondition_once_closure0 (self: closure0) (args: UInt64.t) (result: t_Option_u64) =
-  [%#srng'23] let value = args in closure0'post'return self value result
+  [%#srng'24] let value = args in closure0'post'return self value result
 
 meta "rewrite_def" predicate postcondition_once_closure0
 
@@ -176,15 +179,15 @@ axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _
       | Estimator f0 -> inv_String f0
       end
 
-let closure1 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 206 24 206 26] [@coma:extspec]
+let closure1 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 234 24 234 26] [@coma:extspec]
   (self: ()) (return (x: t_McError)) = bb0
   [ bb0 = s0
-    [ s0 = [ &_4 <- [%#srng'14] "history ordinal overflow" ] s1
-    | s1 = into_ref_str [%#srng'15] {_4} (fun (_x: t_String) -> [ &_2 <- _x ] s2)
+    [ s0 = [ &_4 <- [%#srng'15] "history ordinal overflow" ] s1
+    | s1 = into_ref_str [%#srng'16] {_4} (fun (_x: t_String) -> [ &_2 <- _x ] s2)
     | s2 = [ &_ret <- Rng _2 ] s3
     | s3 = return {_ret} ] ]
   [ & _ret: t_McError = Any.any_l () | & _2: t_String = Any.any_l () | & _4: string = Any.any_l () ]
-  [ return (result: t_McError) -> {[@stop_split] [@expl:closure result type invariant] [%#srng'16] inv_McError result}
+  [ return (result: t_McError) -> {[@stop_split] [@expl:closure result type invariant] [%#srng'17] inv_McError result}
     return {result} ]
 
 meta "rewrite_def" predicate closure1'pre
@@ -193,7 +196,7 @@ meta "rewrite_def" predicate closure1'post'return
 
 type t_Result_u64_McError = Ok'0 UInt64.t | Err'0 t_McError
 
-predicate precondition_closure1 (self: ()) (args: ()) = [%#srng'16] closure1'pre self
+predicate precondition_closure1 (self: ()) (args: ()) = [%#srng'17] closure1'pre self
 
 meta "rewrite_def" predicate precondition_closure1
 
@@ -206,7 +209,7 @@ axiom inv_axiom'0 [@rewrite]: forall _1: t_Result_u64_McError [inv_Result_u64_Mc
       end
 
 predicate postcondition_once_closure1 (self: ()) (args: ()) (result: t_McError) =
-  [%#srng'16] closure1'post'return self result
+  [%#srng'17] closure1'post'return self result
 
 meta "rewrite_def" predicate postcondition_once_closure1
 
@@ -348,27 +351,27 @@ let elim_Continue (_x: t_ControlFlow_Result_never_McError_u64) (return (f0'0: UI
       end}
     any) ]
 
-let closure2 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 209 24 209 26] [@coma:extspec]
+let closure2 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 237 24 237 26] [@coma:extspec]
   (self: ()) (return (x: t_McError)) = bb0
   [ bb0 = s0
-    [ s0 = [ &_4 <- [%#srng'17] "counter space exhausted" ] s1
-    | s1 = into_ref_str [%#srng'18] {_4} (fun (_x: t_String) -> [ &_2 <- _x ] s2)
+    [ s0 = [ &_4 <- [%#srng'18] "counter space exhausted" ] s1
+    | s1 = into_ref_str [%#srng'19] {_4} (fun (_x: t_String) -> [ &_2 <- _x ] s2)
     | s2 = [ &_ret <- Rng _2 ] s3
     | s3 = return {_ret} ] ]
   [ & _ret: t_McError = Any.any_l () | & _2: t_String = Any.any_l () | & _4: string = Any.any_l () ]
-  [ return (result: t_McError) -> {[@stop_split] [@expl:closure result type invariant] [%#srng'19] inv_McError result}
+  [ return (result: t_McError) -> {[@stop_split] [@expl:closure result type invariant] [%#srng'20] inv_McError result}
     return {result} ]
 
 meta "rewrite_def" predicate closure2'pre
 
 meta "rewrite_def" predicate closure2'post'return
 
-predicate precondition_closure2 (self: ()) (args: ()) = [%#srng'19] closure2'pre self
+predicate precondition_closure2 (self: ()) (args: ()) = [%#srng'20] closure2'pre self
 
 meta "rewrite_def" predicate precondition_closure2
 
 predicate postcondition_once_closure2 (self: ()) (args: ()) (result: t_McError) =
-  [%#srng'19] closure2'post'return self result
+  [%#srng'20] closure2'post'return self result
 
 meta "rewrite_def" predicate postcondition_once_closure2
 
@@ -387,27 +390,27 @@ let ok_or_else_u64'0 (self: t_Option_u64) (err: ()) (return (x: t_Result_u64_McE
       end)}
     (! return {result}) ]
 
-let closure3 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 211 24 211 26] [@coma:extspec]
+let closure3 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 239 24 239 26] [@coma:extspec]
   (self: ()) (return (x: t_McError)) = bb0
   [ bb0 = s0
-    [ s0 = [ &_4 <- [%#srng'20] "counter space exhausted" ] s1
-    | s1 = into_ref_str [%#srng'21] {_4} (fun (_x: t_String) -> [ &_2 <- _x ] s2)
+    [ s0 = [ &_4 <- [%#srng'21] "counter space exhausted" ] s1
+    | s1 = into_ref_str [%#srng'22] {_4} (fun (_x: t_String) -> [ &_2 <- _x ] s2)
     | s2 = [ &_ret <- Rng _2 ] s3
     | s3 = return {_ret} ] ]
   [ & _ret: t_McError = Any.any_l () | & _2: t_String = Any.any_l () | & _4: string = Any.any_l () ]
-  [ return (result: t_McError) -> {[@stop_split] [@expl:closure result type invariant] [%#srng'22] inv_McError result}
+  [ return (result: t_McError) -> {[@stop_split] [@expl:closure result type invariant] [%#srng'23] inv_McError result}
     return {result} ]
 
 meta "rewrite_def" predicate closure3'pre
 
 meta "rewrite_def" predicate closure3'post'return
 
-predicate precondition_closure3 (self: ()) (args: ()) = [%#srng'22] closure3'pre self
+predicate precondition_closure3 (self: ()) (args: ()) = [%#srng'23] closure3'pre self
 
 meta "rewrite_def" predicate precondition_closure3
 
 predicate postcondition_once_closure3 (self: ()) (args: ()) (result: t_McError) =
-  [%#srng'22] closure3'post'return self result
+  [%#srng'23] closure3'post'return self result
 
 meta "rewrite_def" predicate postcondition_once_closure3
 
@@ -426,12 +429,31 @@ let ok_or_else_u64'1 (self: t_Option_u64) (err: ()) (return (x: t_Result_u64_McE
       end)}
     (! return {result}) ]
 
+predicate invariant_StreamAllocator [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 147 4 147 30] (self: t_StreamAllocator) =
+  [%#srng'25] gt_log_Int (UInt64.t'int self.stride) 0 /\ gt_log_Int (UInt64.t'int self.histories_per_batch) 0
+
+predicate inv_StreamAllocator (_1: t_StreamAllocator)
+
+axiom inv_axiom'4 [@rewrite]: forall _1: t_StreamAllocator [inv_StreamAllocator _1]. inv_StreamAllocator _1
+    = invariant_StreamAllocator _1
+
+predicate invariant_ref_StreamAllocator [@inline:trivial] (self: t_StreamAllocator) =
+  [%#sinvariant] inv_StreamAllocator self
+
+meta "rewrite_def" predicate invariant_ref_StreamAllocator
+
+predicate inv_ref_StreamAllocator [@inline:trivial] (_1: t_StreamAllocator) = invariant_ref_StreamAllocator _1
+
+meta "rewrite_def" predicate inv_ref_StreamAllocator
+
 meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let allocate_StreamAllocator [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 197 4 197 80]
-  (self: t_StreamAllocator) (batch: UInt64.t) (history: UInt64.t) (return (x: t_Result_StreamRange_McError)) = (! bb0
+let allocate_StreamAllocator [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 225 4 225 80]
+  (self: t_StreamAllocator) (batch: UInt64.t) (history: UInt64.t) (return (x: t_Result_StreamRange_McError)) =
+{[@stop_split] [@expl:allocate 'self' type invariant] [%#srng'11] inv_ref_StreamAllocator self}
+  (! bb0
   [ bb0 = s0
     [ s0 = [ &_9 <- UInt64.ge history self.histories_per_batch ] s1
     | s1 = any [ br0 -> {_9 = false} (! bb5) | br1 -> {_9} (! bb1) ] ]
@@ -532,9 +554,15 @@ let allocate_StreamAllocator [#"/Users/ugo/Info_projet_perso/atome-project/atome
   | & val''1: UInt64.t = Any.any_l ()
   | & _56: t_StreamRange = Any.any_l () ])
   [ return (result: t_Result_StreamRange_McError) ->
-  {[@stop_split] [@expl:allocate_StreamAllocator ensures] ([@stop_split] [@expl:allocate result type invariant] [%#srng'11] inv_Result_StreamRange_McError result)
-    /\ ([@stop_split] [@expl:allocate ensures] [%#srng'12] match result with
-      | Ok range -> range.batch'0 = batch /\ range.history'0 = history /\ range.stride'0 = self.stride
+  {[@stop_split] [@expl:allocate_StreamAllocator ensures] ([@stop_split] [@expl:allocate result type invariant] [%#srng'12] inv_Result_StreamRange_McError result)
+    /\ ([@stop_split] [@expl:allocate ensures] [%#srng'13] match result with
+      | Ok range -> UInt64.t'int history < UInt64.t'int self.histories_per_batch
+      /\ range.batch'0 = batch
+      /\ range.history'0 = history
+      /\ range.stride'0 = self.stride
+      /\ UInt64.t'int range.base'0
+        = (UInt64.t'int batch * UInt64.t'int self.histories_per_batch + UInt64.t'int history) * UInt64.t'int self.stride
+      /\ UInt64.t'int range.base'0 + UInt64.t'int range.stride'0 <= UInt64.t'int const_MAX
       | Err _ -> true
       end)}
     (! return {result}) ]

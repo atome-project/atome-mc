@@ -1,0 +1,41 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 95 0 95 64 *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 90 11 90 29
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 91 11 91 69
+let%span sgeometry'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 92 11 92 69
+let%span sgeometry'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 93 11 93 31
+let%span sgeometry'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 94 10 94 70
+let%span sgeometry'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 70 8 74 9
+
+use int.Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+function hex_cell_ordinal_int [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 68 0 68 58] (ring: int) (sector: int) : int
+ = [%#sgeometry'4] if ring = 0 then 0 else 1 + 3 * ring * (ring - 1) + sector
+
+type tup4_Int_Int_Int_Int = { f0: int; f1: int; f2: int; f3: int }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant r1 : int
+
+constant s1 : int
+
+constant r2 : int
+
+constant s2 : int
+
+function hex_cell_id_injective [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 95 0 95 64] (r1: int) (s1: int) (r2: int) (s2: int) : ()
+
+goal vc_hex_cell_id_injective: ([%#sgeometry] 0 <= r1 /\ 0 <= r2)
+  -> ([%#sgeometry'0] r1 = 0 /\ s1 = 0 \/ gt_log_Int r1 0 /\ 0 <= s1 /\ s1 < 6 * r1)
+  -> ([%#sgeometry'1] r2 = 0 /\ s2 = 0 \/ gt_log_Int r2 0 /\ 0 <= s2 /\ s2 < 6 * r2)
+  -> ([%#sgeometry'2] r1 <> r2 \/ s1 <> s2)
+  -> ([@stop_split] [@expl:hex_cell_id_injective ensures] [%#sgeometry'3] hex_cell_ordinal_int r1 s1
+  <> hex_cell_ordinal_int r2 s2)

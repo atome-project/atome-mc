@@ -2,10 +2,10 @@
   "profile": [],
   "proofs": {
     "Coma": {
-      "vc_allocate_StreamAllocator": { "prover": "z3", "time": 0.027 },
+      "vc_allocate_StreamAllocator": { "prover": "z3", "time": 0.035 },
       "vc_and_then_u64": { "prover": "alt-ergo", "time": 0.018 },
-      "vc_branch_Result_u64_McError": { "prover": "alt-ergo", "time": 0.02 },
-      "vc_checked_add": { "prover": "alt-ergo", "time": 0.019 },
+      "vc_branch_Result_u64_McError": { "prover": "alt-ergo", "time": 0.024 },
+      "vc_checked_add": { "prover": "alt-ergo", "time": 0.02 },
       "vc_checked_mul": { "prover": "alt-ergo", "time": 0.018 },
       "vc_closure0": { "prover": "alt-ergo", "time": 0.02 },
       "vc_closure1": { "prover": "alt-ergo", "time": 0.022 },
@@ -13,7 +13,7 @@
       "vc_closure3": { "prover": "alt-ergo", "time": 0.024 },
       "vc_elim_Break": { "prover": "alt-ergo", "time": 0.024 },
       "vc_elim_Continue": { "prover": "alt-ergo", "time": 0.021 },
-      "vc_from_McError": { "prover": "alt-ergo", "time": 0.021 },
+      "vc_from_McError": { "prover": "alt-ergo", "time": 0.023 },
       "vc_from_String": { "prover": "alt-ergo", "time": 0.02 },
       "vc_from_residual_Result_StreamRange_McError": {
         "prover": "alt-ergo",
@@ -21,7 +21,7 @@
       },
       "vc_into_ref_str": { "prover": "alt-ergo", "time": 0.02 },
       "vc_ok_or_else_u64": { "prover": "alt-ergo", "time": 0.021 },
-      "vc_ok_or_else_u64'0": { "prover": "alt-ergo", "time": 0.025 },
+      "vc_ok_or_else_u64'0": { "prover": "alt-ergo", "time": 0.024 },
       "vc_ok_or_else_u64'1": { "prover": "alt-ergo", "time": 0.023 }
     }
   }

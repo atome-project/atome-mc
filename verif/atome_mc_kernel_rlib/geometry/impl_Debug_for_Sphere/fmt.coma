@@ -1,11 +1,11 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 109 27 109 42 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 202 27 202 42 *)
 
 (* <geometry::Sphere as std::fmt::Debug> *)
 
 let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 98 20 98 44
-let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 109 27 109 42
-let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 112 4 112 17
-let%span sgeometry'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 114 4 114 15
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 202 27 202 42
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 205 4 205 17
+let%span sgeometry'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 207 4 207 15
 
 use creusot.float.Float64
 use creusot.prelude.MutBorrow
@@ -49,7 +49,7 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let fmt_Sphere [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 109 27 109 42]
+let fmt_Sphere [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 202 27 202 42]
   (self: t_Sphere) (f: MutBorrow.t t_Formatter) (return (x'0: t_Result_unit_Error)) =
 {[@stop_split] [@expl:fmt 'f' type invariant] [%#sgeometry] inv_refmut_Formatter f}
   (! bb0

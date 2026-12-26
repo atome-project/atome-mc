@@ -1,0 +1,101 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 163 26 163 31 *)
+
+(* <search::witness::ValidatedGrid<'a> as std::fmt::Debug> *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 98 20 98 44
+let%span sinvariant'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span ssearch = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 163 26 163 31
+let%span ssearch'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 165 8 165 23
+let%span ssearch'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 182 24 182 45
+
+use creusot.slice.Slice64
+use creusot.float.Float64
+use creusot.prelude.MutBorrow
+use creusot.prelude.Any
+use seq.Seq
+use int.Int
+
+type t_ValidatedGrid = { grid: Slice64.slice Float64.t }
+
+type dyn_Debug
+
+function dyn_Debug_of_ref_ref_slice_f64 (x: Slice64.slice Float64.t) : dyn_Debug
+
+type t_Formatter
+
+predicate inv_Formatter (_1: t_Formatter)
+
+type t_Result_unit_Error = Ok () | Err ()
+
+predicate invariant_refmut_Formatter [@inline:trivial] (self: MutBorrow.t t_Formatter) =
+  [%#sinvariant] inv_Formatter self.current /\ inv_Formatter self.final
+
+meta "rewrite_def" predicate invariant_refmut_Formatter
+
+predicate inv_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatter) = invariant_refmut_Formatter _1
+
+meta "rewrite_def" predicate inv_refmut_Formatter
+
+let debug_struct_field1_finish (self: MutBorrow.t t_Formatter) (name: string) (name1: string) (value1: dyn_Debug)
+  (return (x: t_Result_unit_Error)) =
+{[@stop_split] [@expl:debug_struct_field1_finish 'self' type invariant] inv_refmut_Formatter self}
+  any [ return (result: t_Result_unit_Error) -> (! return {result}) ]
+
+predicate resolve_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatter) = _1.final = _1.current
+
+meta "rewrite_def" predicate resolve_refmut_Formatter
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate invariant_ValidatedGrid [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 181 8 181 34] (self: t_ValidatedGrid) =
+  [%#ssearch'1] ge_log_Int (Seq.length (Slice64.view self.grid)) 2
+
+predicate inv_ValidatedGrid (_1: t_ValidatedGrid)
+
+axiom inv_axiom [@rewrite]: forall _1: t_ValidatedGrid [inv_ValidatedGrid _1]. inv_ValidatedGrid _1
+    = invariant_ValidatedGrid _1
+
+predicate invariant_ref_ValidatedGrid [@inline:trivial] (self: t_ValidatedGrid) =
+  [%#sinvariant'0] inv_ValidatedGrid self
+
+meta "rewrite_def" predicate invariant_ref_ValidatedGrid
+
+predicate inv_ref_ValidatedGrid [@inline:trivial] (_1: t_ValidatedGrid) = invariant_ref_ValidatedGrid _1
+
+meta "rewrite_def" predicate inv_ref_ValidatedGrid
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let fmt_ValidatedGrid [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 163 26 163 31]
+  (self: t_ValidatedGrid) (f: MutBorrow.t t_Formatter) (return (x: t_Result_unit_Error)) =
+{[@stop_split] [@expl:fmt_ValidatedGrid requires] ([@stop_split] [@expl:fmt 'self' type invariant] [%#ssearch] inv_ref_ValidatedGrid self)
+  /\ ([@stop_split] [@expl:fmt 'f' type invariant] [%#ssearch] inv_refmut_Formatter f)}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_5 <- [%#ssearch] "ValidatedGrid" ] s1
+    | s1 = [ &_7 <- [%#ssearch'0] "grid" ] s2
+    | s2 = [ &_10 <- self.grid ] s3
+    | s3 = [ &_8 <- dyn_Debug_of_ref_ref_slice_f64 _10 ] s4
+    | s4 = MutBorrow.borrow_final <t_Formatter> {f.current} {MutBorrow.get_id f}
+        (fun (_bor: MutBorrow.t t_Formatter) ->
+          [ &_3 <- _bor ] -{inv_Formatter _bor.final}-
+          [ &f <- { f with current = _bor.final } ] s5)
+      [ _ck -> (! {[@expl:type invariant] inv_Formatter f.current} any) ]
+    | s5 = debug_struct_field1_finish [%#ssearch] {_3} {_5} {_7} {_8}
+        (fun (_x: t_Result_unit_Error) -> [ &_ret <- _x ] s6)
+    | s6 = s7 [ _ck -> (! {[@expl:type invariant] inv_refmut_Formatter f} any) ]
+    | s7 = -{resolve_refmut_Formatter f}- s8
+    | s8 = return {_ret} ] ]
+  [ & _ret: t_Result_unit_Error = Any.any_l ()
+  | & self: t_ValidatedGrid = self
+  | & f: MutBorrow.t t_Formatter = f
+  | & _3: MutBorrow.t t_Formatter = Any.any_l ()
+  | & _5: string = Any.any_l ()
+  | & _7: string = Any.any_l ()
+  | & _8: dyn_Debug = Any.any_l ()
+  | & _10: Slice64.slice Float64.t = Any.any_l () ]) [ return (result: t_Result_unit_Error) -> (! return {result}) ]

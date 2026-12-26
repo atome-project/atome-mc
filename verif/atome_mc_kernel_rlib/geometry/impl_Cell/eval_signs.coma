@@ -1,0 +1,69 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 1023 4 1023 58 *)
+
+(* geometry::Cell *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span soption = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 148 18 148 22
+let%span soption'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 149 18 149 22
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 1024 48 1024 49
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 1024 8 1024 50
+let%span sgeometry'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 1024 61 1024 66
+let%span sgeometry'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 1024 8 1024 67
+let%span sgeometry'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 1029 14 1029 57
+let%span sgeometry'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 1023 4 1023 58
+
+use creusot.int.UInt64
+use creusot.slice.Slice64
+use creusot.int.Int8
+use creusot.int.UInt32
+use creusot.prelude.Any
+use int.Int
+
+type t_Sense = Positive | Negative
+
+type t_CellOp = Union | Intersection
+
+type t_Cell = Region UInt64.t t_Sense | Op t_CellOp t_Cell t_Cell | Not t_Cell
+
+type t_Option_bool = None | Some bool
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+constant const_MAX_CSG_DEPTH: UInt32.t = [%#sgeometry'4] (64: UInt32.t)
+
+let eval_signs_at_depth (self: t_Cell) (surface_signs: Slice64.slice Int8.t) (depth: UInt32.t)
+  (return (x: t_Option_bool)) = any
+  [ return (result: t_Option_bool) ->
+  {[@stop_split] [@expl:eval_signs_at_depth ensures] [%#sgeometry'3] ge_log_Int (UInt32.t'int depth) (UInt32.t'int const_MAX_CSG_DEPTH)
+    -> result = None}
+    (! return {result}) ]
+
+predicate resolve_bool [@inline:trivial] (_1: bool) = true
+
+meta "rewrite_def" predicate resolve_bool
+
+let unwrap_or_bool (self: t_Option_bool) (default: bool) (return (x: bool)) = any
+  [ return (result: bool) ->
+  {[@stop_split] [@expl:unwrap_or_bool ensures] ([@stop_split] [@expl:unwrap_or ensures #0] [%#soption] self = None
+      -> result = default)
+    /\ ([@stop_split] [@expl:unwrap_or ensures #1] [%#soption'0] self = None
+    \/ self = Some result /\ resolve_bool default)}
+    (! return {result}) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let eval_signs [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 1023 4 1023 58]
+  (self: t_Cell) (surface_signs: Slice64.slice Int8.t) (return (x: bool)) = (! bb0
+  [ bb0 = s0
+    [ s0 = eval_signs_at_depth [%#sgeometry'0] {self} {surface_signs} {[%#sgeometry] (0: UInt32.t)}
+        (fun (_x: t_Option_bool) -> [ &_3 <- _x ] s1)
+    | s1 = unwrap_or_bool [%#sgeometry'2] {_3} {[%#sgeometry'1] false} (fun (_x: bool) -> [ &_ret <- _x ] s2)
+    | s2 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l ()
+  | & self: t_Cell = self
+  | & surface_signs: Slice64.slice Int8.t = surface_signs
+  | & _3: t_Option_bool = Any.any_l () ]) [ return (result: bool) -> (! return {result}) ]

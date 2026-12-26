@@ -1,0 +1,22 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 108 0 108 59 *)
+
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 103 11 103 32
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 105 4 105 25
+
+use real.Real
+
+type tup2_Real_Real = { f0: Real.real; f1: Real.real }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant num : Real.real
+
+constant denom : Real.real
+
+function plane_intersection_root_real [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 108 0 108 59] (num: Real.real) (denom: Real.real) : ()
+
+goal vc_plane_intersection_root_real: ([%#sgeometry] denom <> Real.zero)
+  -> ([@stop_split] [@expl:plane_intersection_root_real ensures] [%#sgeometry'0] let t = Real.(/) (Real.(-_) num) denom in Real.(+) num (Real.(*) t denom)
+  = Real.zero)

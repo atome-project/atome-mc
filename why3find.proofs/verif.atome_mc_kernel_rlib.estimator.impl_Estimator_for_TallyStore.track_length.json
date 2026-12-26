@@ -2,11 +2,12 @@
   "profile": [],
   "proofs": {
     "Coma": {
-      "vc_accumulate": { "prover": "alt-ergo", "time": 0.042 },
-      "vc_clone_TallyId": { "prover": "alt-ergo", "time": 0.047 },
-      "vc_new": { "prover": "alt-ergo", "time": 0.051 },
-      "vc_score_mut": { "prover": "alt-ergo", "time": 0.044 },
-      "vc_track_length_TallyStore": { "prover": "alt-ergo", "time": 0.051 }
+      "vc_accumulate": { "prover": "alt-ergo", "time": 0.033 },
+      "vc_clone_TallyId": { "prover": "alt-ergo", "time": 0.023 },
+      "vc_clone_u32": { "prover": "alt-ergo", "time": 0.023 },
+      "vc_new": { "prover": "alt-ergo", "time": 0.024 },
+      "vc_score_mut": { "prover": "alt-ergo", "time": 0.038 },
+      "vc_track_length_TallyStore": { "prover": "alt-ergo", "time": 0.076 }
     }
   }
 }

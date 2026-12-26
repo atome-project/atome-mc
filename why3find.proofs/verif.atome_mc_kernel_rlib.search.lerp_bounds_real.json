@@ -1,0 +1,6 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": { "vc_lerp_bounds_real": { "prover": "alt-ergo", "time": 0.02 } }
+  }
+}

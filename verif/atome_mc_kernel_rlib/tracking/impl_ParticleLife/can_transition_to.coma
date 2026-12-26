@@ -1,0 +1,66 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 131 4 131 54 *)
+
+(* tracking::ParticleLife *)
+
+let%span stracking = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 143 63 143 68
+let%span stracking'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 122 14 125 5
+let%span stracking'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 126 14 129 5
+
+use creusot.prelude.Any
+
+type t_ParticleLife = Flying | Crossed | Collided | Absorbed | Fissioned | Leaked
+
+type tup2_ParticleLife_ParticleLife = { f0: t_ParticleLife; f1: t_ParticleLife }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let can_transition_to [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 131 4 131 54]
+  (self: t_ParticleLife) (next: t_ParticleLife) (return (x: bool)) = (! bb0
+  [ bb0 = any
+    [ br0 -> {self = Flying} (! bb8)
+    | br1 -> {self = Crossed} (! bb7)
+    | br2 -> {self = Collided} (! bb6)
+    | br3 -> {self = Absorbed} (! bb5)
+    | br4 -> {self = Fissioned} (! bb5)
+    | br5 -> {self = Leaked} (! bb5) ]
+  | bb5 = s0 [ s0 = [ &_ret <- [%#stracking] false ] s1 | s1 = return {_ret} ]
+  | bb6 = any
+    [ br0 -> {next = Flying} (! bb17)
+    | br1 -> {next = Crossed} (! bb15)
+    | br2 -> {next = Collided} (! bb15)
+    | br3 -> {next = Absorbed} (! bb17)
+    | br4 -> {next = Fissioned} (! bb17)
+    | br5 -> {next = Leaked} (! bb17) ]
+  | bb15 = s0 [ s0 = [ &_ret <- false ] s1 | s1 = return {_ret} ]
+  | bb17 = s0 [ s0 = [ &_ret <- true ] s1 | s1 = return {_ret} ]
+  | bb7 = any
+    [ br0 -> {next = Flying} (! bb14)
+    | br1 -> {next = Crossed} (! bb12)
+    | br2 -> {next = Collided} (! bb14)
+    | br3 -> {next = Absorbed} (! bb12)
+    | br4 -> {next = Fissioned} (! bb12)
+    | br5 -> {next = Leaked} (! bb14) ]
+  | bb12 = s0 [ s0 = [ &_ret <- false ] s1 | s1 = return {_ret} ]
+  | bb14 = s0 [ s0 = [ &_ret <- true ] s1 | s1 = return {_ret} ]
+  | bb8 = any
+    [ br0 -> {next = Flying} (! bb9)
+    | br1 -> {next = Crossed} (! bb11)
+    | br2 -> {next = Collided} (! bb11)
+    | br3 -> {next = Absorbed} (! bb9)
+    | br4 -> {next = Fissioned} (! bb9)
+    | br5 -> {next = Leaked} (! bb11) ]
+  | bb9 = s0 [ s0 = [ &_ret <- false ] s1 | s1 = return {_ret} ]
+  | bb11 = s0 [ s0 = [ &_ret <- true ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l () | & self: t_ParticleLife = self | & next: t_ParticleLife = next ])
+  [ return (result: bool) ->
+  {[@stop_split] [@expl:can_transition_to ensures] ([@stop_split] [@expl:can_transition_to ensures #0] [%#stracking'0] match self with
+        | Absorbed | Fissioned | Leaked -> not result
+        | _ -> true
+        end)
+    /\ ([@stop_split] [@expl:can_transition_to ensures #1] [%#stracking'1] match { f0 = self; f1 = next } with
+      | {f0 = Flying | Crossed | Collided; f1 = Leaked} -> result
+      | _ -> true
+      end)}
+    (! return {result}) ]

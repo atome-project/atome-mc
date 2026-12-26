@@ -3,13 +3,13 @@
   "proofs": {
     "Coma": {
       "vc_clone_McError": { "prover": "alt-ergo", "time": 0.118 },
-      "vc_clone_String": { "prover": "alt-ergo", "time": 0.02 },
+      "vc_clone_String": { "prover": "alt-ergo", "time": 0.018 },
       "vc_elim_Compaction": { "prover": "alt-ergo", "time": 0.018 },
       "vc_elim_Estimator": { "prover": "alt-ergo", "time": 0.019 },
       "vc_elim_Geometry": { "prover": "alt-ergo", "time": 0.018 },
       "vc_elim_Launch": { "prover": "alt-ergo", "time": 0.018 },
       "vc_elim_Rng": { "prover": "alt-ergo", "time": 0.018 },
-      "vc_elim_Search": { "prover": "alt-ergo", "time": 0.016 },
+      "vc_elim_Search": { "prover": "alt-ergo", "time": 0.018 },
       "vc_elim_Tracking": { "prover": "alt-ergo", "time": 0.018 }
     }
   }

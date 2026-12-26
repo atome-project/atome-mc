@@ -2,11 +2,7 @@
   "profile": [],
   "proofs": {
     "Coma": {
-      "vc_discriminant_value_EstimatorKind'0": {
-        "prover": "alt-ergo",
-        "time": 0.018
-      },
-      "vc_eq_EstimatorKind": { "prover": "alt-ergo", "time": 0.018 }
+      "vc_eq_EstimatorKind": { "prover": "alt-ergo", "time": 0.014 }
     }
   }
 }

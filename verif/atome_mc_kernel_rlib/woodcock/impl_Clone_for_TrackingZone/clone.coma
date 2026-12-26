@@ -1,4 +1,4 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 200 16 200 21 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 292 16 292 21 *)
 
 (* <woodcock::TrackingZone as std::clone::Clone> *)
 
@@ -10,7 +10,7 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let clone_TrackingZone [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 200 16 200 21]
+let clone_TrackingZone [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 292 16 292 21]
   (self: t_TrackingZone) (return (x: t_TrackingZone)) = (! bb0
   [ bb0 = s0 [ s0 = [ &_ret <- self ] s1 | s1 = return {_ret} ] ]
   [ & _ret: t_TrackingZone = Any.any_l () | & self: t_TrackingZone = self ])

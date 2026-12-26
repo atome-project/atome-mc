@@ -1,9 +1,4 @@
 {
   "profile": [],
-  "proofs": {
-    "Coma": {
-      "vc_default_DeltaTracker": { "prover": "alt-ergo", "time": 0.021 },
-      "vc_new": { "prover": "alt-ergo", "time": 0.018 }
-    }
-  }
+  "proofs": { "Coma": { "vc_new": { "prover": "alt-ergo", "time": 0.018 } } }
 }

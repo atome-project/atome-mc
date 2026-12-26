@@ -1,0 +1,11 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_bracket_ordered_u64": { "prover": "z3", "time": 0.017 },
+      "vc_from_String": { "prover": "alt-ergo", "time": 0.018 },
+      "vc_into_ref_str": { "prover": "alt-ergo", "time": 0.012 },
+      "vc_len_u64": { "prover": "alt-ergo", "time": 0.011 }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 117 0 117 53 *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 115 11 115 31
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 116 10 116 32
+
+use real.Real
+
+predicate ge_log_Real [@inline:trivial] (self: Real.real) (other: Real.real) = [%#sord] Real.(<=) other self
+
+meta "rewrite_def" predicate ge_log_Real
+
+type tup2_Real_Real = { f0: Real.real; f1: Real.real }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant b : Real.real
+
+constant root : Real.real
+
+function sphere_root_ordering_real [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 117 0 117 53] (b: Real.real) (root: Real.real) : ()
+
+goal vc_sphere_root_ordering_real: ([%#sgeometry] ge_log_Real root Real.zero)
+  -> ([@stop_split] [@expl:sphere_root_ordering_real ensures] [%#sgeometry'0] Real.(<=) (Real.(-) (Real.(-_) b) root) (Real.(+) (Real.(-_) b) root))

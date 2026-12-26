@@ -1,0 +1,232 @@
+# SPDX-License-Identifier: MIT
+
+# ==============================================================================
+# atome-mc workspace — facade package + 6 member crates.
+#
+# Intra-workspace path dependencies are active; planned external crates remain
+# commented out until needed. Active external deps: creusot-std (atome-mc-kernel),
+# hdf5-metno / sha2 / thiserror (atome-mc-data).
+# ==============================================================================
+
+
+# - package section (facade)                                                      #
+
+[package]
+name = "atome-mc"
+description = "Independent continuous-energy Monte Carlo research crate for Atome (Paper 3)"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+documentation = "https://docs.rs/atome-mc"
+readme = "README.md"
+keywords.workspace = true
+categories.workspace = true
+publish = false
+
+
+# - workspace section                                                             #
+
+[workspace]
+resolver = "3"
+members = [
+  "crates/atome-mc-kernel",
+  "crates/atome-mc-adapter",
+  "crates/atome-mc-data",
+  "crates/atome-mc-transport",
+  "crates/atome-mc-cuda",
+  "crates/atome-mc-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+authors = ["atome-project <contact@buzzybis.com>", "BuzzY_ <contact@buzzybis.com>"]
+license = "MIT"
+rust-version = "1.89"
+repository = "https://github.com/atome-project/atome-mc"
+keywords = ["monte-carlo", "neutron", "transport", "simulation", "verification"]
+categories = ["science", "simulation"]
+
+[workspace.metadata.creusot]
+# atome-mc-adapter is intentionally NOT a default-member: it owns the
+# f64->int quantization boundary (FloatToInt casts) that Creusot 0.16
+# cannot translate (org pattern: atome-core atome-mesh <-> atome-kernel).
+default-members = ["atome-mc-kernel"]
+
+[workspace.dependencies]
+# Intra-workspace (real, active today). Explicit version + path: the
+# version satisfies cargo-deny's `wildcards = "deny"` policy (a bare
+# `workspace = true` inheritance reads as a wildcard dependency).
+# Bump the versions together with workspace.package.version at releases.
+atome-mc-kernel = { version = "0.1.0", path = "crates/atome-mc-kernel" }
+atome-mc-data = { version = "0.1.0", path = "crates/atome-mc-data" }
+atome-mc-transport = { version = "0.1.0", path = "crates/atome-mc-transport" }
+atome-mc-cuda = { version = "0.1.0", path = "crates/atome-mc-cuda" }
+# atome-mc-cli is a binary+lib used directly (cargo run -p atome-mc-cli);
+# no crate depends on it, so it is not listed here.
+# atome-mc-adapter is likewise unlisted: no crate may depend on it yet
+# (the kernel must NOT depend on the adapter — dependency direction);
+# it gains a workspace.dependencies entry when a consumer appears.
+# External — planned; uncomment at the activating milestone:
+creusot-std = "0.16"            # Creusot deductive proof annotations (atome-mc-kernel)
+# atome-kernel = "0.1.0" # Activate once atome-core 0.1.0 publishes to crates.io
+#                        # Reuses verified contracts C2/C16/C17/C19/C23/C30
+# hdf5 = "0.8"                  # MC-2: superseded — cannot locate Homebrew HDF5 2.x
+hdf5-metno = "0.15"             # MC-2 ACTIVATED 2026-12-25: Schema 3.0.0-ce bundle reader
+                                # (MET Norway maintained hdf5-rust fork; verified against
+                                # system HDF5 2.3.0 via pkg-config; safe API, no unsafe
+                                # in our code)
+sha2 = "0.10"                   # MC-2 ACTIVATED 2026-12-25: SHA-256 bundle provenance
+thiserror = "2"                 # ACTIVE (2026-12-24): error derive in non-verified crates
+                                # WITHOUT Creusot obligations only (atome-mc-data today).
+                                # NEVER in atome-mc-kernel (creusot default-member) or
+                                # atome-mc-transport (documented Creusot obligations in
+                                # history/eigenvalue/tally + BRIDGE-MAP MC-WILKS-3) until
+                                # MC-1b reconciles them (org pattern: verified crates use
+                                # manual impls and depend only on creusot-std; see
+                                # atome-core/atome-nuclear workspace layout).
+# cudarc = "0.16"               # MC-5: CUDA driver API, optional behind `cuda` feature
+# clap = { version = "4", features = ["derive"] }  # MC-4: CLI argument parsing
+# serde = { version = "1", features = ["derive"] } # MC-4: deck manifests
+# serde_json = "1"              # MC-4: deck manifests
+
+
+# - facade dependencies section                                                   #
+
+[dependencies]
+atome-mc-kernel.workspace = true
+atome-mc-data.workspace = true
+atome-mc-transport.workspace = true
+atome-mc-cuda = { workspace = true, optional = true }
+# Required by `cargo creusot` so workspace-level Creusot patching applies;
+# facade sources never import creusot-std (only atome-mc-kernel does).
+# Ignored by cargo-machete accordingly.
+creusot-std.workspace = true
+
+# `cargo creusot init` requires the facade to depend on creusot-std (see
+# above); the dependency is unused in facade sources by design.
+[package.metadata.cargo-machete]
+ignored = ["creusot-std"]
+
+
+# - features section                                                              #
+
+[features]
+# Native CUDA backend (MC-5). Default builds stay pure Rust; the CPU
+# emulation tests of atome-mc-cuda run everywhere without a GPU.
+cuda = ["dep:atome-mc-cuda"]
+
+
+# - lints section (mirrored from atome-core; see notes)                           #
+
+[workspace.lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(creusot)', 'cfg(kani)'] }
+# "deny" (not atome-core's "forbid") so the future HDF5 FFI module
+# (atome-mc-data, MC-2) and CUDA FFI (atome-mc-cuda, MC-5) can carry scoped
+# crate-level #![allow(unsafe_code, reason = "...")] exactly like
+# atome-nuclear's atome-io / atome-cuda. All other crates stay zero-unsafe.
+unsafe_code = "deny"
+unsafe_op_in_unsafe_fn = "warn"
+missing_docs = "warn"
+non_ascii_idents = "warn"
+trivial_casts = "warn"
+trivial_numeric_casts = "warn"
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+# Lint groups (promoted to errors via `-D warnings` in CI/Makefile).
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = 0 }
+cargo = { level = "warn", priority = 0 }
+
+# Targeted workspace allows with engineering rationale:
+# - `multiple_crate_versions`: transitive upstream crates pull duplicate
+#   versions of common build deps.
+# - `similar_names` & `many_single_char_names`: mathematical notation
+#   preserves standard symbols (`x/y/z`, `u/v/w`, `E`, `g/h`).
+multiple_crate_versions = { level = "allow", priority = 1 }
+similar_names = { level = "allow", priority = 1 }
+many_single_char_names = { level = "allow", priority = 1 }
+# Domain vocabulary wins over the snake-case prefix rule: natural MC type
+# names (`Geometry` in `mod geometry`, `McError` in `mod error`,
+# `CompactionPlan` in `mod compact`) would otherwise need harmful renames.
+# Same reasoned-allow pattern as `similar_names` above.
+module_name_repetitions = { level = "allow", priority = 1 }
+
+# Fail-closed safety & complexity invariants (mirrored from atome-core).
+# NOTE: `todo`/`unimplemented`/`panic` are deny-level: scaffold APIs are
+# specified as documented trait/struct signatures, never as todo!() bodies.
+cognitive_complexity = { level = "warn", priority = 1 }
+unwrap_used = { level = "warn", priority = 1 }
+expect_used = { level = "warn", priority = 1 }
+panic = { level = "warn", priority = 1 }
+todo = { level = "warn", priority = 1 }
+unimplemented = { level = "warn", priority = 1 }
+unreachable = { level = "warn", priority = 1 }
+exit = { level = "warn", priority = 1 }
+mem_forget = { level = "warn", priority = 1 }
+allow_attributes_without_reason = { level = "warn", priority = 1 }
+as_conversions = { level = "warn", priority = 1 }
+undocumented_unsafe_blocks = { level = "warn", priority = 1 }
+multiple_unsafe_ops_per_block = { level = "warn", priority = 1 }
+
+# Pure / IO boundary enforcement (CLI binary carries a scoped, reasoned
+# allow for print_stdout on its entry point — see crates/atome-mc-cli).
+dbg_macro = { level = "warn", priority = 1 }
+print_stdout = { level = "warn", priority = 1 }
+print_stderr = { level = "warn", priority = 1 }
+
+# Numerical simulation & scientific-computing hardening.
+float_cmp = { level = "warn", priority = 1 }
+float_cmp_const = { level = "warn", priority = 1 }
+float_equality_without_abs = { level = "warn", priority = 1 }
+imprecise_flops = { level = "warn", priority = 1 }
+lossy_float_literal = { level = "warn", priority = 1 }
+suspicious_operation_groupings = { level = "warn", priority = 1 }
+large_stack_arrays = { level = "warn", priority = 1 }
+mixed_read_write_in_expression = { level = "warn", priority = 1 }
+fn_to_numeric_cast_any = { level = "warn", priority = 1 }
+as_underscore = { level = "warn", priority = 1 }
+get_unwrap = { level = "warn", priority = 1 }
+fallible_impl_from = { level = "warn", priority = 1 }
+branches_sharing_code = { level = "warn", priority = 1 }
+collection_is_never_read = { level = "warn", priority = 1 }
+equatable_if_let = { level = "warn", priority = 1 }
+or_fun_call = { level = "warn", priority = 1 }
+path_buf_push_overwrite = { level = "warn", priority = 1 }
+verbose_file_reads = { level = "warn", priority = 1 }
+
+
+# - profiles section                                                              #
+
+[profile.dev]
+opt-level = 0
+debug = true
+debug-assertions = true
+overflow-checks = true
+incremental = true
+
+[profile.test]
+opt-level = 1
+debug = true
+debug-assertions = true
+overflow-checks = true
+incremental = true
+
+[profile.release]
+opt-level = 3
+overflow-checks = true
+
+[profile.profiling]
+inherits = "release"
+debug = true
+strip = false
+
+
+# - lints section (facade package inherits the workspace wall)              #
+
+[lints]
+workspace = true

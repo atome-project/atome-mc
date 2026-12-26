@@ -1,4 +1,4 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 333 4 333 37 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 504 4 504 37 *)
 
 (* <woodcock::DeltaTracker as woodcock::DeltaTracking> *)
 
@@ -7,11 +7,11 @@ let%span snum'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b55
 let%span snum'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 452 26 452 83
 let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
 let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
-let%span swoodcock = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 334 25 334 85
-let%span swoodcock'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 335 25 335 26
-let%span swoodcock'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 336 19 336 22
-let%span swoodcock'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 338 8 338 42
-let%span swoodcock'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 338 45 338 66
+let%span swoodcock = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 505 25 505 85
+let%span swoodcock'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 506 25 506 26
+let%span swoodcock'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 507 19 507 22
+let%span swoodcock'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 509 8 509 42
+let%span swoodcock'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 509 45 509 66
 
 use creusot.int.UInt32
 use creusot.float.Float64
@@ -50,7 +50,7 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let virtual_fraction_DeltaTracker [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 333 4 333 37]
+let virtual_fraction_DeltaTracker [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 504 4 504 37]
   (self: t_DeltaTracker) (return (x: Float64.t)) = (! bb0
   [ bb0 = s0
     [ s0 = saturating_add [%#swoodcock] {self.real_collisions} {self.virtual_collisions}

@@ -1,0 +1,33 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 70 0 76 1 *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span swoodcock = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 68 11 68 80
+let%span swoodcock'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 69 10 69 58
+
+use real.Real
+
+predicate ge_log_Real [@inline:trivial] (self: Real.real) (other: Real.real) = [%#sord] Real.(<=) other self
+
+meta "rewrite_def" predicate ge_log_Real
+
+type tup5_Real_Real_Real_Real_Real = { f0: Real.real; f1: Real.real; f2: Real.real; f3: Real.real; f4: Real.real }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant m0 : Real.real
+
+constant m1 : Real.real
+
+constant t0 : Real.real
+
+constant t1 : Real.real
+
+constant alpha : Real.real
+
+function woodcock_majorant_dominates_lerp_real [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 70 0 76 1] (m0: Real.real) (m1: Real.real) (t0: Real.real) (t1: Real.real) (alpha: Real.real) : ()
+
+goal vc_woodcock_majorant_dominates_lerp_real: ([%#swoodcock] ge_log_Real m0 t0
+    /\ ge_log_Real m1 t1 /\ Real.(<=) Real.zero alpha /\ Real.(<=) alpha Real.one)
+  -> ([@stop_split] [@expl:woodcock_majorant_dominates_lerp_real ensures] [%#swoodcock'0] ge_log_Real (Real.(+) m0 (Real.(*) alpha (Real.(-) m1 m0))) (Real.(+) t0 (Real.(*) alpha (Real.(-) t1 t0))))

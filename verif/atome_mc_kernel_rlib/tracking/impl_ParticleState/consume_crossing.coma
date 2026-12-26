@@ -1,0 +1,151 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 309 4 309 62 *)
+
+(* tracking::ParticleState *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sconvert = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 100 19 100 61
+let%span sconvert'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 101 18 101 69
+let%span sconvert'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 242 18 242 31
+let%span stracking = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 310 29 310 50
+let%span stracking'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 312 16 312 51
+let%span stracking'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 312 16 312 58
+let%span stracking'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 315 26 315 27
+let%span stracking'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 315 8 315 27
+let%span stracking'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 309 42 309 62
+let%span stracking'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 301 14 308 5
+let%span stracking'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 309 4 309 62
+
+use creusot.int.UInt32
+use creusot.float.Float64
+use creusot.prelude.MutBorrow
+use creusot.prelude.Char
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+constant const_MAX_SURFACE_CROSSINGS: UInt32.t = [%#stracking'6] (10000: UInt32.t)
+
+type t_Point = { x: Float64.t; y: Float64.t; z: Float64.t }
+
+type t_Direction = { u: Float64.t; v: Float64.t; w: Float64.t }
+
+type t_ParticleLife = Flying | Crossed | Collided | Absorbed | Fissioned | Leaked
+
+type t_ParticleState = {
+  position: t_Point;
+  direction: t_Direction;
+  energy: Float64.t;
+  weight: Float64.t;
+  life: t_ParticleLife;
+  crossings: UInt32.t;
+  cell: UInt32.t }
+
+predicate resolve_refmut_ParticleState [@inline:trivial] (_1: MutBorrow.t t_ParticleState) = _1.final = _1.current
+
+meta "rewrite_def" predicate resolve_refmut_ParticleState
+
+type t_String
+
+predicate precondition_from (self: ()) (args: string) = let s = args in true
+
+meta "rewrite_def" predicate precondition_from
+
+predicate inv_String (_1: t_String)
+
+function view_String (self: t_String) : Seq.seq Char.t
+
+function view_str (self: string) : Seq.seq Char.t
+
+let from_String (s: string) (return (x'0: t_String)) = any
+  [ return (result: t_String) ->
+  {[@stop_split] [@expl:from_String ensures] ([@stop_split] [@expl:from result type invariant] inv_String result)
+    /\ ([@stop_split] [@expl:from ensures] [%#sconvert'1] view_String result = view_str s)}
+    (! return {result}) ]
+
+predicate postcondition_from (self: ()) (args: string) (result: t_String) =
+  let s = args in inv_String result /\ ([%#sconvert'1] view_String result = view_str s)
+
+meta "rewrite_def" predicate postcondition_from
+
+let into_ref_str (self: string) (return (x'0: t_String)) =
+{[@stop_split] [@expl:into requires] [%#sconvert] precondition_from () self}
+  any
+  [ return (result: t_String) ->
+  {[@stop_split] [@expl:into_ref_str ensures] ([@stop_split] [@expl:into result type invariant] inv_String result)
+    /\ ([@stop_split] [@expl:into ensures] [%#sconvert'0] postcondition_from () self result)}
+    (! return {result}) ]
+
+type t_McError =
+  | Geometry t_String
+  | Tracking t_String
+  | Search t_String
+  | Rng t_String
+  | Compaction t_String
+  | Launch t_String
+  | Estimator t_String
+
+type t_Result_u32_McError = Ok UInt32.t | Err t_McError
+
+predicate inv_McError (_1: t_McError)
+
+axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _1
+    = match _1 with
+      | Geometry f0 -> inv_String f0
+      | Tracking f0 -> inv_String f0
+      | Search f0 -> inv_String f0
+      | Rng f0 -> inv_String f0
+      | Compaction f0 -> inv_String f0
+      | Launch f0 -> inv_String f0
+      | Estimator f0 -> inv_String f0
+      end
+
+predicate inv_Result_u32_McError (_1: t_Result_u32_McError)
+
+axiom inv_axiom'0 [@rewrite]: forall _1: t_Result_u32_McError [inv_Result_u32_McError _1]. inv_Result_u32_McError _1
+    = match _1 with
+      | Ok f0 -> true
+      | Err f0 -> inv_McError f0
+      end
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let consume_crossing [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 309 4 309 62]
+  (self: MutBorrow.t t_ParticleState) (return (x'0: t_Result_u32_McError)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_5 <- UInt32.ge self.current.crossings ([%#stracking] const_MAX_SURFACE_CROSSINGS) ] s1
+    | s1 = any [ br0 -> {_5 = false} (! bb5) | br1 -> {_5} (! bb1) ] ]
+  | bb1 = s0
+    [ s0 = -{resolve_refmut_ParticleState self}- s1
+    | s1 = [ &_11 <- [%#stracking'0] "surface-crossing budget exhausted" ] s2
+    | s2 = into_ref_str [%#stracking'1] {_11} (fun (_x: t_String) -> [ &_9 <- _x ] s3)
+    | s3 = [ &_8 <- Tracking _9 ] s4
+    | s4 = [ &_ret <- Err _8 ] s5
+    | s5 = return {_ret} ]
+  | bb5 = s0
+    [ s0 = UInt32.add [%#stracking'3] {self.current.crossings} {[%#stracking'2] (1: UInt32.t)}
+        (fun (_x: UInt32.t) -> [ &self <- { self with current = { self.current with crossings = _x } } ] s1)
+    | s1 = -{resolve_refmut_ParticleState self}- s2
+    | s2 = [ &_ret <- Ok (self.current.crossings) ] s3
+    | s3 = return {_ret} ] ]
+  [ & _ret: t_Result_u32_McError = Any.any_l ()
+  | & self: MutBorrow.t t_ParticleState = self
+  | & _5: bool = Any.any_l ()
+  | & _8: t_McError = Any.any_l ()
+  | & _9: t_String = Any.any_l ()
+  | & _11: string = Any.any_l () ])
+  [ return (result: t_Result_u32_McError) ->
+  {[@stop_split] [@expl:consume_crossing ensures] ([@stop_split] [@expl:consume_crossing result type invariant] [%#stracking'4] inv_Result_u32_McError result)
+    /\ ([@stop_split] [@expl:consume_crossing ensures] [%#stracking'5] match result with
+      | Ok next -> UInt32.t'int self.current.crossings < UInt32.t'int const_MAX_SURFACE_CROSSINGS
+      /\ UInt32.t'int next = UInt32.t'int self.current.crossings + 1
+      /\ self.final.crossings = next /\ UInt32.t'int self.final.crossings <= UInt32.t'int const_MAX_SURFACE_CROSSINGS
+      | Err _ -> ge_log_Int (UInt32.t'int self.current.crossings) (UInt32.t'int const_MAX_SURFACE_CROSSINGS)
+      /\ self.final.crossings = self.current.crossings
+      end)}
+    (! return {result}) ]

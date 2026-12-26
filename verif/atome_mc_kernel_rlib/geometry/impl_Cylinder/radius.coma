@@ -1,8 +1,8 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 635 4 635 31 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 810 4 810 31 *)
 
 (* geometry::Cylinder *)
 
-let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 633 14 633 35
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 808 14 808 35
 
 use creusot.float.Float64
 use creusot.prelude.Any
@@ -17,7 +17,7 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let radius'0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 635 4 635 31]
+let radius'0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 810 4 810 31]
   (self: t_Cylinder) (return (x: Float64.t)) = (! bb0
   [ bb0 = s0 [ s0 = [ &_ret <- self.radius ] s1 | s1 = return {_ret} ] ]
   [ & _ret: Float64.t = Any.any_l () | & self: t_Cylinder = self ])

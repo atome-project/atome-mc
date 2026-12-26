@@ -1,12 +1,12 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 105 47 105 68 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 189 47 189 68 *)
 
 (* <estimator::Score as std::default::Default> *)
 
 let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 83 26 83 41
-let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 109 4 109 18
-let%span sestimator'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 111 4 111 19
-let%span sestimator'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 113 4 113 13
-let%span sestimator'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 115 4 115 11
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 193 4 193 18
+let%span sestimator'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 195 4 195 19
+let%span sestimator'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 197 4 197 13
+let%span sestimator'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 199 4 199 11
 
 use creusot.float.Float64
 use creusot.int.UInt64
@@ -24,7 +24,7 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let default_Score [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 105 47 105 68]
+let default_Score [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 189 47 189 68]
   (return (x: t_Score)) = (! bb0
   [ bb0 = s0
     [ s0 = default_f64 [%#sestimator] (fun (_x: Float64.t) -> [ &_1 <- _x ] s1)

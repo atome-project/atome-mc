@@ -1,33 +1,34 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 144 4 149 29 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 388 4 393 29 *)
 
 (* <search::GridSearch as search::BracketSearch> *)
 
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
 let%span sslice = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 349 18 349 96
 let%span sslice'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 350 18 350 55
 let%span sslice'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 155 20 155 37
 let%span sslice'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 160 20 160 37
-let%span soption = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 257 19 257 23
-let%span soption'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 258 18 261 9
-let%span sops = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 720 18 723 9
-let%span sops'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 733 18 736 9
 let%span sconvert = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 100 19 100 61
 let%span sconvert'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 101 18 101 69
 let%span sconvert'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 94 28 94 32
 let%span sconvert'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 242 18 242 31
-let%span ssearch = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 150 17 151 22
-let%span ssearch'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 150 17 152 77
-let%span ssearch'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 150 17 152 78
-let%span ssearch'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 153 17 154 22
-let%span ssearch'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 153 17 155 77
-let%span ssearch'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 153 17 155 78
-let%span ssearch'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 156 22 156 31
-let%span ssearch'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 149 9 149 29
-let%span ssearch'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 152 43 152 68
-let%span ssearch'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 152 43 152 75
-let%span ssearch'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 152 24 152 26
-let%span ssearch'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 155 43 155 68
-let%span ssearch'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 155 43 155 75
-let%span ssearch'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 155 24 155 26
+let%span soption = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 257 19 257 23
+let%span soption'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 258 18 261 9
+let%span sops = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 720 18 723 9
+let%span sops'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 733 18 736 9
+let%span ssearch = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 394 18 395 22
+let%span ssearch'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 394 18 396 77
+let%span ssearch'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 394 18 396 78
+let%span ssearch'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 397 18 398 22
+let%span ssearch'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 397 18 399 77
+let%span ssearch'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 397 18 399 78
+let%span ssearch'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 393 9 393 29
+let%span ssearch'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 384 14 387 5
+let%span ssearch'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 396 43 396 68
+let%span ssearch'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 396 43 396 75
+let%span ssearch'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 396 24 396 26
+let%span ssearch'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 399 43 399 68
+let%span ssearch'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 399 43 399 75
+let%span ssearch'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 399 24 399 26
 
 use creusot.slice.Slice64
 use creusot.float.Float64
@@ -111,7 +112,7 @@ axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _
       | Estimator f0 -> inv_String f0
       end
 
-let closure0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 152 24 152 26] [@coma:extspec]
+let closure0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 396 24 396 26] [@coma:extspec]
   (self: ()) (return (x: t_McError)) = bb0
   [ bb0 = s0
     [ s0 = [ &_4 <- [%#ssearch'7] "bracket lo out of range" ] s1
@@ -284,7 +285,7 @@ let elim_Continue (_x: t_ControlFlow_Result_never_McError_ref_f64) (return (f0'0
       end}
     any) ]
 
-let closure1 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 155 24 155 26] [@coma:extspec]
+let closure1 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 399 24 399 26] [@coma:extspec]
   (self: ()) (return (x: t_McError)) = bb0
   [ bb0 = s0
     [ s0 = [ &_4 <- [%#ssearch'10] "bracket hi out of range" ] s1
@@ -324,73 +325,89 @@ let ok_or_else_ref_f64'0 (self: t_Option_ref_f64) (err: ()) (return (x: t_Result
       end)}
     (! return {result}) ]
 
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
 meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let interpolate_GridSearch [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 144 4 149 29]
+let interpolate_GridSearch [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 388 4 393 29]
   (self: ()) (_grid: Slice64.slice Float64.t) (values: Slice64.slice Float64.t) (b: t_Bracket)
   (return (x: t_Result_f64_McError)) = (! bb0
   [ bb0 = s0
-    [ s0 = get_f64 [%#ssearch] {values} {b.lo} (fun (_x: t_Option_ref_f64) -> [ &_8 <- _x ] s1)
-    | s1 = [ &_11 <- () ] s2
-    | s2 = ok_or_else_ref_f64 [%#ssearch'0] {_8} {_11} (fun (_x: t_Result_ref_f64_McError) -> [ &_7 <- _x ] s3)
-    | s3 = branch_Result_ref_f64_McError [%#ssearch'1] {_7}
-        (fun (_x: t_ControlFlow_Result_never_McError_ref_f64) -> [ &_6 <- _x ] s4)
+    [ s0 = get_f64 [%#ssearch] {values} {b.lo} (fun (_x: t_Option_ref_f64) -> [ &_12 <- _x ] s1)
+    | s1 = [ &_15 <- () ] s2
+    | s2 = ok_or_else_ref_f64 [%#ssearch'0] {_12} {_15} (fun (_x: t_Result_ref_f64_McError) -> [ &_11 <- _x ] s3)
+    | s3 = branch_Result_ref_f64_McError [%#ssearch'1] {_11}
+        (fun (_x: t_ControlFlow_Result_never_McError_ref_f64) -> [ &_10 <- _x ] s4)
     | s4 = any
-      [ br0 (x0: Float64.t) -> {_6 = Continue x0} (! bb6)
-      | br1 (x0: t_Result_never_McError) -> {_6 = Break x0} (! bb7) ] ]
+      [ br0 (x0: Float64.t) -> {_10 = Continue x0} (! bb6)
+      | br1 (x0: t_Result_never_McError) -> {_10 = Break x0} (! bb7) ] ]
   | bb7 = s0
-    [ s0 = elim_Break {_6} (fun (r0: t_Result_never_McError) -> [ &residual <- r0 ] s1)
+    [ s0 = elim_Break {_10} (fun (r0: t_Result_never_McError) -> [ &residual <- r0 ] s1)
     | s1 = from_residual_Result_f64_McError [%#ssearch'1] {residual}
         (fun (_x: t_Result_f64_McError) -> [ &_ret <- _x ] s2)
     | s2 = return {_ret} ]
   | bb6 = s0
-    [ s0 = s1 [ _ck -> (! {[@expl:type invariant] inv_ControlFlow_Result_never_McError_ref_f64 _6} any) ]
-    | s1 = -{resolve_ControlFlow_Result_never_McError_ref_f64 _6}- s2
-    | s2 = elim_Continue {_6} (fun (r0: Float64.t) -> [ &val' <- r0 ] s3)
-    | s3 = [ &v0 <- val' ] s4
-    | s4 = get_f64 [%#ssearch'2] {values} {b.hi} (fun (_x: t_Option_ref_f64) -> [ &_20 <- _x ] s5)
-    | s5 = [ &_23 <- () ] s6
-    | s6 = ok_or_else_ref_f64'0 [%#ssearch'3] {_20} {_23} (fun (_x: t_Result_ref_f64_McError) -> [ &_19 <- _x ] s7)
-    | s7 = branch_Result_ref_f64_McError [%#ssearch'4] {_19}
-        (fun (_x: t_ControlFlow_Result_never_McError_ref_f64) -> [ &_18 <- _x ] s8)
-    | s8 = any
-      [ br0 (x0: Float64.t) -> {_18 = Continue x0} (! bb15)
-      | br1 (x0: t_Result_never_McError) -> {_18 = Break x0} (! bb16) ] ]
+    [ s0 = s1 [ _ck -> (! {[@expl:type invariant] inv_ControlFlow_Result_never_McError_ref_f64 _10} any) ]
+    | s1 = -{resolve_ControlFlow_Result_never_McError_ref_f64 _10}- s2
+    | s2 = elim_Continue {_10} (fun (r0: Float64.t) -> [ &val' <- r0 ] s3)
+    | s3 = [ &_9 <- val' ] s4
+    | s4 = [ &v0 <- _9 ] s5
+    | s5 = get_f64 [%#ssearch'2] {values} {b.hi} (fun (_x: t_Option_ref_f64) -> [ &_25 <- _x ] s6)
+    | s6 = [ &_28 <- () ] s7
+    | s7 = ok_or_else_ref_f64'0 [%#ssearch'3] {_25} {_28} (fun (_x: t_Result_ref_f64_McError) -> [ &_24 <- _x ] s8)
+    | s8 = branch_Result_ref_f64_McError [%#ssearch'4] {_24}
+        (fun (_x: t_ControlFlow_Result_never_McError_ref_f64) -> [ &_23 <- _x ] s9)
+    | s9 = any
+      [ br0 (x0: Float64.t) -> {_23 = Continue x0} (! bb15)
+      | br1 (x0: t_Result_never_McError) -> {_23 = Break x0} (! bb16) ] ]
   | bb16 = s0
-    [ s0 = elim_Break {_18} (fun (r0: t_Result_never_McError) -> [ &residual'0 <- r0 ] s1)
+    [ s0 = elim_Break {_23} (fun (r0: t_Result_never_McError) -> [ &residual'0 <- r0 ] s1)
     | s1 = from_residual_Result_f64_McError [%#ssearch'4] {residual'0}
         (fun (_x: t_Result_f64_McError) -> [ &_ret <- _x ] s2)
     | s2 = return {_ret} ]
   | bb15 = s0
-    [ s0 = s1 [ _ck -> (! {[@expl:type invariant] inv_ControlFlow_Result_never_McError_ref_f64 _18} any) ]
-    | s1 = -{resolve_ControlFlow_Result_never_McError_ref_f64 _18}- s2
-    | s2 = elim_Continue {_18} (fun (r0: Float64.t) -> [ &val''0 <- r0 ] s3)
-    | s3 = [ &v1 <- val''0 ] s4
-    | s4 = [ &_32 <- b.t ] s5
-    | s5 = {[%#ssearch'5] false} any ] ]
+    [ s0 = s1 [ _ck -> (! {[@expl:type invariant] inv_ControlFlow_Result_never_McError_ref_f64 _23} any) ]
+    | s1 = -{resolve_ControlFlow_Result_never_McError_ref_f64 _23}- s2
+    | s2 = elim_Continue {_23} (fun (r0: Float64.t) -> [ &val''0 <- r0 ] s3)
+    | s3 = [ &_22 <- val''0 ] s4
+    | s4 = [ &v1 <- _22 ] s5
+    | s5 = [ &_38 <- Float64.sub v1 v0 ] s6
+    | s6 = [ &_36 <- Float64.mul b.t _38 ] s7
+    | s7 = [ &_34 <- Float64.add v0 _36 ] s8
+    | s8 = [ &_ret <- Ok'1 _34 ] s9
+    | s9 = return {_ret} ] ]
   [ & _ret: t_Result_f64_McError = Any.any_l ()
   | & values: Slice64.slice Float64.t = values
   | & b: t_Bracket = b
   | & v0: Float64.t = Any.any_l ()
-  | & _6: t_ControlFlow_Result_never_McError_ref_f64 = Any.any_l ()
-  | & _7: t_Result_ref_f64_McError = Any.any_l ()
-  | & _8: t_Option_ref_f64 = Any.any_l ()
-  | & _11: () = Any.any_l ()
+  | & _9: Float64.t = Any.any_l ()
+  | & _10: t_ControlFlow_Result_never_McError_ref_f64 = Any.any_l ()
+  | & _11: t_Result_ref_f64_McError = Any.any_l ()
+  | & _12: t_Option_ref_f64 = Any.any_l ()
+  | & _15: () = Any.any_l ()
   | & residual: t_Result_never_McError = Any.any_l ()
   | & val': Float64.t = Any.any_l ()
   | & v1: Float64.t = Any.any_l ()
-  | & _18: t_ControlFlow_Result_never_McError_ref_f64 = Any.any_l ()
-  | & _19: t_Result_ref_f64_McError = Any.any_l ()
-  | & _20: t_Option_ref_f64 = Any.any_l ()
-  | & _23: () = Any.any_l ()
+  | & _22: Float64.t = Any.any_l ()
+  | & _23: t_ControlFlow_Result_never_McError_ref_f64 = Any.any_l ()
+  | & _24: t_Result_ref_f64_McError = Any.any_l ()
+  | & _25: t_Option_ref_f64 = Any.any_l ()
+  | & _28: () = Any.any_l ()
   | & residual'0: t_Result_never_McError = Any.any_l ()
   | & val''0: Float64.t = Any.any_l ()
-  | & _29: Float64.t = Any.any_l ()
-  | & _31: Float64.t = Any.any_l ()
-  | & _32: Float64.t = Any.any_l ()
-  | & _33: Float64.t = Any.any_l () ])
+  | & _34: Float64.t = Any.any_l ()
+  | & _36: Float64.t = Any.any_l ()
+  | & _38: Float64.t = Any.any_l () ])
   [ return (result: t_Result_f64_McError) ->
-  {[@stop_split] [@expl:interpolate result type invariant] [%#ssearch'6] inv_Result_f64_McError result}
+  {[@stop_split] [@expl:interpolate_GridSearch ensures] ([@stop_split] [@expl:interpolate result type invariant] [%#ssearch'5] inv_Result_f64_McError result)
+    /\ ([@stop_split] [@expl:interpolate ensures] [%#ssearch'6] match result with
+      | Ok'1 _ -> UInt64.t'int b.lo < Seq.length (Slice64.view values)
+      /\ UInt64.t'int b.hi < Seq.length (Slice64.view values)
+      | Err'1 _ -> ge_log_Int (UInt64.t'int b.lo) (Seq.length (Slice64.view values))
+      \/ ge_log_Int (UInt64.t'int b.hi) (Seq.length (Slice64.view values))
+      end)}
     (! return {result}) ]

@@ -1,0 +1,11 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_plane_intersection_root_real": {
+        "prover": "alt-ergo",
+        "time": 0.07
+      }
+    }
+  }
+}

@@ -2,9 +2,10 @@
   "profile": [],
   "proofs": {
     "Coma": {
-      "vc_clone_EstimatorKind": { "prover": "alt-ergo", "time": 0.019 },
-      "vc_clone_TallyId": { "prover": "alt-ergo", "time": 0.019 },
-      "vc_clone_TallyKey": { "prover": "alt-ergo", "time": 0.017 }
+      "vc_clone_EstimatorKind": { "prover": "alt-ergo", "time": 0.011 },
+      "vc_clone_TallyId": { "prover": "alt-ergo", "time": 0.015 },
+      "vc_clone_TallyKey": { "prover": "alt-ergo", "time": 0.013 },
+      "vc_clone_u32": { "prover": "alt-ergo", "time": 0.015 }
     }
   }
 }

@@ -1,0 +1,8 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_sphere_root_ordering_real": { "prover": "alt-ergo", "time": 0.011 }
+    }
+  }
+}

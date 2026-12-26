@@ -1,12 +1,12 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 101 27 101 42 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 194 27 194 42 *)
 
 (* <geometry::Plane as std::fmt::Debug> *)
 
+let%span sarray = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/array.rs" 11 20 11 51
 let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 98 20 98 44
 let%span sinvariant'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
-let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 101 27 101 42
-let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 104 4 104 20
-let%span sarray = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/array.rs" 11 20 11 51
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 194 27 194 42
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 197 4 197 20
 
 use creusot.slice.Slice64
 use creusot.float.Float64
@@ -72,7 +72,7 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let fmt_Plane [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 101 27 101 42]
+let fmt_Plane [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 194 27 194 42]
   (self: t_Plane) (f: MutBorrow.t t_Formatter) (return (x: t_Result_unit_Error)) =
 {[@stop_split] [@expl:fmt_Plane requires] ([@stop_split] [@expl:fmt 'self' type invariant] [%#sgeometry] inv_ref_Plane self)
   /\ ([@stop_split] [@expl:fmt 'f' type invariant] [%#sgeometry] inv_refmut_Formatter f)}

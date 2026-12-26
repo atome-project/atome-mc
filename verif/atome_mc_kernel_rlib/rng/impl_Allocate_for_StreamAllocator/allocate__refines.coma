@@ -1,14 +1,41 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 197 4 197 80 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 225 4 225 80 *)
 
 (* <rng::StreamAllocator as rng::Allocate> *)
 
-let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 197 52 197 80
-let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 189 14 196 5
-let%span srng'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 185 52 185 80
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 208 17 208 21
+let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 225 17 225 21
+let%span srng'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 225 52 225 80
+let%span srng'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 213 14 224 5
+let%span srng'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 208 52 208 80
+let%span srng'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 148 20 148 69
 
 use creusot.int.UInt64
+use int.Int
 
 type t_StreamAllocator = { stride: UInt64.t; histories_per_batch: UInt64.t }
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate invariant_StreamAllocator [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 147 4 147 30] (self: t_StreamAllocator) =
+  [%#srng'4] gt_log_Int (UInt64.t'int self.stride) 0 /\ gt_log_Int (UInt64.t'int self.histories_per_batch) 0
+
+predicate inv_StreamAllocator (_1: t_StreamAllocator)
+
+axiom inv_axiom [@rewrite]: forall _1: t_StreamAllocator [inv_StreamAllocator _1]. inv_StreamAllocator _1
+    = invariant_StreamAllocator _1
+
+predicate invariant_ref_StreamAllocator [@inline:trivial] (self: t_StreamAllocator) =
+  [%#sinvariant] inv_StreamAllocator self
+
+meta "rewrite_def" predicate invariant_ref_StreamAllocator
+
+predicate inv_ref_StreamAllocator [@inline:trivial] (_1: t_StreamAllocator) = invariant_ref_StreamAllocator _1
+
+meta "rewrite_def" predicate inv_ref_StreamAllocator
 
 type t_StreamRange = { batch'0: UInt64.t; history'0: UInt64.t; base'0: UInt64.t; stride'0: UInt64.t }
 
@@ -29,7 +56,7 @@ predicate inv_String (_1: t_String)
 
 predicate inv_McError (_1: t_McError)
 
-axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _1
+axiom inv_axiom'0 [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _1
     = match _1 with
       | Geometry f0 -> inv_String f0
       | Tracking f0 -> inv_String f0
@@ -42,20 +69,31 @@ axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _
 
 predicate inv_Result_StreamRange_McError (_1: t_Result_StreamRange_McError)
 
-axiom inv_axiom'0 [@rewrite]:
+axiom inv_axiom'1 [@rewrite]:
   forall _1: t_Result_StreamRange_McError [inv_Result_StreamRange_McError _1]. inv_Result_StreamRange_McError _1
     = match _1 with
       | Ok f0 -> true
       | Err f0 -> inv_McError f0
       end
 
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
 meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
 goal refines:
-  forall self: t_StreamAllocator, batch: UInt64.t, history: UInt64.t. forall result: t_Result_StreamRange_McError. ([%#srng] inv_Result_StreamRange_McError result)
-        /\ ([%#srng'0] match result with
-          | Ok range -> range.batch'0 = batch /\ range.history'0 = history /\ range.stride'0 = self.stride
+  forall self: t_StreamAllocator, batch: UInt64.t, history: UInt64.t. ([%#srng] inv_ref_StreamAllocator self)
+    -> ([%#srng'0] inv_ref_StreamAllocator self)
+    /\ (forall result: t_Result_StreamRange_McError. ([%#srng'1] inv_Result_StreamRange_McError result)
+        /\ ([%#srng'2] match result with
+          | Ok range -> UInt64.t'int history < UInt64.t'int self.histories_per_batch
+          /\ range.batch'0 = batch
+          /\ range.history'0 = history
+          /\ range.stride'0 = self.stride
+          /\ UInt64.t'int range.base'0
+            = (UInt64.t'int batch * UInt64.t'int self.histories_per_batch + UInt64.t'int history)
+            * UInt64.t'int self.stride
+          /\ UInt64.t'int range.base'0 + UInt64.t'int range.stride'0 <= UInt64.t'int const_MAX
           | Err _ -> true
-          end) -> ([%#srng'1] inv_Result_StreamRange_McError result)
+          end) -> ([%#srng'3] inv_Result_StreamRange_McError result))

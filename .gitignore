@@ -1,0 +1,39 @@
+target/
+Cargo.lock
+.DS_Store
+.vscode/
+.why3find/
+.lia.cache
+.nia.cache
+.nra.cache
+
+# Rocq / Dune build artifacts (make rocq-clean removes these)
+rocq/_build/
+rocq/.*.cache
+rocq/theories/*.vo
+rocq/theories/*.vok
+rocq/theories/*.vos
+rocq/theories/*.glob
+rocq/theories/.*.aux
+rocq/*.vo
+rocq/*.vok
+rocq/*.vos
+rocq/*.glob
+rocq/.lia.cache
+rocq/.nia.cache
+rocq/.nra.cache
+
+# opgraph C++20 / Rust build artifacts (MC-5)
+opgraph/target/
+opgraph/build/
+opgraph/cpp/build/
+opgraph/*.o
+opgraph/**/*.o
+
+# Mutation testing outputs (cargo-mutants)
+mutants.out/
+mutants.out.old/
+
+# Coverage / packaging / export outputs
+lcov.info
+export/

@@ -1,21 +1,24 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 147 4 147 78 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 168 4 168 78 *)
 
 (* rng::StreamAllocator *)
 
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
 let%span sconvert = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 100 19 100 61
 let%span sconvert'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 101 18 101 69
 let%span sconvert'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 242 18 242 31
-let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 148 21 148 22
-let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 148 49 148 50
-let%span srng'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 150 16 150 75
-let%span srng'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 150 16 150 82
-let%span srng'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 147 57 147 78
-let%span srng'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 141 14 146 5
+let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 169 21 169 22
+let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 169 49 169 50
+let%span srng'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 171 16 171 75
+let%span srng'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 171 16 171 82
+let%span srng'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 168 57 168 78
+let%span srng'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 159 14 167 5
+let%span srng'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 148 20 148 69
 
 use creusot.int.UInt64
 use creusot.prelude.Char
 use seq.Seq
 use creusot.prelude.Any
+use int.Int
 
 type t_String
 
@@ -61,9 +64,21 @@ type t_StreamAllocator = { stride: UInt64.t; histories_per_batch: UInt64.t }
 
 type t_Result_StreamAllocator_McError = Ok t_StreamAllocator | Err t_McError
 
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate invariant_StreamAllocator [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 147 4 147 30] (self: t_StreamAllocator) =
+  [%#srng'5] gt_log_Int (UInt64.t'int self.stride) 0 /\ gt_log_Int (UInt64.t'int self.histories_per_batch) 0
+
+predicate inv_StreamAllocator (_1: t_StreamAllocator)
+
+axiom inv_axiom [@rewrite]: forall _1: t_StreamAllocator [inv_StreamAllocator _1]. inv_StreamAllocator _1
+    = invariant_StreamAllocator _1
+
 predicate inv_McError (_1: t_McError)
 
-axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _1
+axiom inv_axiom'0 [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _1
     = match _1 with
       | Geometry f0 -> inv_String f0
       | Tracking f0 -> inv_String f0
@@ -76,10 +91,10 @@ axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _
 
 predicate inv_Result_StreamAllocator_McError (_1: t_Result_StreamAllocator_McError)
 
-axiom inv_axiom'0 [@rewrite]:
+axiom inv_axiom'1 [@rewrite]:
   forall _1: t_Result_StreamAllocator_McError [inv_Result_StreamAllocator_McError _1]. inv_Result_StreamAllocator_McError _1
     = match _1 with
-      | Ok f0 -> true
+      | Ok f0 -> inv_StreamAllocator f0
       | Err f0 -> inv_McError f0
       end
 
@@ -87,7 +102,7 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let new [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 147 4 147 78]
+let new [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 168 4 168 78]
   (stride'0: UInt64.t) (histories_per_batch'0: UInt64.t) (return (x: t_Result_StreamAllocator_McError)) = (! bb0
   [ bb0 = s0
     [ s0 = [ &_7 <- stride'0 = ([%#srng] (0: UInt64.t)) ] s1
@@ -117,7 +132,9 @@ let new [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-k
   [ return (result: t_Result_StreamAllocator_McError) ->
   {[@stop_split] [@expl:new ensures] ([@stop_split] [@expl:new result type invariant] [%#srng'3] inv_Result_StreamAllocator_McError result)
     /\ ([@stop_split] [@expl:new ensures] [%#srng'4] match result with
-      | Ok alloc -> alloc.stride = stride'0 /\ alloc.histories_per_batch = histories_per_batch'0
-      | Err _ -> true
+      | Ok alloc -> gt_log_Int (UInt64.t'int stride'0) 0
+      /\ gt_log_Int (UInt64.t'int histories_per_batch'0) 0
+      /\ alloc.stride = stride'0 /\ alloc.histories_per_batch = histories_per_batch'0
+      | Err _ -> UInt64.t'int stride'0 = 0 \/ UInt64.t'int histories_per_batch'0 = 0
       end)}
     (! return {result}) ]

@@ -1,11 +1,11 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 176 44 176 61 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 268 44 268 61 *)
 
 (* <woodcock::DeltaStep as std::clone::Clone> *)
 
 let%span sclone = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/clone.rs" 42 29 42 33
-let%span swoodcock = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 194 8 194 21
-let%span swoodcock'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 186 8 186 21
-let%span swoodcock'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 181 8 181 21
+let%span swoodcock = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 286 8 286 21
+let%span swoodcock'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 278 8 278 21
+let%span swoodcock'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 273 8 273 21
 
 use creusot.float.Float64
 use creusot.prelude.Any
@@ -43,7 +43,7 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let clone_DeltaStep [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 176 44 176 61]
+let clone_DeltaStep [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 268 44 268 61]
   (self: t_DeltaStep) (return (x: t_DeltaStep)) = (! bb0
   [ bb0 = any
     [ br0 (x0: Float64.t) -> {self = Collision x0} (! bb6)

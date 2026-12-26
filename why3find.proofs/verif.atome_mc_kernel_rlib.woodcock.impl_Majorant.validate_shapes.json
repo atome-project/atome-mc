@@ -1,0 +1,13 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_from_String": { "prover": "alt-ergo", "time": 0.046 },
+      "vc_into_ref_str": { "prover": "alt-ergo", "time": 0.043 },
+      "vc_is_empty_ref_slice_f64": { "prover": "alt-ergo", "time": 0.042 },
+      "vc_len_f64": { "prover": "alt-ergo", "time": 0.034 },
+      "vc_len_ref_slice_f64": { "prover": "alt-ergo", "time": 0.034 },
+      "vc_validate_shapes": { "prover": "z3", "time": 0.018 }
+    }
+  }
+}

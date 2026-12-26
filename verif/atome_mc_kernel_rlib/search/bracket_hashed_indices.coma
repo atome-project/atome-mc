@@ -1,0 +1,378 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 499 0 506 27 *)
+
+let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 447 20 448 51
+let%span snum'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 451 26 451 83
+let%span snum'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 452 26 452 83
+let%span snum'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 66 28 66 33
+let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span sslice = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 335 18 335 22
+let%span scmp = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/cmp.rs" 84 26 84 66
+let%span scmp'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/cmp.rs" 85 26 85 63
+let%span scmp'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/cmp.rs" 86 26 86 55
+let%span scmp'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/cmp.rs" 87 26 87 80
+let%span scmp'3 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/cmp.rs" 88 26 88 76
+let%span ssearch = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 507 15 507 31
+let%span ssearch'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 508 15 508 25
+let%span ssearch'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 508 28 508 29
+let%span ssearch'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 508 15 508 29
+let%span ssearch'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 509 17 509 18
+let%span ssearch'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 512 23 512 43
+let%span ssearch'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 513 7 513 20
+let%span ssearch'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 516 33 516 34
+let%span ssearch'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 516 18 516 34
+let%span ssearch'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 517 18 517 55
+let%span ssearch'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 519 30 519 42
+let%span ssearch'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 519 17 519 43
+let%span ssearch'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 520 44 520 45
+let%span ssearch'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 520 38 520 45
+let%span ssearch'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 520 30 520 46
+let%span ssearch'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 520 17 520 47
+let%span ssearch'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 521 39 521 40
+let%span ssearch'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 521 17 521 41
+let%span ssearch'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 521 17 521 51
+let%span ssearch'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 522 20 522 28
+let%span ssearch'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 523 13 523 14
+let%span ssearch'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 525 20 525 28
+let%span ssearch'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 527 27 527 35
+let%span ssearch'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 528 14 528 15
+let%span ssearch'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 528 8 528 15
+let%span ssearch'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 532 24 532 25
+let%span ssearch'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 532 12 532 25
+let%span ssearch'26 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 534 17 534 18
+let%span ssearch'27 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 538 19 538 26
+let%span ssearch'28 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 541 14 541 19
+let%span ssearch'29 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 542 17 542 18
+let%span ssearch'30 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 540 16 540 36
+let%span ssearch'31 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 539 16 539 26
+let%span ssearch'32 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 543 26 543 27
+let%span ssearch'33 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 543 19 543 27
+let%span ssearch'34 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 544 18 544 27
+let%span ssearch'35 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 545 11 545 20
+let%span ssearch'36 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 548 8 548 20
+let%span ssearch'37 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 550 19 550 20
+let%span ssearch'38 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 550 14 550 20
+let%span ssearch'39 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 500 4 500 9
+let%span ssearch'40 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 494 10 497 1
+let%span ssearch'41 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 223 25 223 29
+let%span ssearch'42 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 221 18 221 56
+let%span ssearch'43 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 470 10 470 27
+
+use creusot.slice.Slice64
+use creusot.float.Float64
+use seq.Seq
+use creusot.int.UInt64
+use creusot.int.UInt32
+use creusot.prelude.Any
+use int.Int
+
+type t_ValidatedGrid
+
+predicate invariant_ValidatedGrid [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 181 8 181 34] (self: t_ValidatedGrid)
+
+predicate inv_ValidatedGrid (_1: t_ValidatedGrid)
+
+axiom inv_axiom: forall _1: t_ValidatedGrid [inv_ValidatedGrid _1]. inv_ValidatedGrid _1 -> invariant_ValidatedGrid _1
+
+predicate invariant_ref_ValidatedGrid [@inline:trivial] (self: t_ValidatedGrid) = [%#sinvariant] inv_ValidatedGrid self
+
+meta "rewrite_def" predicate invariant_ref_ValidatedGrid
+
+predicate inv_ref_ValidatedGrid [@inline:trivial] (_1: t_ValidatedGrid) = invariant_ref_ValidatedGrid _1
+
+meta "rewrite_def" predicate inv_ref_ValidatedGrid
+
+function view_ValidatedGrid [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 173 8 173 37] (self: t_ValidatedGrid) : Seq.seq Float64.t
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+let as_slice (self: t_ValidatedGrid) (return (x: Slice64.slice Float64.t)) =
+{[@stop_split] [@expl:as_slice 'self' type invariant] [%#ssearch'41] inv_ref_ValidatedGrid self}
+  any
+  [ return (result: Slice64.slice Float64.t) ->
+  {[@stop_split] [@expl:as_slice ensures] [%#ssearch'42] Slice64.view result = view_ValidatedGrid self
+    /\ ge_log_Int (Seq.length (Slice64.view result)) 2}
+    (! return {result}) ]
+
+let len_f64 (self: Slice64.slice Float64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self)
+    = UInt64.t'int result}
+    (! return {result}) ]
+
+type tup2_usize_usize = { f0: UInt64.t; f1: UInt64.t }
+
+type t_Option_tup2_usize_usize = None | Some tup2_usize_usize
+
+let u32_to_usize (value: UInt32.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:u32_to_usize ensures] [%#ssearch'43] UInt64.t'int result
+    = UInt32.t'int value}
+    (! return {result}) ]
+
+let len_u32 (self: Slice64.slice UInt32.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice] Seq.length (Slice64.view self)
+    = UInt64.t'int result}
+    (! return {result}) ]
+
+type tup3_f64_f64_f64 = { f0'0: Float64.t; f1'0: Float64.t; f2'0: Float64.t }
+
+predicate precondition_float_to_bin (self: ()) (args: tup3_f64_f64_f64)
+
+axiom precondition_fndef:
+  forall args: tup3_f64_f64_f64 [precondition_float_to_bin () args]. (let {f0'0 = e; f1'0 = ln_e_min; f2'0 = inv_dln} = args in true)
+    -> precondition_float_to_bin () args
+
+predicate postcondition_float_to_bin (self: ()) (args: tup3_f64_f64_f64) (result: UInt64.t)
+
+axiom postcondition_fndef:
+  forall args: tup3_f64_f64_f64, result: UInt64.t [postcondition_float_to_bin () args result]. postcondition_float_to_bin () args result
+    -> (let {f0'0 = e; f1'0 = ln_e_min; f2'0 = inv_dln} = args in true)
+
+predicate postcondition_once_float_to_bin (self: ()) (args: tup3_f64_f64_f64) (result: UInt64.t) =
+  postcondition_float_to_bin self args result
+
+meta "rewrite_def" predicate postcondition_once_float_to_bin
+
+let float_to_bin_H (e: Float64.t) (ln_e_min: Float64.t) (inv_dln: Float64.t) (return (x: UInt64.t)) =
+{[@stop_split] [@expl:float_to_bin requires] precondition_float_to_bin () { f0'0 = e; f1'0 = ln_e_min; f2'0 = inv_dln }}
+  any
+  [ return (result: UInt64.t) ->
+  {[@stop_split] [@expl:float_to_bin ensures] postcondition_once_float_to_bin () { f0'0 = e;
+                                                                                   f1'0 = ln_e_min;
+                                                                                   f2'0 = inv_dln } result}
+    (! return {result}) ]
+
+constant const_MIN: UInt64.t = (0: UInt64.t)
+
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+let saturating_add (self: UInt64.t) (rhs: UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) ->
+  {[@stop_split] [@expl:saturating_add ensures] ([@stop_split] [@expl:saturating_add ensures #0] [%#snum] ge_log_Int (UInt64.t'int self
+          + UInt64.t'int rhs) (UInt64.t'int const_MIN)
+        /\ UInt64.t'int self + UInt64.t'int rhs <= UInt64.t'int const_MAX
+      -> UInt64.t'int result = UInt64.t'int self + UInt64.t'int rhs)
+    /\ ([@stop_split] [@expl:saturating_add ensures #1] [%#snum'0] UInt64.t'int self + UInt64.t'int rhs
+        < UInt64.t'int const_MIN -> UInt64.t'int result = UInt64.t'int const_MIN)
+    /\ ([@stop_split] [@expl:saturating_add ensures #2] [%#snum'1] gt_log_Int (UInt64.t'int self
+      + UInt64.t'int rhs) (UInt64.t'int const_MAX) -> UInt64.t'int result = UInt64.t'int const_MAX)}
+    (! return {result}) ]
+
+function deep_model_usize [@inline:trivial] (self: UInt64.t) : int = [%#snum'2] UInt64.t'int self
+
+meta "rewrite_def" function deep_model_usize
+
+let min_usize (self: UInt64.t) (other: UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) ->
+  {[@stop_split] [@expl:min_usize ensures] ([@stop_split] [@expl:min ensures #0] [%#scmp] deep_model_usize result
+      <= deep_model_usize self)
+    /\ ([@stop_split] [@expl:min ensures #1] [%#scmp'0] deep_model_usize result <= deep_model_usize other)
+    /\ ([@stop_split] [@expl:min ensures #2] [%#scmp'1] result = self \/ result = other)
+    /\ ([@stop_split] [@expl:min ensures #3] [%#scmp'2] deep_model_usize self <= deep_model_usize other
+      -> result = self)
+    /\ ([@stop_split] [@expl:min ensures #4] [%#scmp'3] deep_model_usize other < deep_model_usize self
+    -> result = other)}
+    (! return {result}) ]
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let bracket_hashed_indices_H [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 499 0 506 27]
+  (vgrid: t_ValidatedGrid) (offsets: Slice64.slice UInt32.t) (ln_e_min: Float64.t) (inv_dln: Float64.t)
+  (n_bins: UInt32.t) (e: Float64.t) (return (x: t_Option_tup2_usize_usize)) =
+{[@stop_split] [@expl:bracket_hashed_indices 'vgrid' type invariant] [%#ssearch'39] inv_ValidatedGrid vgrid}
+  (! bb0
+  [ bb0 = s0
+    [ s0 = as_slice [%#ssearch] {vgrid} (fun (_x: Slice64.slice Float64.t) -> [ &grid <- _x ] s1)
+    | s1 = len_f64 [%#ssearch'0] {grid} (fun (_x: UInt64.t) -> [ &_12 <- _x ] s2)
+    | s2 = UInt64.sub [%#ssearch'2] {_12} {[%#ssearch'1] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &last <- _x ] s3)
+    | s3 = [ &_15 <- n_bins = ([%#ssearch'3] (0: UInt32.t)) ] s4
+    | s4 = any [ br0 -> {_15 = false} (! bb4) | br1 -> {_15} (! bb3) ] ]
+  | bb3 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb4 = s0
+    [ s0 = u32_to_usize [%#ssearch'4] {n_bins} (fun (_x: UInt64.t) -> [ &n_bins_usize <- _x ] s1)
+    | s1 = len_u32 [%#ssearch'5] {offsets} (fun (_x: UInt64.t) -> [ &_22 <- _x ] s2)
+    | s2 = [ &_21 <- UInt64.le _22 n_bins_usize ] s3
+    | s3 = any [ br0 -> {_21 = false} (! bb8) | br1 -> {_21} (! bb7) ] ]
+  | bb7 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
+  | bb8 = s0
+    [ s0 = UInt64.sub [%#ssearch'7] {n_bins_usize} {[%#ssearch'6] (1: UInt64.t)}
+        (fun (_x: UInt64.t) -> [ &max_bin <- _x ] s1)
+    | s1 = float_to_bin_H [%#ssearch'8] {e} {ln_e_min} {inv_dln} (fun (_x: UInt64.t) -> [ &raw_bin <- _x ] s2)
+    | s2 = [ &_33 <- UInt64.lt raw_bin max_bin ] s3
+    | s3 = any [ br0 -> {_33 = false} (! bb11) | br1 -> {_33} (! bb10) ] ]
+  | bb10 = s0 [ s0 = [ &bin <- raw_bin ] s1 | s1 = bb12 ]
+  | bb11 = s0 [ s0 = [ &bin <- max_bin ] s1 | s1 = bb12 ]
+  | bb12 = s0
+    [ s0 = [ &_38 <- bin ] s1
+    | s1 = [ &_39 <- Slice64.length offsets ] s2
+    | s2 = [ &_40 <- UInt64.lt _38 _39 ] s3
+    | s3 = {[@expl:index in bounds] [%#ssearch'9] _40} s4
+    | s4 = Slice64.get [%#ssearch'9] <UInt32.t> {offsets} {_38} (fun (r: UInt32.t) -> [ &_37 <- r ] s5)
+    | s5 = u32_to_usize [%#ssearch'10] {_37} (fun (_x: UInt64.t) -> [ &lo <- _x ] s6)
+    | s6 = UInt64.add [%#ssearch'12] {bin} {[%#ssearch'11] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_43 <- _x ] s7)
+    | s7 = [ &_45 <- Slice64.length offsets ] s8
+    | s8 = [ &_46 <- UInt64.lt _43 _45 ] s9
+    | s9 = {[@expl:index in bounds] [%#ssearch'13] _46} s10
+    | s10 = Slice64.get [%#ssearch'13] <UInt32.t> {offsets} {_43} (fun (r: UInt32.t) -> [ &_42 <- r ] s11)
+    | s11 = u32_to_usize [%#ssearch'14] {_42} (fun (_x: UInt64.t) -> [ &raw_hi <- _x ] s12)
+    | s12 = saturating_add [%#ssearch'16] {raw_hi} {[%#ssearch'15] (1: UInt64.t)}
+        (fun (_x: UInt64.t) -> [ &_48 <- _x ] s13)
+    | s13 = min_usize [%#ssearch'17] {_48} {last} (fun (_x: UInt64.t) -> [ &hi <- _x ] s14)
+    | s14 = [ &_52 <- UInt64.gt lo last ] s15
+    | s15 = any [ br0 -> {_52 = false} (! bb20) | br1 -> {_52} (! bb23) ] ]
+  | bb20 = s0
+    [ s0 = [ &_57 <- lo ] s1
+    | s1 = [ &_58 <- Slice64.length grid ] s2
+    | s2 = [ &_59 <- UInt64.lt _57 _58 ] s3
+    | s3 = {[@expl:index in bounds] [%#ssearch'18] _59} s4
+    | s4 = Slice64.get [%#ssearch'18] <Float64.t> {grid} {_57} (fun (r: Float64.t) -> [ &_56 <- r ] s5)
+    | s5 = [ &_55 <- Float64.gt _56 e ] s6
+    | s6 = any [ br0 -> {_55 = false} (! bb25) | br1 -> {_55} (! bb23) ] ]
+  | bb23 = s0 [ s0 = [ &lo <- [%#ssearch'19] (0: UInt64.t) ] s1 | s1 = bb25 ]
+  | bb25 = s0
+    [ s0 = [ &_62 <- UInt64.gt hi last ] s1 | s1 = any [ br0 -> {_62 = false} (! bb27) | br1 -> {_62} (! bb30) ] ]
+  | bb27 = s0
+    [ s0 = [ &_67 <- hi ] s1
+    | s1 = [ &_68 <- Slice64.length grid ] s2
+    | s2 = [ &_69 <- UInt64.lt _67 _68 ] s3
+    | s3 = {[@expl:index in bounds] [%#ssearch'20] _69} s4
+    | s4 = Slice64.get [%#ssearch'20] <Float64.t> {grid} {_67} (fun (r: Float64.t) -> [ &_66 <- r ] s5)
+    | s5 = [ &_65 <- Float64.lt _66 e ] s6
+    | s6 = any [ br0 -> {_65 = false} (! bb31) | br1 -> {_65} (! bb30) ] ]
+  | bb30 = s0 [ s0 = [ &hi <- last ] s1 | s1 = bb39 ]
+  | bb31 = s0
+    [ s0 = [ &_72 <- UInt64.lt hi last ] s1 | s1 = any [ br0 -> {_72 = false} (! bb39) | br1 -> {_72} (! bb32) ] ]
+  | bb32 = s0
+    [ s0 = [ &_77 <- hi ] s1
+    | s1 = [ &_78 <- Slice64.length grid ] s2
+    | s2 = [ &_79 <- UInt64.lt _77 _78 ] s3
+    | s3 = {[@expl:index in bounds] [%#ssearch'21] _79} s4
+    | s4 = Slice64.get [%#ssearch'21] <Float64.t> {grid} {_77} (fun (r: Float64.t) -> [ &_76 <- r ] s5)
+    | s5 = [ &_75 <- Float64.le _76 e ] s6
+    | s6 = any [ br0 -> {_75 = false} (! bb39) | br1 -> {_75} (! bb34) ] ]
+  | bb34 = s0
+    [ s0 = UInt64.add [%#ssearch'23] {hi} {[%#ssearch'22] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &hi <- _x ] s1)
+    | s1 = bb39 ]
+  | bb39 = s0
+    [ s0 = [ &_82 <- UInt64.ge lo hi ] s1 | s1 = any [ br0 -> {_82 = false} (! bb48) | br1 -> {_82} (! bb40) ] ]
+  | bb40 = s0 [ s0 = [ &_85 <- lo = last ] s1 | s1 = any [ br0 -> {_85 = false} (! bb45) | br1 -> {_85} (! bb41) ] ]
+  | bb41 = s0 [ s0 = [ &_88 <- hi = last ] s1 | s1 = any [ br0 -> {_88 = false} (! bb45) | br1 -> {_88} (! bb42) ] ]
+  | bb42 = s0
+    [ s0 = UInt64.sub [%#ssearch'25] {last} {[%#ssearch'24] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &lo <- _x ] s1)
+    | s1 = bb48 ]
+  | bb45 = s0 [ s0 = [ &lo <- [%#ssearch'26] (0: UInt64.t) ] s1 | s1 = [ &hi <- last ] s2 | s2 = bb48 ]
+  | bb48 = s0 [ s0 = UInt64.sub [%#ssearch'27] {hi} {lo} (fun (_x: UInt64.t) -> [ &size <- _x ] s1) | s1 = bb49 ]
+  | bb49 = bb49invariant
+    [ bb49 = {[@expl:loop variant] well_founded_relation_Int variant_old_bb49 ([%#ssearch'28] UInt64.t'int size)}
+      bb49invariant
+    | bb49invariant = {[@expl:loop invariant #0] [%#ssearch'31] ge_log_Int (UInt64.t'int size) 1}
+      {[@expl:loop invariant #1] [%#ssearch'30] UInt64.t'int lo + UInt64.t'int size <= UInt64.t'int last}
+      (! [ &variant_old_bb49 <- [%#ssearch'28] UInt64.t'int size ] s0)
+      [ s0 = [ &_107 <- UInt64.gt size ([%#ssearch'29] (1: UInt64.t)) ] s1
+      | s1 = any [ br0 -> {_107 = false} (! bb57) | br1 -> {_107} (! bb51) ] ]
+      [ bb51 = s0
+        [ s0 = [ &_111 <- ([%#ssearch'32] (2: UInt64.t)) = ([%#ssearch'33] (0: UInt64.t)) ] s1
+        | s1 = {[@expl:division by zero] [%#ssearch'33] not _111} s2
+        | s2 = UInt64.div [%#ssearch'33] {size} {[%#ssearch'32] (2: UInt64.t)}
+            (fun (_x: UInt64.t) -> [ &half <- _x ] s3)
+        | s3 = UInt64.add [%#ssearch'34] {lo} {half} (fun (_x: UInt64.t) -> [ &mid <- _x ] s4)
+        | s4 = [ &_118 <- mid ] s5
+        | s5 = [ &_119 <- Slice64.length grid ] s6
+        | s6 = [ &_120 <- UInt64.lt _118 _119 ] s7
+        | s7 = {[@expl:index in bounds] [%#ssearch'35] _120} s8
+        | s8 = Slice64.get [%#ssearch'35] <Float64.t> {grid} {_118} (fun (r: Float64.t) -> [ &_117 <- r ] s9)
+        | s9 = [ &_116 <- Float64.le _117 e ] s10
+        | s10 = any [ br0 -> {_116 = false} (! bb56) | br1 -> {_116} (! bb54) ] ]
+      | bb54 = s0 [ s0 = [ &lo <- mid ] s1 | s1 = bb56 ]
+      | bb56 = s0
+        [ s0 = UInt64.sub [%#ssearch'36] {size} {half} (fun (_x: UInt64.t) -> [ &size <- _x ] s1) | s1 = bb49 ] ] ]
+  | bb57 = s0
+    [ s0 = UInt64.add [%#ssearch'38] {lo} {[%#ssearch'37] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_127 <- _x ] s1)
+    | s1 = [ &_125 <- { f0 = lo; f1 = _127 } ] s2
+    | s2 = [ &_ret <- Some _125 ] s3
+    | s3 = return {_ret} ] ]
+  [ & _ret: t_Option_tup2_usize_usize = Any.any_l ()
+  | & vgrid: t_ValidatedGrid = vgrid
+  | & offsets: Slice64.slice UInt32.t = offsets
+  | & ln_e_min: Float64.t = ln_e_min
+  | & inv_dln: Float64.t = inv_dln
+  | & n_bins: UInt32.t = n_bins
+  | & e: Float64.t = e
+  | & grid: Slice64.slice Float64.t = Any.any_l ()
+  | & last: UInt64.t = Any.any_l ()
+  | & _12: UInt64.t = Any.any_l ()
+  | & _15: bool = Any.any_l ()
+  | & n_bins_usize: UInt64.t = Any.any_l ()
+  | & _21: bool = Any.any_l ()
+  | & _22: UInt64.t = Any.any_l ()
+  | & max_bin: UInt64.t = Any.any_l ()
+  | & raw_bin: UInt64.t = Any.any_l ()
+  | & bin: UInt64.t = Any.any_l ()
+  | & _33: bool = Any.any_l ()
+  | & lo: UInt64.t = Any.any_l ()
+  | & _37: UInt32.t = Any.any_l ()
+  | & _38: UInt64.t = Any.any_l ()
+  | & _39: UInt64.t = Any.any_l ()
+  | & _40: bool = Any.any_l ()
+  | & raw_hi: UInt64.t = Any.any_l ()
+  | & _42: UInt32.t = Any.any_l ()
+  | & _43: UInt64.t = Any.any_l ()
+  | & _45: UInt64.t = Any.any_l ()
+  | & _46: bool = Any.any_l ()
+  | & hi: UInt64.t = Any.any_l ()
+  | & _48: UInt64.t = Any.any_l ()
+  | & _52: bool = Any.any_l ()
+  | & _55: bool = Any.any_l ()
+  | & _56: Float64.t = Any.any_l ()
+  | & _57: UInt64.t = Any.any_l ()
+  | & _58: UInt64.t = Any.any_l ()
+  | & _59: bool = Any.any_l ()
+  | & _62: bool = Any.any_l ()
+  | & _65: bool = Any.any_l ()
+  | & _66: Float64.t = Any.any_l ()
+  | & _67: UInt64.t = Any.any_l ()
+  | & _68: UInt64.t = Any.any_l ()
+  | & _69: bool = Any.any_l ()
+  | & _72: bool = Any.any_l ()
+  | & _75: bool = Any.any_l ()
+  | & _76: Float64.t = Any.any_l ()
+  | & _77: UInt64.t = Any.any_l ()
+  | & _78: UInt64.t = Any.any_l ()
+  | & _79: bool = Any.any_l ()
+  | & _82: bool = Any.any_l ()
+  | & _85: bool = Any.any_l ()
+  | & _88: bool = Any.any_l ()
+  | & size: UInt64.t = Any.any_l ()
+  | & _107: bool = Any.any_l ()
+  | & half: UInt64.t = Any.any_l ()
+  | & _111: bool = Any.any_l ()
+  | & mid: UInt64.t = Any.any_l ()
+  | & _116: bool = Any.any_l ()
+  | & _117: Float64.t = Any.any_l ()
+  | & _118: UInt64.t = Any.any_l ()
+  | & _119: UInt64.t = Any.any_l ()
+  | & _120: bool = Any.any_l ()
+  | & _125: tup2_usize_usize = Any.any_l ()
+  | & _127: UInt64.t = Any.any_l ()
+  | & variant_old_bb49: int = Any.any_l () ])
+  [ return (result: t_Option_tup2_usize_usize) ->
+  {[@stop_split] [@expl:bracket_hashed_indices ensures] [%#ssearch'40] match result with
+      | Some {f0 = lo; f1 = hi} -> UInt64.t'int hi = UInt64.t'int lo + 1
+      /\ UInt64.t'int hi < Seq.length (view_ValidatedGrid vgrid)
+      | None -> true
+      end}
+    (! return {result}) ]

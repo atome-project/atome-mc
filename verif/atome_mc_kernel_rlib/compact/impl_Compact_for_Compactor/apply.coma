@@ -1,109 +1,132 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 107 4 111 32 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 173 4 177 32 *)
 
 (* <compact::Compactor as compact::Compact> *)
 
-let%span scompact = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 112 23 113 18
-let%span scompact'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 114 25 114 26
-let%span scompact'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 112 23 114 27
-let%span scompact'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 112 23 115 80
-let%span scompact'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 112 23 115 81
-let%span scompact'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 116 11 116 29
-let%span scompact'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 119 16 119 34
-let%span scompact'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 118 46 118 48
-let%span scompact'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 123 11 123 31
-let%span scompact'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 123 11 123 40
-let%span scompact'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 123 49 123 50
-let%span scompact'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 123 11 123 51
-let%span scompact'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 125 16 125 55
-let%span scompact'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 125 16 125 62
-let%span scompact'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 129 25 129 35
-let%span scompact'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 130 27 130 32
-let%span scompact'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 131 24 131 42
-let%span scompact'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 131 58 131 59
-let%span scompact'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 131 24 131 60
-let%span scompact'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 131 21 131 22
-let%span scompact'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 131 21 131 60
-let%span scompact'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 132 47 132 48
-let%span scompact'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 132 39 132 48
-let%span scompact'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 132 38 132 49
-let%span scompact'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 133 24 133 53
-let%span scompact'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 133 24 135 14
-let%span scompact'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 133 24 135 15
-let%span scompact'26 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 136 23 136 24
-let%span scompact'27 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 141 24 141 25
-let%span scompact'28 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 142 28 142 42
-let%span scompact'29 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 142 28 144 18
-let%span scompact'30 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 142 28 144 19
-let%span scompact'31 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 145 28 145 41
-let%span scompact'32 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 145 16 145 42
-let%span scompact'33 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 138 20 138 69
-let%span scompact'34 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 138 20 138 76
-let%span scompact'35 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 151 33 151 35
-let%span scompact'36 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 155 37 155 49
-let%span scompact'37 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 155 23 155 50
-let%span scompact'38 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 110 8 110 11
-let%span scompact'39 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 111 9 111 32
-let%span scompact'40 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 115 47 115 71
-let%span scompact'41 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 115 47 115 78
-let%span scompact'42 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 115 24 115 26
-let%span scompact'43 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 134 36 134 65
-let%span scompact'44 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 134 36 134 72
-let%span scompact'45 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 133 65 133 67
-let%span scompact'46 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 143 40 143 66
-let%span scompact'47 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 143 40 143 73
-let%span scompact'48 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 142 54 142 56
+let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 428 20 429 89
+let%span snum'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 432 26 432 26
+let%span snum'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 40 26 40 26
+let%span snum'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 48 26 48 26
+let%span snum'3 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 447 20 448 51
+let%span snum'4 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 451 26 451 83
+let%span snum'5 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 452 26 452 83
+let%span snum'6 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 447 20 448 51
+let%span snum'7 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 451 26 451 83
+let%span snum'8 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 452 26 452 83
+let%span snum'9 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 428 20 429 89
+let%span snum'10 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 432 26 432 26
+let%span snum'11 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 835 16 835 35
+let%span snum'12 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 66 28 66 33
+let%span snum'13 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 66 28 66 33
+let%span smem = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/mem.rs" 161 10 161 21
+let%span sarray = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/array.rs" 11 20 11 51
+let%span scompact = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 178 23 179 18
+let%span scompact'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 180 25 180 26
+let%span scompact'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 178 23 180 27
+let%span scompact'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 178 23 181 80
+let%span scompact'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 178 23 181 81
+let%span scompact'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 182 11 182 29
+let%span scompact'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 183 43 183 72
+let%span scompact'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 183 43 183 79
+let%span scompact'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 185 11 185 31
+let%span scompact'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 185 11 185 40
+let%span scompact'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 185 49 185 50
+let%span scompact'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 185 11 185 51
+let%span scompact'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 187 16 187 55
+let%span scompact'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 187 16 187 62
+let%span scompact'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 193 20 193 43
+let%span scompact'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 194 55 194 56
+let%span scompact'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 194 49 194 57
+let%span scompact'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 194 65 194 66
+let%span scompact'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 194 59 194 67
+let%span scompact'18 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 194 29 194 69
+let%span scompact'19 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 194 17 194 70
+let%span scompact'20 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 195 55 195 56
+let%span scompact'21 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 195 49 195 57
+let%span scompact'22 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 195 65 195 66
+let%span scompact'23 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 195 59 195 67
+let%span scompact'24 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 195 29 195 69
+let%span scompact'25 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 195 17 195 70
+let%span scompact'26 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 196 41 196 47
+let%span scompact'27 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 196 23 196 48
+let%span scompact'28 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 196 23 196 67
+let%span scompact'29 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 197 36 197 45
+let%span scompact'30 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 197 23 197 46
+let%span scompact'31 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 198 25 198 53
+let%span scompact'32 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 199 27 199 32
+let%span scompact'33 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 200 24 200 31
+let%span scompact'34 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 208 18 208 37
+let%span scompact'35 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 209 22 209 31
+let%span scompact'36 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 205 20 205 20
+let%span scompact'37 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 204 20 204 55
+let%span scompact'38 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 203 20 203 39
+let%span scompact'39 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 202 20 202 46
+let%span scompact'40 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 201 20 201 40
+let%span scompact'41 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 210 47 210 48
+let%span scompact'42 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 210 39 210 48
+let%span scompact'43 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 210 38 210 49
+let%span scompact'44 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 211 24 211 53
+let%span scompact'45 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 211 24 213 14
+let%span scompact'46 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 211 24 213 15
+let%span scompact'47 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 214 23 214 24
+let%span scompact'48 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 219 24 219 25
+let%span scompact'49 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 220 28 220 38
+let%span scompact'50 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 220 28 220 46
+let%span scompact'51 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 220 16 220 47
+let%span scompact'52 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 223 21 223 22
+let%span scompact'53 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 223 12 223 22
+let%span scompact'54 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 216 20 216 69
+let%span scompact'55 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 216 20 216 76
+let%span scompact'56 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 227 16 227 61
+let%span scompact'57 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 227 16 227 68
+let%span scompact'58 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 176 8 176 11
+let%span scompact'59 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 177 9 177 32
+let%span scompact'60 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 162 14 172 5
+let%span scompact'61 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 181 47 181 71
+let%span scompact'62 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 181 47 181 78
+let%span scompact'63 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 181 24 181 26
+let%span scompact'64 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 212 36 212 65
+let%span scompact'65 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 212 36 212 72
+let%span scompact'66 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 211 65 211 67
+let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
 let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
 let%span sinvariant'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 98 20 98 44
 let%span svec = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 115 18 115 40
 let%span svec'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 208 18 208 34
-let%span svec'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 105 18 105 36
-let%span svec'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 201 19 201 38
-let%span svec'3 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 202 18 202 46
-let%span svec'4 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 119 18 119 43
-let%span svec'5 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 18 14 18 41
+let%span svec'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 109 18 109 36
+let%span svec'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 18 14 18 41
+let%span svec'3 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 201 19 201 38
+let%span svec'4 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 202 18 202 46
+let%span svec'5 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 119 18 119 43
 let%span svec'6 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 89 20 89 30
 let%span svec'7 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 74 20 74 20
 let%span svec'8 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 44 20 44 29
-let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 428 20 429 89
-let%span snum'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 432 26 432 26
-let%span snum'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 447 20 448 51
-let%span snum'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 451 26 451 83
-let%span snum'3 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 452 26 452 83
-let%span snum'4 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 428 20 429 89
-let%span snum'5 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 432 26 432 26
-let%span snum'6 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 66 28 66 33
-let%span snum'7 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 66 28 66 33
 let%span sslice = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 335 18 335 22
 let%span sslice'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 514 18 514 56
 let%span sslice'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 515 18 515 18
-let%span sslice'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 349 18 349 96
-let%span sslice'3 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 350 18 350 55
-let%span sslice'4 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 67 20 67 29
-let%span sslice'5 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 155 20 155 37
-let%span sslice'6 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 160 20 160 37
-let%span sslice'7 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 20 20 20 30
+let%span sslice'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 67 20 67 29
+let%span sslice'3 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 155 20 155 37
+let%span sslice'4 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 160 20 160 37
+let%span sslice'5 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 20 20 20 30
+let%span sconvert = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 100 19 100 61
+let%span sconvert'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 101 18 101 69
+let%span sconvert'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 282 26 282 51
+let%span sconvert'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 94 28 94 32
+let%span sconvert'3 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 242 18 242 31
 let%span soption = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 257 19 257 23
 let%span soption'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 258 18 261 9
 let%span soption'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 512 18 515 9
 let%span soption'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 15 8 18 9
 let%span sops = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 720 18 723 9
 let%span sops'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 733 18 736 9
-let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
-let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
-let%span sconvert = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 100 19 100 61
-let%span sconvert'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 101 18 101 69
-let%span sconvert'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 94 28 94 32
-let%span sconvert'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 242 18 242 31
 let%span scmp = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/cmp.rs" 25 26 25 75
-let%span siter = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/iter.rs" 271 28 271 32
-let%span siter'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/iter.rs" 120 26 123 17
+let%span scmp'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/cmp.rs" 84 26 84 66
+let%span scmp'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/cmp.rs" 85 26 85 63
+let%span scmp'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/cmp.rs" 86 26 86 55
+let%span scmp'3 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/cmp.rs" 87 26 87 80
+let%span scmp'4 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/cmp.rs" 88 26 88 76
 let%span smodel = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/model.rs" 99 8 99 28
-let%span srange = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/iter/range.rs" 11 12 11 77
-let%span srange'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/iter/range.rs" 18 12 22 70
-let%span srange'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/iter/range.rs" 27 14 27 47
-let%span srange'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/iter/range.rs" 31 15 31 32
-let%span srange'3 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/iter/range.rs" 32 15 32 32
-let%span srange'4 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/iter/range.rs" 33 14 33 42
 let%span sseq = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/seq.rs" 693 20 693 20
 
 use creusot.slice.Slice64
@@ -112,8 +135,9 @@ use seq.Seq
 use creusot.prelude.Char
 use creusot.prelude.Any
 use creusot.int.UInt32
-use creusot.prelude.MutBorrow
 use creusot.int.UInt8
+use creusot.int.UInt16
+use creusot.prelude.MutBorrow
 use int.Int
 
 type t_T
@@ -137,7 +161,7 @@ predicate inv_Seq_T [@inline:trivial] (_1: Seq.seq t_T) = invariant_Seq_T _1
 
 meta "rewrite_def" predicate inv_Seq_T
 
-predicate invariant_slice_T (self: Slice64.slice t_T) = [%#sslice'7] inv_Seq_T (Slice64.view self)
+predicate invariant_slice_T (self: Slice64.slice t_T) = [%#sslice'5] inv_Seq_T (Slice64.view self)
 
 predicate inv_slice_T [@inline:trivial] (_1: Slice64.slice t_T) = invariant_slice_T _1
 
@@ -192,11 +216,11 @@ function view_str (self: string) : Seq.seq Char.t
 let from_String (s: string) (return (x: t_String)) = any
   [ return (result: t_String) ->
   {[@stop_split] [@expl:from_String ensures] ([@stop_split] [@expl:from result type invariant] inv_String result)
-    /\ ([@stop_split] [@expl:from ensures] [%#sconvert'2] view_String result = view_str s)}
+    /\ ([@stop_split] [@expl:from ensures] [%#sconvert'3] view_String result = view_str s)}
     (! return {result}) ]
 
 predicate postcondition_from (self: ()) (args: string) (result: t_String) =
-  let s = args in inv_String result /\ ([%#sconvert'2] view_String result = view_str s)
+  let s = args in inv_String result /\ ([%#sconvert'3] view_String result = view_str s)
 
 meta "rewrite_def" predicate postcondition_from
 
@@ -230,16 +254,16 @@ axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _
       | Estimator f0 -> inv_String f0
       end
 
-let closure0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 115 24 115 26] [@coma:extspec]
+let closure0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 181 24 181 26] [@coma:extspec]
   (self: ()) (return (x: t_McError)) = bb0
   [ bb0 = s0
-    [ s0 = [ &_4 <- [%#scompact'40] "source length overflow" ] s1
-    | s1 = into_ref_str [%#scompact'41] {_4} (fun (_x: t_String) -> [ &_2 <- _x ] s2)
+    [ s0 = [ &_4 <- [%#scompact'61] "source length overflow" ] s1
+    | s1 = into_ref_str [%#scompact'62] {_4} (fun (_x: t_String) -> [ &_2 <- _x ] s2)
     | s2 = [ &_ret <- Compaction _2 ] s3
     | s3 = return {_ret} ] ]
   [ & _ret: t_McError = Any.any_l () | & _2: t_String = Any.any_l () | & _4: string = Any.any_l () ]
   [ return (result: t_McError) ->
-  {[@stop_split] [@expl:closure result type invariant] [%#scompact'42] inv_McError result}
+  {[@stop_split] [@expl:closure result type invariant] [%#scompact'63] inv_McError result}
     return {result} ]
 
 meta "rewrite_def" predicate closure0'pre
@@ -248,7 +272,7 @@ meta "rewrite_def" predicate closure0'post'return
 
 type t_Result_usize_McError = Ok UInt64.t | Err t_McError
 
-predicate precondition_closure0 (self: ()) (args: ()) = [%#scompact'42] closure0'pre self
+predicate precondition_closure0 (self: ()) (args: ()) = [%#scompact'63] closure0'pre self
 
 meta "rewrite_def" predicate precondition_closure0
 
@@ -262,7 +286,7 @@ axiom inv_axiom'0 [@rewrite]:
       end
 
 predicate postcondition_once_closure0 (self: ()) (args: ()) (result: t_McError) =
-  [%#scompact'42] closure0'post'return self result
+  [%#scompact'63] closure0'post'return self result
 
 meta "rewrite_def" predicate postcondition_once_closure0
 
@@ -333,7 +357,7 @@ type t_Result_Vec_T_Global_McError = Ok'1 t_Vec_T_Global | Err'1 t_McError
 function view_Vec_T_Global (self: t_Vec_T_Global) : Seq.seq t_T
 
 axiom view_Vec_T_Global_spec:
-  forall self: t_Vec_T_Global [view_Vec_T_Global self]. [%#svec'5] Seq.length (view_Vec_T_Global self)
+  forall self: t_Vec_T_Global [view_Vec_T_Global self]. [%#svec'2] Seq.length (view_Vec_T_Global self)
     <= UInt64.t'int const_MAX
 
 predicate invariant_Vec_T_Global (self: t_Vec_T_Global) = [%#svec'6] inv_Seq_T (view_Vec_T_Global self)
@@ -356,7 +380,7 @@ type tup2_Result_Vec_T_Global_McError_Result_never_McError = {
   f1: t_Result_never_McError }
 
 predicate postcondition_from'0 (self: ()) (args: t_McError) (result: t_McError) =
-  let t = args in inv_McError result /\ ([%#sconvert'1] result = t)
+  let t = args in inv_McError result /\ ([%#sconvert'2] result = t)
 
 meta "rewrite_def" predicate postcondition_from'0
 
@@ -364,7 +388,7 @@ let from_McError (t: t_McError) (return (x: t_McError)) = {[@stop_split] [@expl:
   any
   [ return (result: t_McError) ->
   {[@stop_split] [@expl:from_McError ensures] ([@stop_split] [@expl:from result type invariant] inv_McError result)
-    /\ ([@stop_split] [@expl:from ensures] [%#sconvert'1] result = t)}
+    /\ ([@stop_split] [@expl:from ensures] [%#sconvert'2] result = t)}
     (! return {result}) ]
 
 let from_residual_Result_Vec_T_Global_McError (residual: t_Result_never_McError)
@@ -427,15 +451,13 @@ type t_CompactionPlan = { offsets: t_Vec_u32_Global; kept: UInt32.t }
 function view_Vec_u32_Global (self: t_Vec_u32_Global) : Seq.seq UInt32.t
 
 axiom view_Vec_u32_Global_spec:
-  forall self: t_Vec_u32_Global [view_Vec_u32_Global self]. [%#svec'5] Seq.length (view_Vec_u32_Global self)
+  forall self: t_Vec_u32_Global [view_Vec_u32_Global self]. [%#svec'2] Seq.length (view_Vec_u32_Global self)
     <= UInt64.t'int const_MAX
 
 let len_u32 (self: t_Vec_u32_Global) (return (x: UInt64.t)) = any
   [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#svec] UInt64.t'int result
     = Seq.length (view_Vec_u32_Global self)}
     (! return {result}) ]
-
-type tup2_ref_usize_ref_usize = { f0'0: UInt64.t; f1'0: UInt64.t }
 
 let deref_Vec_u32_Global (self: t_Vec_u32_Global) (return (x: Slice64.slice UInt32.t)) = any
   [ return (result: Slice64.slice UInt32.t) -> {[@stop_split] [@expl:deref ensures] [%#svec'0] Slice64.view result
@@ -445,7 +467,7 @@ let deref_Vec_u32_Global (self: t_Vec_u32_Global) (return (x: Slice64.slice UInt
 type t_Option_ref_u32 = None'0 | Some'0 UInt32.t
 
 function index_slice_u32 [@inline:trivial] (self: Slice64.slice UInt32.t) (ix: int) : UInt32.t =
-  [%#sslice'4] Seq.get (Slice64.view self) ix
+  [%#sslice'2] Seq.get (Slice64.view self) ix
 
 meta "rewrite_def" function index_slice_u32
 
@@ -468,7 +490,7 @@ let copied_u32 (self: t_Option_ref_u32) (return (x: t_Option_u32)) = any
 
 type t_Option_Int = None'2 | Some'2 int
 
-function deep_model_u32 [@inline:trivial] (self: UInt32.t) : int = [%#snum'7] UInt32.t'int self
+function deep_model_u32 [@inline:trivial] (self: UInt32.t) : int = [%#snum'13] UInt32.t'int self
 
 meta "rewrite_def" function deep_model_u32
 
@@ -489,95 +511,133 @@ let ne_Option_u32 (self: t_Option_u32) (other: t_Option_u32) (return (x: bool)) 
     = (deep_model_ref_Option_u32 self <> deep_model_ref_Option_u32 other)}
     (! return {result}) ]
 
-let new_T (return (x: t_Vec_T_Global)) = any
-  [ return (result: t_Vec_T_Global) ->
-  {[@stop_split] [@expl:new_T ensures] ([@stop_split] [@expl:new result type invariant] inv_Vec_T_Global result)
-    /\ ([@stop_split] [@expl:new ensures] [%#svec'1] Seq.length (view_Vec_T_Global result) = 0)}
+predicate inv_Seq_u8 [@inline:trivial] (_1: Seq.seq UInt8.t) = true
+
+meta "rewrite_def" predicate inv_Seq_u8
+
+predicate invariant_array_u8_4 (self: Slice64.array UInt8.t) =
+  [%#sarray] inv_Seq_u8 (Slice64.view self) /\ Seq.length (Slice64.view self) = UInt64.t'int (4: UInt64.t)
+
+predicate inv_array_u8_4 [@inline:trivial] (_1: Slice64.array UInt8.t) = invariant_array_u8_4 _1
+
+meta "rewrite_def" predicate inv_array_u8_4
+
+constant size_of_u32: int = 4
+
+meta "rewrite_def" constant size_of_u32
+
+axiom size_of_u32_spec: [%#smem] 0 <= size_of_u32
+
+let to_le_bytes (self: UInt32.t) (return (x: Slice64.array UInt8.t)) = any
+  [ return (result: Slice64.array UInt8.t) ->
+  {[@stop_split] [@expl:to_le_bytes ensures] ([@stop_split] [@expl:to_le_bytes result type invariant] inv_array_u8_4 result)
+    /\ ([@stop_split] [@expl:to_le_bytes ensures] [%#snum'1] forall i: UInt32.t. UInt32.t'int i < size_of_u32
+      -> Seq.get (Slice64.view result) (UInt32.t'int i)
+      = UInt8.of_int (UInt32.t'int (UInt32.shr self (UInt32.mul (8: UInt32.t) i))))}
+    (! return {result}) ]
+
+predicate invariant_array_u8_2 (self: Slice64.array UInt8.t) =
+  [%#sarray] inv_Seq_u8 (Slice64.view self) /\ Seq.length (Slice64.view self) = UInt64.t'int (2: UInt64.t)
+
+predicate inv_array_u8_2 [@inline:trivial] (_1: Slice64.array UInt8.t) = invariant_array_u8_2 _1
+
+meta "rewrite_def" predicate inv_array_u8_2
+
+constant size_of_u16: int = 2
+
+meta "rewrite_def" constant size_of_u16
+
+axiom size_of_u16_spec: [%#smem] 0 <= size_of_u16
+
+function shr_u16 [@inline:trivial] (self: UInt16.t) (rhs: UInt32.t) : UInt16.t =
+  [%#snum'11] UInt16.shr self (UInt16.of_int (UInt32.t'int rhs))
+
+meta "rewrite_def" function shr_u16
+
+let from_le_bytes (bytes: Slice64.array UInt8.t) (return (x: UInt16.t)) =
+{[@stop_split] [@expl:from_le_bytes 'bytes' type invariant] inv_array_u8_2 bytes}
+  any
+  [ return (result: UInt16.t) ->
+  {[@stop_split] [@expl:from_le_bytes ensures] [%#snum'2] forall i: UInt32.t. UInt32.t'int i < size_of_u16
+      -> Seq.get (Slice64.view bytes) (UInt32.t'int i)
+      = UInt8.of_int (UInt16.t'int (shr_u16 result (UInt32.mul (8: UInt32.t) i)))}
+    (! return {result}) ]
+
+let from_usize (small: UInt16.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:from ensures] [%#sconvert'1] result
+    = UInt64.of_int (UInt16.t'int small)}
     (! return {result}) ]
 
 predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other <= self
 
 meta "rewrite_def" predicate ge_log_Int
 
-let saturating_sub (self: UInt64.t) (rhs: UInt64.t) (return (x: UInt64.t)) = any
+let saturating_mul (self: UInt64.t) (rhs: UInt64.t) (return (x: UInt64.t)) = any
   [ return (result: UInt64.t) ->
-  {[@stop_split] [@expl:saturating_sub ensures] ([@stop_split] [@expl:saturating_sub ensures #0] [%#snum'1] ge_log_Int (UInt64.t'int self
-          - UInt64.t'int rhs) (UInt64.t'int const_MIN)
-        /\ UInt64.t'int self - UInt64.t'int rhs <= UInt64.t'int const_MAX
-      -> UInt64.t'int result = UInt64.t'int self - UInt64.t'int rhs)
-    /\ ([@stop_split] [@expl:saturating_sub ensures #1] [%#snum'2] UInt64.t'int self - UInt64.t'int rhs
+  {[@stop_split] [@expl:saturating_mul ensures] ([@stop_split] [@expl:saturating_mul ensures #0] [%#snum'3] ge_log_Int (UInt64.t'int self
+          * UInt64.t'int rhs) (UInt64.t'int const_MIN)
+        /\ UInt64.t'int self * UInt64.t'int rhs <= UInt64.t'int const_MAX
+      -> UInt64.t'int result = UInt64.t'int self * UInt64.t'int rhs)
+    /\ ([@stop_split] [@expl:saturating_mul ensures #1] [%#snum'4] UInt64.t'int self * UInt64.t'int rhs
         < UInt64.t'int const_MIN -> UInt64.t'int result = UInt64.t'int const_MIN)
-    /\ ([@stop_split] [@expl:saturating_sub ensures #2] [%#snum'3] gt_log_Int (UInt64.t'int self
-      - UInt64.t'int rhs) (UInt64.t'int const_MAX) -> UInt64.t'int result = UInt64.t'int const_MAX)}
+    /\ ([@stop_split] [@expl:saturating_mul ensures #2] [%#snum'5] gt_log_Int (UInt64.t'int self
+      * UInt64.t'int rhs) (UInt64.t'int const_MAX) -> UInt64.t'int result = UInt64.t'int const_MAX)}
     (! return {result}) ]
 
-type t_Range_usize = { start: UInt64.t; end': UInt64.t }
-
-let into_iter_Range_usize (self: t_Range_usize) (return (x: t_Range_usize)) = any
-  [ return (result: t_Range_usize) -> {[@stop_split] [@expl:into_iter ensures] [%#siter] result = self}
+let saturating_add (self: UInt64.t) (rhs: UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) ->
+  {[@stop_split] [@expl:saturating_add ensures] ([@stop_split] [@expl:saturating_add ensures #0] [%#snum'6] ge_log_Int (UInt64.t'int self
+          + UInt64.t'int rhs) (UInt64.t'int const_MIN)
+        /\ UInt64.t'int self + UInt64.t'int rhs <= UInt64.t'int const_MAX
+      -> UInt64.t'int result = UInt64.t'int self + UInt64.t'int rhs)
+    /\ ([@stop_split] [@expl:saturating_add ensures #1] [%#snum'7] UInt64.t'int self + UInt64.t'int rhs
+        < UInt64.t'int const_MIN -> UInt64.t'int result = UInt64.t'int const_MIN)
+    /\ ([@stop_split] [@expl:saturating_add ensures #2] [%#snum'8] gt_log_Int (UInt64.t'int self
+      + UInt64.t'int rhs) (UInt64.t'int const_MAX) -> UInt64.t'int result = UInt64.t'int const_MAX)}
     (! return {result}) ]
 
-function deep_model_usize [@inline:trivial] (self: UInt64.t) : int = [%#snum'6] UInt64.t'int self
+function deep_model_usize [@inline:trivial] (self: UInt64.t) : int = [%#snum'12] UInt64.t'int self
 
 meta "rewrite_def" function deep_model_usize
 
-predicate produces_Range_usize (self: t_Range_usize) (visited: Seq.seq UInt64.t) (o: t_Range_usize) =
-  [%#srange'0] self.end' = o.end'
-  /\ deep_model_usize self.start <= deep_model_usize o.start
-  /\ (gt_log_Int (Seq.length visited) 0 -> deep_model_usize o.start <= deep_model_usize o.end')
-  /\ Seq.length visited = deep_model_usize o.start - deep_model_usize self.start
-  /\ (forall i: int. 0 <= i /\ i < Seq.length visited
-    -> deep_model_usize (Seq.get visited i) = deep_model_usize self.start + i)
-
-function produces_trans_Range_usize (a: t_Range_usize) (ab: Seq.seq UInt64.t) (b: t_Range_usize) (bc: Seq.seq UInt64.t) (c: t_Range_usize) : ()
-
-axiom produces_trans_Range_usize_spec:
-  forall a: t_Range_usize, ab: Seq.seq UInt64.t, b: t_Range_usize, bc: Seq.seq UInt64.t, c: t_Range_usize. ([%#srange'2] produces_Range_usize a ab b)
-    -> ([%#srange'3] produces_Range_usize b bc c) -> ([%#srange'4] produces_Range_usize a (Seq.(++) ab bc) c)
-
-function produces_refl_Range_usize (self: t_Range_usize) : ()
-
-axiom produces_refl_Range_usize_spec:
-  forall self: t_Range_usize. [%#srange'1] produces_Range_usize self (Seq.empty: Seq.seq UInt64.t) self
-
-predicate resolve_refmut_Range_usize [@inline:trivial] (_1: MutBorrow.t t_Range_usize) = _1.final = _1.current
-
-meta "rewrite_def" predicate resolve_refmut_Range_usize
-
-predicate completed_Range_usize (self: MutBorrow.t t_Range_usize) =
-  [%#srange] resolve_refmut_Range_usize self
-  /\ ge_log_Int (deep_model_usize self.current.start) (deep_model_usize self.current.end')
-
-let next_Range_usize (self: MutBorrow.t t_Range_usize) (return (x: t_Option_usize)) = any
-  [ return (result: t_Option_usize) -> {[@stop_split] [@expl:next ensures] [%#siter'0] match result with
-      | None -> completed_Range_usize self
-      | Some v -> produces_Range_usize self.current (Seq.singleton v) self.final
-      end}
+let min_usize (self: UInt64.t) (other: UInt64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) ->
+  {[@stop_split] [@expl:min_usize ensures] ([@stop_split] [@expl:min ensures #0] [%#scmp'0] deep_model_usize result
+      <= deep_model_usize self)
+    /\ ([@stop_split] [@expl:min ensures #1] [%#scmp'1] deep_model_usize result <= deep_model_usize other)
+    /\ ([@stop_split] [@expl:min ensures #2] [%#scmp'2] result = self \/ result = other)
+    /\ ([@stop_split] [@expl:min ensures #3] [%#scmp'3] deep_model_usize self <= deep_model_usize other
+      -> result = self)
+    /\ ([@stop_split] [@expl:min ensures #4] [%#scmp'4] deep_model_usize other < deep_model_usize self
+    -> result = other)}
     (! return {result}) ]
 
-let elim_Some (_x: t_Option_usize) (return (f0'1: UInt64.t)) = any
-  [ _k (f0'1: UInt64.t) -> {Some f0'1 = _x} (! return {f0'1})
-  | _chk -> (! {[@expl:elim Some] match _x with
-      | Some _ -> true
-      | _ -> false
-      end}
-    any) ]
+let with_capacity_T (capacity: UInt64.t) (return (x: t_Vec_T_Global)) = any
+  [ return (result: t_Vec_T_Global) ->
+  {[@stop_split] [@expl:with_capacity_T ensures] ([@stop_split] [@expl:with_capacity result type invariant] inv_Vec_T_Global result)
+    /\ ([@stop_split] [@expl:with_capacity ensures] [%#svec'1] Seq.length (view_Vec_T_Global result) = 0)}
+    (! return {result}) ]
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
 
 predicate in_bounds_usize [@inline:trivial] (self: UInt64.t) (seq: Seq.seq UInt32.t) =
-  [%#sslice'5] UInt64.t'int self < Seq.length seq
+  [%#sslice'3] UInt64.t'int self < Seq.length seq
 
 meta "rewrite_def" predicate in_bounds_usize
 
 predicate has_value_usize [@inline:trivial] (self: UInt64.t) (seq: Seq.seq UInt32.t) (out: UInt32.t) =
-  [%#sslice'6] Seq.get seq (UInt64.t'int self) = out
+  [%#sslice'4] Seq.get seq (UInt64.t'int self) = out
 
 meta "rewrite_def" predicate has_value_usize
 
 let index_Vec_u32_Global (self: t_Vec_u32_Global) (index: UInt64.t) (return (x: UInt32.t)) =
-{[@stop_split] [@expl:index requires] [%#svec'2] in_bounds_usize index (view_Vec_u32_Global self)}
+{[@stop_split] [@expl:index requires] [%#svec'3] in_bounds_usize index (view_Vec_u32_Global self)}
   any
   [ return (result: UInt32.t) ->
-  {[@stop_split] [@expl:index ensures] [%#svec'3] has_value_usize index (view_Vec_u32_Global self) result}
+  {[@stop_split] [@expl:index ensures] [%#svec'4] has_value_usize index (view_Vec_u32_Global self) result}
     (! return {result}) ]
 
 constant const_MIN'0: UInt32.t = (0: UInt32.t)
@@ -586,60 +646,60 @@ constant const_MAX'0: UInt32.t = (4294967295: UInt32.t)
 
 let checked_sub (self: UInt32.t) (rhs: UInt32.t) (return (x: t_Option_u32)) = any
   [ return (result: t_Option_u32) ->
-  {[@stop_split] [@expl:checked_sub ensures] ([@stop_split] [@expl:checked_sub ensures #0] [%#snum'4] (result = None'1)
+  {[@stop_split] [@expl:checked_sub ensures] ([@stop_split] [@expl:checked_sub ensures #0] [%#snum'9] (result = None'1)
       = (UInt32.t'int self - UInt32.t'int rhs < UInt32.t'int const_MIN'0
       \/ gt_log_Int (UInt32.t'int self - UInt32.t'int rhs) (UInt32.t'int const_MAX'0)))
-    /\ ([@stop_split] [@expl:checked_sub ensures #1] [%#snum'5] forall r: UInt32.t. result = Some'1 r
+    /\ ([@stop_split] [@expl:checked_sub ensures #1] [%#snum'10] forall r: UInt32.t. result = Some'1 r
       -> UInt32.t'int r = UInt32.t'int self - UInt32.t'int rhs)}
     (! return {result}) ]
 
-let closure1 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 133 65 133 67] [@coma:extspec]
+let closure2 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 211 65 211 67] [@coma:extspec]
   (self: ()) (return (x: t_McError)) = bb0
   [ bb0 = s0
-    [ s0 = [ &_4 <- [%#scompact'43] "compaction offsets decrease" ] s1
-    | s1 = into_ref_str [%#scompact'44] {_4} (fun (_x: t_String) -> [ &_2 <- _x ] s2)
+    [ s0 = [ &_4 <- [%#scompact'64] "compaction offsets decrease" ] s1
+    | s1 = into_ref_str [%#scompact'65] {_4} (fun (_x: t_String) -> [ &_2 <- _x ] s2)
     | s2 = [ &_ret <- Compaction _2 ] s3
     | s3 = return {_ret} ] ]
   [ & _ret: t_McError = Any.any_l () | & _2: t_String = Any.any_l () | & _4: string = Any.any_l () ]
   [ return (result: t_McError) ->
-  {[@stop_split] [@expl:closure result type invariant] [%#scompact'45] inv_McError result}
+  {[@stop_split] [@expl:closure result type invariant] [%#scompact'66] inv_McError result}
     return {result} ]
 
-meta "rewrite_def" predicate closure1'pre
+meta "rewrite_def" predicate closure2'pre
 
-meta "rewrite_def" predicate closure1'post'return
+meta "rewrite_def" predicate closure2'post'return
 
 type t_Result_u32_McError = Ok'2 UInt32.t | Err'2 t_McError
 
-predicate precondition_closure1 (self: ()) (args: ()) = [%#scompact'45] closure1'pre self
+predicate precondition_closure2 (self: ()) (args: ()) = [%#scompact'66] closure2'pre self
 
-meta "rewrite_def" predicate precondition_closure1
+meta "rewrite_def" predicate precondition_closure2
 
 predicate inv_Result_u32_McError (_1: t_Result_u32_McError)
 
 axiom inv_axiom'5 [@rewrite]: forall _1: t_Result_u32_McError [inv_Result_u32_McError _1]. inv_Result_u32_McError _1
     = match _1 with
-      | Ok'2 f0'1 -> true
-      | Err'2 f0'1 -> inv_McError f0'1
+      | Ok'2 f0'0 -> true
+      | Err'2 f0'0 -> inv_McError f0'0
       end
 
-predicate postcondition_once_closure1 (self: ()) (args: ()) (result: t_McError) =
-  [%#scompact'45] closure1'post'return self result
+predicate postcondition_once_closure2 (self: ()) (args: ()) (result: t_McError) =
+  [%#scompact'66] closure2'post'return self result
 
-meta "rewrite_def" predicate postcondition_once_closure1
+meta "rewrite_def" predicate postcondition_once_closure2
 
-predicate resolve_closure1 [@inline:trivial] (_1: ()) = true
+predicate resolve_closure2 [@inline:trivial] (_1: ()) = true
 
-meta "rewrite_def" predicate resolve_closure1
+meta "rewrite_def" predicate resolve_closure2
 
 let ok_or_else_u32 (self: t_Option_u32) (err: ()) (return (x: t_Result_u32_McError)) =
-{[@stop_split] [@expl:ok_or_else requires] [%#soption] self = None'1 -> precondition_closure1 err ()}
+{[@stop_split] [@expl:ok_or_else requires] [%#soption] self = None'1 -> precondition_closure2 err ()}
   any
   [ return (result: t_Result_u32_McError) ->
   {[@stop_split] [@expl:ok_or_else_u32 ensures] ([@stop_split] [@expl:ok_or_else result type invariant] inv_Result_u32_McError result)
     /\ ([@stop_split] [@expl:ok_or_else ensures] [%#soption'0] match self with
-      | None'1 -> exists r: t_McError. result = Err'2 r /\ postcondition_once_closure1 err () r
-      | Some'1 t -> resolve_closure1 err /\ result = Ok'2 t
+      | None'1 -> exists r: t_McError. result = Err'2 r /\ postcondition_once_closure2 err () r
+      | Some'1 t -> resolve_closure2 err /\ result = Ok'2 t
       end)}
     (! return {result}) ]
 
@@ -650,8 +710,8 @@ predicate inv_ControlFlow_Result_never_McError_u32 (_1: t_ControlFlow_Result_nev
 axiom inv_axiom'6 [@rewrite]:
   forall _1: t_ControlFlow_Result_never_McError_u32 [inv_ControlFlow_Result_never_McError_u32 _1]. inv_ControlFlow_Result_never_McError_u32 _1
     = match _1 with
-      | Continue'0 f0'1 -> true
-      | Break'0 f0'1 -> inv_Result_never_McError f0'1
+      | Continue'0 f0'0 -> true
+      | Break'0 f0'0 -> inv_Result_never_McError f0'0
       end
 
 let branch_Result_u32_McError (self: t_Result_u32_McError) (return (x: t_ControlFlow_Result_never_McError_u32)) =
@@ -674,132 +734,10 @@ axiom resolve_axiom'2 [@rewrite]:
       | Break'0 x0 -> resolve_Result_never_McError x0
       end
 
-let elim_Continue'0 (_x: t_ControlFlow_Result_never_McError_u32) (return (f0'1: UInt32.t)) = any
-  [ _k (f0'1: UInt32.t) -> {Continue'0 f0'1 = _x} (! return {f0'1})
+let elim_Continue'0 (_x: t_ControlFlow_Result_never_McError_u32) (return (f0'0: UInt32.t)) = any
+  [ _k (f0'0: UInt32.t) -> {Continue'0 f0'0 = _x} (! return {f0'0})
   | _chk -> (! {[@expl:elim Continue] match _x with
       | Continue'0 _ -> true
-      | _ -> false
-      end}
-    any) ]
-
-type t_Option_ref_T = None'3 | Some'3 t_T
-
-predicate inv_Option_ref_T (_1: t_Option_ref_T)
-
-axiom inv_axiom'7 [@rewrite]: forall _1: t_Option_ref_T [inv_Option_ref_T _1]. inv_Option_ref_T _1
-    = match _1 with
-      | None'3 -> true
-      | Some'3 f0'1 -> inv_ref_T f0'1
-      end
-
-predicate in_bounds_usize'0 [@inline:trivial] (self: UInt64.t) (seq: Seq.seq t_T) =
-  [%#sslice'5] UInt64.t'int self < Seq.length seq
-
-meta "rewrite_def" predicate in_bounds_usize'0
-
-predicate has_value_usize'0 [@inline:trivial] (self: UInt64.t) (seq: Seq.seq t_T) (out: t_T) =
-  [%#sslice'6] Seq.get seq (UInt64.t'int self) = out
-
-meta "rewrite_def" predicate has_value_usize'0
-
-let get_T (self: Slice64.slice t_T) (index: UInt64.t) (return (x: t_Option_ref_T)) =
-{[@stop_split] [@expl:get 'self' type invariant] inv_ref_slice_T self}
-  any
-  [ return (result: t_Option_ref_T) ->
-  {[@stop_split] [@expl:get_T ensures] ([@stop_split] [@expl:get result type invariant] inv_Option_ref_T result)
-    /\ ([@stop_split] [@expl:get ensures #0] [%#sslice'2] in_bounds_usize'0 index (Slice64.view self)
-      -> (exists r: t_T. result = Some'3 r /\ has_value_usize'0 index (Slice64.view self) r))
-    /\ ([@stop_split] [@expl:get ensures #1] [%#sslice'3] in_bounds_usize'0 index (Slice64.view self)
-    \/ result = None'3)}
-    (! return {result}) ]
-
-let closure2 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 142 54 142 56] [@coma:extspec]
-  (self: ()) (return (x: t_McError)) = bb0
-  [ bb0 = s0
-    [ s0 = [ &_4 <- [%#scompact'46] "kept lane outside source" ] s1
-    | s1 = into_ref_str [%#scompact'47] {_4} (fun (_x: t_String) -> [ &_2 <- _x ] s2)
-    | s2 = [ &_ret <- Compaction _2 ] s3
-    | s3 = return {_ret} ] ]
-  [ & _ret: t_McError = Any.any_l () | & _2: t_String = Any.any_l () | & _4: string = Any.any_l () ]
-  [ return (result: t_McError) ->
-  {[@stop_split] [@expl:closure result type invariant] [%#scompact'48] inv_McError result}
-    return {result} ]
-
-meta "rewrite_def" predicate closure2'pre
-
-meta "rewrite_def" predicate closure2'post'return
-
-type t_Result_ref_T_McError = Ok'3 t_T | Err'3 t_McError
-
-predicate precondition_closure2 (self: ()) (args: ()) = [%#scompact'48] closure2'pre self
-
-meta "rewrite_def" predicate precondition_closure2
-
-predicate inv_Result_ref_T_McError (_1: t_Result_ref_T_McError)
-
-axiom inv_axiom'8 [@rewrite]:
-  forall _1: t_Result_ref_T_McError [inv_Result_ref_T_McError _1]. inv_Result_ref_T_McError _1
-    = match _1 with
-      | Ok'3 f0'1 -> inv_ref_T f0'1
-      | Err'3 f0'1 -> inv_McError f0'1
-      end
-
-predicate postcondition_once_closure2 (self: ()) (args: ()) (result: t_McError) =
-  [%#scompact'48] closure2'post'return self result
-
-meta "rewrite_def" predicate postcondition_once_closure2
-
-predicate resolve_closure2 [@inline:trivial] (_1: ()) = true
-
-meta "rewrite_def" predicate resolve_closure2
-
-let ok_or_else_ref_T (self: t_Option_ref_T) (err: ()) (return (x: t_Result_ref_T_McError)) =
-{[@stop_split] [@expl:ok_or_else_ref_T requires] ([@stop_split] [@expl:ok_or_else 'self' type invariant] inv_Option_ref_T self)
-  /\ ([@stop_split] [@expl:ok_or_else requires] [%#soption] self = None'3 -> precondition_closure2 err ())}
-  any
-  [ return (result: t_Result_ref_T_McError) ->
-  {[@stop_split] [@expl:ok_or_else_ref_T ensures] ([@stop_split] [@expl:ok_or_else result type invariant] inv_Result_ref_T_McError result)
-    /\ ([@stop_split] [@expl:ok_or_else ensures] [%#soption'0] match self with
-      | None'3 -> exists r: t_McError. result = Err'3 r /\ postcondition_once_closure2 err () r
-      | Some'3 t -> resolve_closure2 err /\ result = Ok'3 t
-      end)}
-    (! return {result}) ]
-
-type t_ControlFlow_Result_never_McError_ref_T = Continue'1 t_T | Break'1 t_Result_never_McError
-
-predicate inv_ControlFlow_Result_never_McError_ref_T (_1: t_ControlFlow_Result_never_McError_ref_T)
-
-axiom inv_axiom'9 [@rewrite]:
-  forall _1: t_ControlFlow_Result_never_McError_ref_T [inv_ControlFlow_Result_never_McError_ref_T _1]. inv_ControlFlow_Result_never_McError_ref_T _1
-    = match _1 with
-      | Continue'1 f0'1 -> inv_ref_T f0'1
-      | Break'1 f0'1 -> inv_Result_never_McError f0'1
-      end
-
-let branch_Result_ref_T_McError (self: t_Result_ref_T_McError) (return (x: t_ControlFlow_Result_never_McError_ref_T)) =
-{[@stop_split] [@expl:branch 'self' type invariant] inv_Result_ref_T_McError self}
-  any
-  [ return (result: t_ControlFlow_Result_never_McError_ref_T) ->
-  {[@stop_split] [@expl:branch_Result_ref_T_McError ensures] ([@stop_split] [@expl:branch result type invariant] inv_ControlFlow_Result_never_McError_ref_T result)
-    /\ ([@stop_split] [@expl:branch ensures] [%#sops] match self with
-      | Ok'3 v -> result = Continue'1 v
-      | Err'3 e -> result = Break'1 (Err'0 e)
-      end)}
-    (! return {result}) ]
-
-predicate resolve_ControlFlow_Result_never_McError_ref_T (_1: t_ControlFlow_Result_never_McError_ref_T)
-
-axiom resolve_axiom'3 [@rewrite]:
-  forall _1: t_ControlFlow_Result_never_McError_ref_T [resolve_ControlFlow_Result_never_McError_ref_T _1]. resolve_ControlFlow_Result_never_McError_ref_T _1
-    = match _1 with
-      | Continue'1 x0 -> true
-      | Break'1 x0 -> resolve_Result_never_McError x0
-      end
-
-let elim_Continue'1 (_x: t_ControlFlow_Result_never_McError_ref_T) (return (f0'1: t_T)) = any
-  [ _k (f0'1: t_T) -> {Continue'1 f0'1 = _x} (! return {f0'1})
-  | _chk -> (! {[@expl:elim Continue] match _x with
-      | Continue'1 _ -> true
       | _ -> false
       end}
     any) ]
@@ -837,7 +775,7 @@ let push_T (self: MutBorrow.t t_Vec_T_Global) (value: t_T) (return (x: ())) =
 {[@stop_split] [@expl:push_T requires] ([@stop_split] [@expl:push 'self' type invariant] inv_refmut_Vec_T_Global self)
   /\ ([@stop_split] [@expl:push 'value' type invariant] inv_T value)}
   any
-  [ return (result: ()) -> {[@stop_split] [@expl:push ensures] [%#svec'4] view_Vec_T_Global self.final
+  [ return (result: ()) -> {[@stop_split] [@expl:push ensures] [%#svec'5] view_Vec_T_Global self.final
     = Seq.snoc (view_Vec_T_Global self.current) value}
     (! return {result}) ]
 
@@ -855,288 +793,293 @@ meta "rewrite_def" predicate resolve_Vec_T_Global
 
 predicate resolve_Vec_T_Global'0 (_1: t_Vec_T_Global)
 
-axiom resolve_axiom'4: forall _1: t_Vec_T_Global [resolve_Vec_T_Global'0 _1]. resolve_Vec_T_Global'0 _1
+axiom resolve_axiom'3: forall _1: t_Vec_T_Global [resolve_Vec_T_Global'0 _1]. resolve_Vec_T_Global'0 _1
     -> resolve_Vec_T_Global _1
 
-let elim_Break'0 (_x: t_ControlFlow_Result_never_McError_u32) (return (f0'1: t_Result_never_McError)) = any
-  [ _k (f0'1: t_Result_never_McError) -> {Break'0 f0'1 = _x} (! return {f0'1})
+let elim_Break'0 (_x: t_ControlFlow_Result_never_McError_u32) (return (f0'0: t_Result_never_McError)) = any
+  [ _k (f0'0: t_Result_never_McError) -> {Break'0 f0'0 = _x} (! return {f0'0})
   | _chk -> (! {[@expl:elim Break] match _x with
       | Break'0 _ -> true
       | _ -> false
       end}
     any) ]
 
-let elim_Break'1 (_x: t_ControlFlow_Result_never_McError_ref_T) (return (f0'1: t_Result_never_McError)) = any
-  [ _k (f0'1: t_Result_never_McError) -> {Break'1 f0'1 = _x} (! return {f0'1})
-  | _chk -> (! {[@expl:elim Break] match _x with
-      | Break'1 _ -> true
-      | _ -> false
-      end}
-    any) ]
-
-type tup2_ref_u32_ref_u32 = { f0'1: UInt32.t; f1'1: UInt32.t }
-
-predicate invariant_ref_Vec_T_Global [@inline:trivial] (self: t_Vec_T_Global) = [%#sinvariant] inv_Vec_T_Global self
-
-meta "rewrite_def" predicate invariant_ref_Vec_T_Global
-
-predicate inv_ref_Vec_T_Global [@inline:trivial] (_1: t_Vec_T_Global) = invariant_ref_Vec_T_Global _1
-
-meta "rewrite_def" predicate inv_ref_Vec_T_Global
-
-let len_T'0 (self: t_Vec_T_Global) (return (x: UInt64.t)) =
-{[@stop_split] [@expl:len 'self' type invariant] inv_ref_Vec_T_Global self}
-  any
-  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#svec] UInt64.t'int result
-    = Seq.length (view_Vec_T_Global self)}
-    (! return {result}) ]
-
-type t_Argument
-
 meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let apply_Compactor [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 107 4 111 32]
+let apply_Compactor [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 173 4 177 32]
   (self: ()) (plan: t_CompactionPlan) (src: Slice64.slice t_T) (return (x: t_Result_Vec_T_Global_McError)) =
-{[@stop_split] [@expl:apply 'src' type invariant] [%#scompact'38] inv_ref_slice_T src}
+{[@stop_split] [@expl:apply 'src' type invariant] [%#scompact'58] inv_ref_slice_T src}
   (! bb0
   [ bb0 = s0
-    [ s0 = len_T [%#scompact] {src} (fun (_x: UInt64.t) -> [ &_8 <- _x ] s1)
-    | s1 = checked_add [%#scompact'1] {_8} {[%#scompact'0] (1: UInt64.t)} (fun (_x: t_Option_usize) -> [ &_7 <- _x ] s2)
-    | s2 = [ &_10 <- () ] s3
-    | s3 = ok_or_else_usize [%#scompact'2] {_7} {_10} (fun (_x: t_Result_usize_McError) -> [ &_6 <- _x ] s4)
-    | s4 = branch_Result_usize_McError [%#scompact'3] {_6}
-        (fun (_x: t_ControlFlow_Result_never_McError_usize) -> [ &_5 <- _x ] s5)
+    [ s0 = len_T [%#scompact] {src} (fun (_x: UInt64.t) -> [ &_11 <- _x ] s1)
+    | s1 = checked_add [%#scompact'1] {_11} {[%#scompact'0] (1: UInt64.t)}
+        (fun (_x: t_Option_usize) -> [ &_10 <- _x ] s2)
+    | s2 = [ &_13 <- () ] s3
+    | s3 = ok_or_else_usize [%#scompact'2] {_10} {_13} (fun (_x: t_Result_usize_McError) -> [ &_9 <- _x ] s4)
+    | s4 = branch_Result_usize_McError [%#scompact'3] {_9}
+        (fun (_x: t_ControlFlow_Result_never_McError_usize) -> [ &_8 <- _x ] s5)
     | s5 = any
-      [ br0 (x0: UInt64.t) -> {_5 = Continue x0} (! bb7)
-      | br1 (x0: t_Result_never_McError) -> {_5 = Break x0} (! bb8) ] ]
+      [ br0 (x0: UInt64.t) -> {_8 = Continue x0} (! bb7)
+      | br1 (x0: t_Result_never_McError) -> {_8 = Break x0} (! bb8) ] ]
   | bb8 = s0
-    [ s0 = elim_Break {_5} (fun (r0: t_Result_never_McError) -> [ &residual <- r0 ] s1)
+    [ s0 = elim_Break {_8} (fun (r0: t_Result_never_McError) -> [ &residual <- r0 ] s1)
     | s1 = from_residual_Result_Vec_T_Global_McError [%#scompact'3] {residual}
         (fun (_x: t_Result_Vec_T_Global_McError) -> [ &_ret <- _x ] s2)
     | s2 = return {_ret} ]
   | bb7 = s0
-    [ s0 = s1 [ _ck -> (! {[@expl:type invariant] inv_ControlFlow_Result_never_McError_usize _5} any) ]
-    | s1 = -{resolve_ControlFlow_Result_never_McError_usize _5}- s2
-    | s2 = elim_Continue {_5} (fun (r0: UInt64.t) -> [ &val' <- r0 ] s3)
+    [ s0 = s1 [ _ck -> (! {[@expl:type invariant] inv_ControlFlow_Result_never_McError_usize _8} any) ]
+    | s1 = -{resolve_ControlFlow_Result_never_McError_usize _8}- s2
+    | s2 = elim_Continue {_8} (fun (r0: UInt64.t) -> [ &val' <- r0 ] s3)
     | s3 = [ &expected <- val' ] s4
-    | s4 = len_u32 [%#scompact'4] {plan.offsets} (fun (_x: UInt64.t) -> [ &_18 <- _x ] s5)
-    | s5 = [ &_17 <- _18 <> expected ] s6
-    | s6 = any [ br0 -> {_17 = false} (! bb21) | br1 -> {_17} (! bb12) ] ]
+    | s4 = len_u32 [%#scompact'4] {plan.offsets} (fun (_x: UInt64.t) -> [ &_21 <- _x ] s5)
+    | s5 = [ &_20 <- _21 <> expected ] s6
+    | s6 = any [ br0 -> {_20 = false} (! bb16) | br1 -> {_20} (! bb12) ] ]
   | bb12 = s0
-    [ s0 = len_u32 [%#scompact'5] {plan.offsets} (fun (_x: UInt64.t) -> [ &_28 <- _x ] s1)
-    | s1 = [ &args <- { f0'0 = _28; f1'0 = expected } ] s2
-    | s2 = {[%#scompact'6] false} any ]
-  | bb21 = s0
-    [ s0 = deref_Vec_u32_Global [%#scompact'7] {plan.offsets} (fun (_x: Slice64.slice UInt32.t) -> [ &_46 <- _x ] s1)
-    | s1 = first_u32 [%#scompact'7] {_46} (fun (_x: t_Option_ref_u32) -> [ &_44 <- _x ] s2)
-    | s2 = copied_u32 [%#scompact'8] {_44} (fun (_x: t_Option_u32) -> [ &_43 <- _x ] s3)
+    [ s0 = [ &_28 <- [%#scompact'5] "plan/source length mismatch" ] s1
+    | s1 = into_ref_str [%#scompact'6] {_28} (fun (_x: t_String) -> [ &_26 <- _x ] s2)
+    | s2 = [ &_25 <- Compaction _26 ] s3
+    | s3 = [ &_ret <- Err'1 _25 ] s4
+    | s4 = return {_ret} ]
+  | bb16 = s0
+    [ s0 = deref_Vec_u32_Global [%#scompact'7] {plan.offsets} (fun (_x: Slice64.slice UInt32.t) -> [ &_35 <- _x ] s1)
+    | s1 = first_u32 [%#scompact'7] {_35} (fun (_x: t_Option_ref_u32) -> [ &_33 <- _x ] s2)
+    | s2 = copied_u32 [%#scompact'8] {_33} (fun (_x: t_Option_u32) -> [ &_32 <- _x ] s3)
     | s3 = bb0'0
       [ bb0'0 = s0'0
         [ s0'0 = [ &_1 <- Some'1 ([%#scompact'9] (0: UInt32.t)) ] s1'0
         | s1'0 = [ &_ret'0 <- _1 ] s2'0
         | s2'0 = _const_ret {_ret'0} ] ] [ & _ret'0: t_Option_u32 = Any.any_l () | & _1: t_Option_u32 = Any.any_l () ]
-      [ _const_ret (_const: t_Option_u32) -> [ &_160 <- _const ] s4 ]
-    | s4 = ne_Option_u32 [%#scompact'10] {_43} {_160} (fun (_x: bool) -> [ &_41 <- _x ] s5)
-    | s5 = any [ br0 -> {_41 = false} (! bb30) | br1 -> {_41} (! bb26) ] ]
-  | bb26 = s0
-    [ s0 = [ &_54 <- [%#scompact'11] "compaction offsets must start at zero" ] s1
-    | s1 = into_ref_str [%#scompact'12] {_54} (fun (_x: t_String) -> [ &_52 <- _x ] s2)
-    | s2 = [ &_51 <- Compaction _52 ] s3
-    | s3 = [ &_ret <- Err'1 _51 ] s4
+      [ _const_ret (_const: t_Option_u32) -> [ &_149 <- _const ] s4 ]
+    | s4 = ne_Option_u32 [%#scompact'10] {_32} {_149} (fun (_x: bool) -> [ &_30 <- _x ] s5)
+    | s5 = any [ br0 -> {_30 = false} (! bb25) | br1 -> {_30} (! bb21) ] ]
+  | bb21 = s0
+    [ s0 = [ &_43 <- [%#scompact'11] "compaction offsets must start at zero" ] s1
+    | s1 = into_ref_str [%#scompact'12] {_43} (fun (_x: t_String) -> [ &_41 <- _x ] s2)
+    | s2 = [ &_40 <- Compaction _41 ] s3
+    | s3 = [ &_ret <- Err'1 _40 ] s4
     | s4 = return {_ret} ]
-  | bb30 = s0
-    [ s0 = new_T [%#scompact'13] (fun (_x: t_Vec_T_Global) -> [ &output <- _x ] s1)
-    | s1 = [ &previous <- [%#scompact'14] (0: UInt32.t) ] s2
-    | s2 = len_u32 [%#scompact'15] {plan.offsets} (fun (_x: UInt64.t) -> [ &_61 <- _x ] s3)
-    | s3 = saturating_sub [%#scompact'17] {_61} {[%#scompact'16] (1: UInt64.t)}
-        (fun (_x: UInt64.t) -> [ &_60 <- _x ] s4)
-    | s4 = [ &_59 <- { start = ([%#scompact'18] (0: UInt64.t)); end' = _60 } ] s5
-    | s5 = into_iter_Range_usize [%#scompact'19] {_59} (fun (_x: t_Range_usize) -> [ &_58 <- _x ] s6)
-    | s6 = [ &iter <- _58 ] s7
-    | s7 = bb35 ]
-  | bb35 = bb35
-    [ bb35 = {[@expl:inferred invariant: type invariant] inv_Vec_T_Global output}
-      (! s0)
-      [ s0 = MutBorrow.borrow_mut <t_Range_usize> {iter}
-          (fun (_bor: MutBorrow.t t_Range_usize) -> [ &_68 <- _bor ] [ &iter <- _bor.final ] s1)
-      | s1 = MutBorrow.borrow_final <t_Range_usize> {_68.current} {MutBorrow.get_id _68}
-          (fun (_bor: MutBorrow.t t_Range_usize) -> [ &_67 <- _bor ] [ &_68 <- { _68 with current = _bor.final } ] s2)
-      | s2 = next_Range_usize [%#scompact'19] {_67} (fun (_x: t_Option_usize) -> [ &_66 <- _x ] s3)
-      | s3 = -{resolve_refmut_Range_usize _68}- s4
-      | s4 = any [ br0 -> {_66 = None} (! bb41) | br1 (x0: UInt64.t) -> {_66 = Some x0} (! bb40) ] ]
-      [ bb40 = s0
-        [ s0 = elim_Some {_66} (fun (r0: UInt64.t) -> [ &index <- r0 ] s1)
-        | s1 = UInt64.add [%#scompact'21] {index} {[%#scompact'20] (1: UInt64.t)}
-            (fun (_x: UInt64.t) -> [ &_75 <- _x ] s2)
-        | s2 = index_Vec_u32_Global [%#scompact'22] {plan.offsets} {_75} (fun (_x: UInt32.t) -> [ &_73 <- _x ] s3)
-        | s3 = [ &current' <- _73 ] s4
-        | s4 = checked_sub [%#scompact'23] {current'} {previous} (fun (_x: t_Option_u32) -> [ &_80 <- _x ] s5)
-        | s5 = [ &_83 <- () ] s6
-        | s6 = ok_or_else_u32 [%#scompact'24] {_80} {_83} (fun (_x: t_Result_u32_McError) -> [ &_79 <- _x ] s7)
-        | s7 = branch_Result_u32_McError [%#scompact'25] {_79}
-            (fun (_x: t_ControlFlow_Result_never_McError_u32) -> [ &_78 <- _x ] s8)
-        | s8 = any
-          [ br0 (x0: UInt32.t) -> {_78 = Continue'0 x0} (! bb48)
-          | br1 (x0: t_Result_never_McError) -> {_78 = Break'0 x0} (! bb47) ] ]
-      | bb48 = s0
-        [ s0 = s1 [ _ck -> (! {[@expl:type invariant] inv_ControlFlow_Result_never_McError_u32 _78} any) ]
-        | s1 = -{resolve_ControlFlow_Result_never_McError_u32 _78}- s2
-        | s2 = elim_Continue'0 {_78} (fun (r0: UInt32.t) -> [ &val''0 <- r0 ] s3)
+  | bb25 = s0
+    [ s0 = to_le_bytes [%#scompact'13] {plan.kept} (fun (_x: Slice64.array UInt8.t) -> [ &bytes <- _x ] s1)
+    | s1 = [ &_50 <- [%#scompact'14] (0: UInt64.t) ] s2
+    | s2 = [ &_51 <- UInt64.lt _50 ([%#scompact'15] (4: UInt64.t)) ] s3
+    | s3 = {[@expl:index in bounds] [%#scompact'15] _51} s4
+    | s4 = Slice64.get [%#scompact'15] <UInt8.t> {bytes} {_50} (fun (r: UInt8.t) -> [ &_49 <- r ] s5)
+    | s5 = [ &_53 <- [%#scompact'16] (1: UInt64.t) ] s6
+    | s6 = [ &_54 <- UInt64.lt _53 ([%#scompact'17] (4: UInt64.t)) ] s7
+    | s7 = {[@expl:index in bounds] [%#scompact'17] _54} s8
+    | s8 = Slice64.get [%#scompact'17] <UInt8.t> {bytes} {_53} (fun (r: UInt8.t) -> [ &_52 <- r ] s9)
+    | s9 = any
+      [ any_ (__arr_temp: Slice64.array UInt8.t) -> (! -{Seq.get __arr_temp.Slice64.elts 0 = _49
+        /\ Seq.get __arr_temp.Slice64.elts 1 = _52 /\ Seq.length __arr_temp.Slice64.elts = 2}-
+        [ &_48 <- __arr_temp ] s10) ]
+    | s10 = from_le_bytes [%#scompact'18] {_48} (fun (_x: UInt16.t) -> [ &_47 <- _x ] s11)
+    | s11 = from_usize [%#scompact'19] {_47} (fun (_x: UInt64.t) -> [ &lo <- _x ] s12)
+    | s12 = [ &_59 <- [%#scompact'20] (2: UInt64.t) ] s13
+    | s13 = [ &_60 <- UInt64.lt _59 ([%#scompact'21] (4: UInt64.t)) ] s14
+    | s14 = {[@expl:index in bounds] [%#scompact'21] _60} s15
+    | s15 = Slice64.get [%#scompact'21] <UInt8.t> {bytes} {_59} (fun (r: UInt8.t) -> [ &_58 <- r ] s16)
+    | s16 = [ &_62 <- [%#scompact'22] (3: UInt64.t) ] s17
+    | s17 = [ &_63 <- UInt64.lt _62 ([%#scompact'23] (4: UInt64.t)) ] s18
+    | s18 = {[@expl:index in bounds] [%#scompact'23] _63} s19
+    | s19 = Slice64.get [%#scompact'23] <UInt8.t> {bytes} {_62} (fun (r: UInt8.t) -> [ &_61 <- r ] s20)
+    | s20 = any
+      [ any_ (__arr_temp: Slice64.array UInt8.t) -> (! -{Seq.get __arr_temp.Slice64.elts 0 = _58
+        /\ Seq.get __arr_temp.Slice64.elts 1 = _61 /\ Seq.length __arr_temp.Slice64.elts = 2}-
+        [ &_57 <- __arr_temp ] s21) ]
+    | s21 = from_le_bytes [%#scompact'24] {_57} (fun (_x: UInt16.t) -> [ &_56 <- _x ] s22)
+    | s22 = from_usize [%#scompact'25] {_56} (fun (_x: UInt64.t) -> [ &hi <- _x ] s23)
+    | s23 = saturating_mul [%#scompact'27] {hi} {[%#scompact'26] (65536: UInt64.t)}
+        (fun (_x: UInt64.t) -> [ &_65 <- _x ] s24)
+    | s24 = saturating_add [%#scompact'28] {_65} {lo} (fun (_x: UInt64.t) -> [ &kept_cap <- _x ] s25)
+    | s25 = len_T [%#scompact'29] {src} (fun (_x: UInt64.t) -> [ &_70 <- _x ] s26)
+    | s26 = min_usize [%#scompact'30] {kept_cap} {_70} (fun (_x: UInt64.t) -> [ &capacity <- _x ] s27)
+    | s27 = with_capacity_T [%#scompact'31] {capacity} (fun (_x: t_Vec_T_Global) -> [ &output <- _x ] s28)
+    | s28 = [ &previous <- [%#scompact'32] (0: UInt32.t) ] s29
+    | s29 = [ &index <- [%#scompact'33] (0: UInt64.t) ] s30
+    | s30 = bb40 ]
+  | bb40 = bb40invariant
+    [ bb40 =
+      {[@expl:loop variant] well_founded_relation_Int variant_old_bb40 ([%#scompact'34] Seq.length (Slice64.view src)
+      - UInt64.t'int index)}
+      bb40invariant
+    | bb40invariant = {[@expl:inferred invariant: type invariant] inv_Vec_T_Global output}
+      {[@expl:loop invariant #0] [%#scompact'40] UInt64.t'int index <= Seq.length (Slice64.view src)}
+      {[@expl:loop invariant #1] [%#scompact'39] Seq.length (view_Vec_T_Global output) = UInt32.t'int previous}
+      {[@expl:loop invariant #2] [%#scompact'38] UInt32.t'int previous <= UInt64.t'int index}
+      {[@expl:loop invariant #3] [%#scompact'37] UInt32.t'int (Seq.get (view_Vec_u32_Global plan.offsets) (UInt64.t'int index))
+      = UInt32.t'int previous}
+      {[@expl:loop invariant #4] [%#scompact'36] forall i: int. 0 <= i /\ i < UInt64.t'int index
+        -> UInt32.t'int (Seq.get (view_Vec_u32_Global plan.offsets) i)
+          <= UInt32.t'int (Seq.get (view_Vec_u32_Global plan.offsets) (i + 1))
+        /\ UInt32.t'int (Seq.get (view_Vec_u32_Global plan.offsets) (i + 1))
+        <= UInt32.t'int (Seq.get (view_Vec_u32_Global plan.offsets) i) + 1}
+      (! [ &variant_old_bb40 <- [%#scompact'34] Seq.length (Slice64.view src) - UInt64.t'int index ] s0)
+      [ s0 = len_T [%#scompact'35] {src} (fun (_x: UInt64.t) -> [ &_100 <- _x ] s1)
+      | s1 = [ &_98 <- UInt64.lt index _100 ] s2
+      | s2 = any [ br0 -> {_98 = false} (! bb65) | br1 -> {_98} (! bb43) ] ]
+      [ bb43 = s0
+        [ s0 = UInt64.add [%#scompact'42] {index} {[%#scompact'41] (1: UInt64.t)}
+            (fun (_x: UInt64.t) -> [ &_105 <- _x ] s1)
+        | s1 = index_Vec_u32_Global [%#scompact'43] {plan.offsets} {_105} (fun (_x: UInt32.t) -> [ &_103 <- _x ] s2)
+        | s2 = [ &current' <- _103 ] s3
+        | s3 = checked_sub [%#scompact'44] {current'} {previous} (fun (_x: t_Option_u32) -> [ &_110 <- _x ] s4)
+        | s4 = [ &_113 <- () ] s5
+        | s5 = ok_or_else_u32 [%#scompact'45] {_110} {_113} (fun (_x: t_Result_u32_McError) -> [ &_109 <- _x ] s6)
+        | s6 = branch_Result_u32_McError [%#scompact'46] {_109}
+            (fun (_x: t_ControlFlow_Result_never_McError_u32) -> [ &_108 <- _x ] s7)
+        | s7 = any
+          [ br0 (x0: UInt32.t) -> {_108 = Continue'0 x0} (! bb50)
+          | br1 (x0: t_Result_never_McError) -> {_108 = Break'0 x0} (! bb49) ] ]
+      | bb50 = s0
+        [ s0 = s1 [ _ck -> (! {[@expl:type invariant] inv_ControlFlow_Result_never_McError_u32 _108} any) ]
+        | s1 = -{resolve_ControlFlow_Result_never_McError_u32 _108}- s2
+        | s2 = elim_Continue'0 {_108} (fun (r0: UInt32.t) -> [ &val''0 <- r0 ] s3)
         | s3 = [ &delta <- val''0 ] s4
-        | s4 = [ &_90 <- UInt32.gt delta ([%#scompact'26] (1: UInt32.t)) ] s5
-        | s5 = any [ br0 -> {_90 = false} (! bb56) | br1 -> {_90} (! bb52) ] ]
-      | bb56 = s0
-        [ s0 = [ &_98 <- delta = ([%#scompact'27] (1: UInt32.t)) ] s1
-        | s1 = any [ br0 -> {_98 = false} (! bb70) | br1 -> {_98} (! bb57) ] ]
-      | bb57 = s0
-        [ s0 = get_T [%#scompact'28] {src} {index} (fun (_x: t_Option_ref_T) -> [ &_103 <- _x ] s1)
-        | s1 = [ &_106 <- () ] s2
-        | s2 = ok_or_else_ref_T [%#scompact'29] {_103} {_106} (fun (_x: t_Result_ref_T_McError) -> [ &_102 <- _x ] s3)
-        | s3 = branch_Result_ref_T_McError [%#scompact'30] {_102}
-            (fun (_x: t_ControlFlow_Result_never_McError_ref_T) -> [ &_101 <- _x ] s4)
-        | s4 = any
-          [ br0 (x0: t_T) -> {_101 = Continue'1 x0} (! bb64)
-          | br1 (x0: t_Result_never_McError) -> {_101 = Break'1 x0} (! bb63) ] ]
-      | bb64 = s0
-        [ s0 = s1 [ _ck -> (! {[@expl:type invariant] inv_ControlFlow_Result_never_McError_ref_T _101} any) ]
-        | s1 = -{resolve_ControlFlow_Result_never_McError_ref_T _101}- s2
-        | s2 = elim_Continue'1 {_101} (fun (r0: t_T) -> [ &val''1 <- r0 ] s3)
-        | s3 = [ &value <- val''1 ] s4
-        | s4 = clone_T [%#scompact'31] {value} (fun (_x: t_T) -> [ &_114 <- _x ] s5)
-        | s5 = MutBorrow.borrow_mut <t_Vec_T_Global> {output}
+        | s4 = [ &_120 <- UInt32.gt delta ([%#scompact'47] (1: UInt32.t)) ] s5
+        | s5 = any [ br0 -> {_120 = false} (! bb58) | br1 -> {_120} (! bb54) ] ]
+      | bb58 = s0
+        [ s0 = [ &_128 <- delta = ([%#scompact'48] (1: UInt32.t)) ] s1
+        | s1 = any [ br0 -> {_128 = false} (! bb64) | br1 -> {_128} (! bb59) ] ]
+      | bb59 = s0
+        [ s0 = [ &_134 <- index ] s1
+        | s1 = [ &_135 <- Slice64.length src ] s2
+        | s2 = [ &_136 <- UInt64.lt _134 _135 ] s3
+        | s3 = {[@expl:index in bounds] [%#scompact'49] _136} s4
+        | s4 = Slice64.get [%#scompact'49] <t_T> {src} {_134} (fun (r: t_T) -> [ &_133 <- r ] s5)
+        | s5 = clone_T [%#scompact'50] {_133} (fun (_x: t_T) -> [ &_132 <- _x ] s6)
+        | s6 = MutBorrow.borrow_mut <t_Vec_T_Global> {output}
             (fun (_bor: MutBorrow.t t_Vec_T_Global) ->
-              [ &_113 <- _bor ] -{inv_Vec_T_Global _bor.final}-
-              [ &output <- _bor.final ] s6) [ _ck -> (! {[@expl:type invariant] inv_Vec_T_Global output} any) ]
-        | s6 = push_T [%#scompact'32] {_113} {_114} (fun (_x: ()) -> [ &_112 <- _x ] s7)
-        | s7 = bb70 ]
-      | bb70 = s0 [ s0 = [ &previous <- current' ] s1 | s1 = bb35 ] ] ]
-  | bb47 = s0
+              [ &_131 <- _bor ] -{inv_Vec_T_Global _bor.final}-
+              [ &output <- _bor.final ] s7) [ _ck -> (! {[@expl:type invariant] inv_Vec_T_Global output} any) ]
+        | s7 = push_T [%#scompact'51] {_131} {_132} (fun (_x: ()) -> [ &_130 <- _x ] s8)
+        | s8 = bb64 ]
+      | bb64 = s0
+        [ s0 = [ &previous <- current' ] s1
+        | s1 = UInt64.add [%#scompact'53] {index} {[%#scompact'52] (1: UInt64.t)}
+            (fun (_x: UInt64.t) -> [ &index <- _x ] s2)
+        | s2 = bb40 ] ] ]
+  | bb49 = s0
     [ s0 = s1 [ _ck -> (! {[@expl:type invariant] inv_Vec_T_Global output} any) ]
     | s1 = -{resolve_Vec_T_Global'0 output}- s2
-    | s2 = elim_Break'0 {_78} (fun (r0: t_Result_never_McError) -> [ &residual'0 <- r0 ] s3)
-    | s3 = from_residual_Result_Vec_T_Global_McError [%#scompact'25] {residual'0}
+    | s2 = elim_Break'0 {_108} (fun (r0: t_Result_never_McError) -> [ &residual'0 <- r0 ] s3)
+    | s3 = from_residual_Result_Vec_T_Global_McError [%#scompact'46] {residual'0}
         (fun (_x: t_Result_Vec_T_Global_McError) -> [ &_ret <- _x ] s4)
     | s4 = return {_ret} ]
-  | bb52 = s0
+  | bb54 = s0
     [ s0 = s1 [ _ck -> (! {[@expl:type invariant] inv_Vec_T_Global output} any) ]
     | s1 = -{resolve_Vec_T_Global'0 output}- s2
-    | s2 = [ &_96 <- [%#scompact'33] "compaction offsets must increase by at most one" ] s3
-    | s3 = into_ref_str [%#scompact'34] {_96} (fun (_x: t_String) -> [ &_94 <- _x ] s4)
-    | s4 = [ &_93 <- Compaction _94 ] s5
-    | s5 = [ &_ret <- Err'1 _93 ] s6
+    | s2 = [ &_126 <- [%#scompact'54] "compaction offsets must increase by at most one" ] s3
+    | s3 = into_ref_str [%#scompact'55] {_126} (fun (_x: t_String) -> [ &_124 <- _x ] s4)
+    | s4 = [ &_123 <- Compaction _124 ] s5
+    | s5 = [ &_ret <- Err'1 _123 ] s6
     | s6 = return {_ret} ]
-  | bb63 = s0
+  | bb65 = s0
+    [ s0 = [ &_140 <- previous <> plan.kept ] s1
+    | s1 = any [ br0 -> {_140 = false} (! bb67) | br1 -> {_140} (! bb66) ] ]
+  | bb66 = s0
     [ s0 = s1 [ _ck -> (! {[@expl:type invariant] inv_Vec_T_Global output} any) ]
     | s1 = -{resolve_Vec_T_Global'0 output}- s2
-    | s2 = elim_Break'1 {_101} (fun (r0: t_Result_never_McError) -> [ &residual'1 <- r0 ] s3)
-    | s3 = from_residual_Result_Vec_T_Global_McError [%#scompact'30] {residual'1}
-        (fun (_x: t_Result_Vec_T_Global_McError) -> [ &_ret <- _x ] s4)
-    | s4 = return {_ret} ]
-  | bb41 = s0
-    [ s0 = [ &_118 <- previous <> plan.kept ] s1
-    | s1 = any [ br0 -> {_118 = false} (! bb72) | br1 -> {_118} (! bb71) ] ]
-  | bb71 = s0
-    [ s0 = s1 [ _ck -> (! {[@expl:type invariant] inv_Vec_T_Global output} any) ]
-    | s1 = -{resolve_Vec_T_Global'0 output}- s2
-    | s2 = [ &args'1 <- { f0'1 = plan.kept; f1'1 = previous } ] s3
-    | s3 = {[%#scompact'35] false} any ]
-  | bb72 = s0
-    [ s0 = len_T'0 [%#scompact'36] {output} (fun (_x: UInt64.t) -> [ &_142 <- _x ] s1)
-    | s1 = {[%#scompact'37] false} any ] ]
+    | s2 = [ &_147 <- [%#scompact'56] "plan kept count disagrees with final offset" ] s3
+    | s3 = into_ref_str [%#scompact'57] {_147} (fun (_x: t_String) -> [ &_145 <- _x ] s4)
+    | s4 = [ &_144 <- Compaction _145 ] s5
+    | s5 = [ &_ret <- Err'1 _144 ] s6
+    | s6 = return {_ret} ]
+  | bb67 = s0 [ s0 = [ &_ret <- Ok'1 output ] s1 | s1 = return {_ret} ] ]
   [ & _ret: t_Result_Vec_T_Global_McError = Any.any_l ()
   | & plan: t_CompactionPlan = plan
   | & src: Slice64.slice t_T = src
   | & expected: UInt64.t = Any.any_l ()
-  | & _5: t_ControlFlow_Result_never_McError_usize = Any.any_l ()
-  | & _6: t_Result_usize_McError = Any.any_l ()
-  | & _7: t_Option_usize = Any.any_l ()
-  | & _8: UInt64.t = Any.any_l ()
-  | & _10: () = Any.any_l ()
+  | & _8: t_ControlFlow_Result_never_McError_usize = Any.any_l ()
+  | & _9: t_Result_usize_McError = Any.any_l ()
+  | & _10: t_Option_usize = Any.any_l ()
+  | & _11: UInt64.t = Any.any_l ()
+  | & _13: () = Any.any_l ()
   | & residual: t_Result_never_McError = Any.any_l ()
   | & val': UInt64.t = Any.any_l ()
-  | & _17: bool = Any.any_l ()
-  | & _18: UInt64.t = Any.any_l ()
-  | & _22: t_McError = Any.any_l ()
-  | & _23: t_String = Any.any_l ()
-  | & _24: t_String = Any.any_l ()
-  | & args: tup2_ref_usize_ref_usize = Any.any_l ()
-  | & _28: UInt64.t = Any.any_l ()
-  | & args'0: Slice64.array t_Argument = Any.any_l ()
-  | & _32: t_Argument = Any.any_l ()
-  | & _34: t_Argument = Any.any_l ()
-  | & _37: Slice64.array UInt8.t = Any.any_l ()
-  | & _39: Slice64.array t_Argument = Any.any_l ()
-  | & _41: bool = Any.any_l ()
-  | & _43: t_Option_u32 = Any.any_l ()
-  | & _44: t_Option_ref_u32 = Any.any_l ()
-  | & _46: Slice64.slice UInt32.t = Any.any_l ()
-  | & _51: t_McError = Any.any_l ()
-  | & _52: t_String = Any.any_l ()
-  | & _54: string = Any.any_l ()
+  | & _20: bool = Any.any_l ()
+  | & _21: UInt64.t = Any.any_l ()
+  | & _25: t_McError = Any.any_l ()
+  | & _26: t_String = Any.any_l ()
+  | & _28: string = Any.any_l ()
+  | & _30: bool = Any.any_l ()
+  | & _32: t_Option_u32 = Any.any_l ()
+  | & _33: t_Option_ref_u32 = Any.any_l ()
+  | & _35: Slice64.slice UInt32.t = Any.any_l ()
+  | & _40: t_McError = Any.any_l ()
+  | & _41: t_String = Any.any_l ()
+  | & _43: string = Any.any_l ()
+  | & bytes: Slice64.array UInt8.t = Any.any_l ()
+  | & lo: UInt64.t = Any.any_l ()
+  | & _47: UInt16.t = Any.any_l ()
+  | & _48: Slice64.array UInt8.t = Any.any_l ()
+  | & _49: UInt8.t = Any.any_l ()
+  | & _50: UInt64.t = Any.any_l ()
+  | & _51: bool = Any.any_l ()
+  | & _52: UInt8.t = Any.any_l ()
+  | & _53: UInt64.t = Any.any_l ()
+  | & _54: bool = Any.any_l ()
+  | & hi: UInt64.t = Any.any_l ()
+  | & _56: UInt16.t = Any.any_l ()
+  | & _57: Slice64.array UInt8.t = Any.any_l ()
+  | & _58: UInt8.t = Any.any_l ()
+  | & _59: UInt64.t = Any.any_l ()
+  | & _60: bool = Any.any_l ()
+  | & _61: UInt8.t = Any.any_l ()
+  | & _62: UInt64.t = Any.any_l ()
+  | & _63: bool = Any.any_l ()
+  | & kept_cap: UInt64.t = Any.any_l ()
+  | & _65: UInt64.t = Any.any_l ()
+  | & capacity: UInt64.t = Any.any_l ()
+  | & _70: UInt64.t = Any.any_l ()
   | & output: t_Vec_T_Global = Any.any_l ()
   | & previous: UInt32.t = Any.any_l ()
-  | & _58: t_Range_usize = Any.any_l ()
-  | & _59: t_Range_usize = Any.any_l ()
-  | & _60: UInt64.t = Any.any_l ()
-  | & _61: UInt64.t = Any.any_l ()
-  | & iter: t_Range_usize = Any.any_l ()
-  | & _66: t_Option_usize = Any.any_l ()
-  | & _67: MutBorrow.t t_Range_usize = Any.any_l ()
-  | & _68: MutBorrow.t t_Range_usize = Any.any_l ()
   | & index: UInt64.t = Any.any_l ()
+  | & _98: bool = Any.any_l ()
+  | & _100: UInt64.t = Any.any_l ()
   | & current': UInt32.t = Any.any_l ()
-  | & _73: UInt32.t = Any.any_l ()
-  | & _75: UInt64.t = Any.any_l ()
+  | & _103: UInt32.t = Any.any_l ()
+  | & _105: UInt64.t = Any.any_l ()
   | & delta: UInt32.t = Any.any_l ()
-  | & _78: t_ControlFlow_Result_never_McError_u32 = Any.any_l ()
-  | & _79: t_Result_u32_McError = Any.any_l ()
-  | & _80: t_Option_u32 = Any.any_l ()
-  | & _83: () = Any.any_l ()
+  | & _108: t_ControlFlow_Result_never_McError_u32 = Any.any_l ()
+  | & _109: t_Result_u32_McError = Any.any_l ()
+  | & _110: t_Option_u32 = Any.any_l ()
+  | & _113: () = Any.any_l ()
   | & residual'0: t_Result_never_McError = Any.any_l ()
   | & val''0: UInt32.t = Any.any_l ()
-  | & _90: bool = Any.any_l ()
-  | & _93: t_McError = Any.any_l ()
-  | & _94: t_String = Any.any_l ()
-  | & _96: string = Any.any_l ()
-  | & _98: bool = Any.any_l ()
-  | & value: t_T = Any.any_l ()
-  | & _101: t_ControlFlow_Result_never_McError_ref_T = Any.any_l ()
-  | & _102: t_Result_ref_T_McError = Any.any_l ()
-  | & _103: t_Option_ref_T = Any.any_l ()
-  | & _106: () = Any.any_l ()
-  | & residual'1: t_Result_never_McError = Any.any_l ()
-  | & val''1: t_T = Any.any_l ()
-  | & _112: () = Any.any_l ()
-  | & _113: MutBorrow.t t_Vec_T_Global = Any.any_l ()
-  | & _114: t_T = Any.any_l ()
-  | & _118: bool = Any.any_l ()
-  | & _122: t_McError = Any.any_l ()
-  | & _123: t_String = Any.any_l ()
+  | & _120: bool = Any.any_l ()
+  | & _123: t_McError = Any.any_l ()
   | & _124: t_String = Any.any_l ()
-  | & args'1: tup2_ref_u32_ref_u32 = Any.any_l ()
-  | & args'2: Slice64.array t_Argument = Any.any_l ()
-  | & _130: t_Argument = Any.any_l ()
-  | & _132: t_Argument = Any.any_l ()
-  | & _135: Slice64.array UInt8.t = Any.any_l ()
-  | & _137: Slice64.array t_Argument = Any.any_l ()
-  | & gathered: UInt32.t = Any.any_l ()
-  | & _139: t_ControlFlow_Result_never_McError_u32 = Any.any_l ()
-  | & _140: t_Result_u32_McError = Any.any_l ()
-  | & _142: UInt64.t = Any.any_l ()
-  | & residual'2: t_Result_never_McError = Any.any_l ()
-  | & _148: t_Result_never_McError = Any.any_l ()
-  | & val''2: UInt32.t = Any.any_l ()
-  | & _151: bool = Any.any_l ()
-  | & _152: UInt32.t = Any.any_l ()
-  | & _153: UInt32.t = Any.any_l ()
-  | & _155: t_McError = Any.any_l ()
-  | & _156: t_String = Any.any_l ()
-  | & _157: string = Any.any_l ()
-  | & _158: string = Any.any_l ()
-  | & _159: t_Vec_T_Global = Any.any_l ()
-  | & _160: t_Option_u32 = Any.any_l () ])
+  | & _126: string = Any.any_l ()
+  | & _128: bool = Any.any_l ()
+  | & _130: () = Any.any_l ()
+  | & _131: MutBorrow.t t_Vec_T_Global = Any.any_l ()
+  | & _132: t_T = Any.any_l ()
+  | & _133: t_T = Any.any_l ()
+  | & _134: UInt64.t = Any.any_l ()
+  | & _135: UInt64.t = Any.any_l ()
+  | & _136: bool = Any.any_l ()
+  | & _140: bool = Any.any_l ()
+  | & _144: t_McError = Any.any_l ()
+  | & _145: t_String = Any.any_l ()
+  | & _147: string = Any.any_l ()
+  | & _149: t_Option_u32 = Any.any_l ()
+  | & variant_old_bb40: int = Any.any_l () ])
   [ return (result: t_Result_Vec_T_Global_McError) ->
-  {[@stop_split] [@expl:apply result type invariant] [%#scompact'39] inv_Result_Vec_T_Global_McError result}
+  {[@stop_split] [@expl:apply_Compactor ensures] ([@stop_split] [@expl:apply result type invariant] [%#scompact'59] inv_Result_Vec_T_Global_McError result)
+    /\ ([@stop_split] [@expl:apply ensures] [%#scompact'60] match result with
+      | Ok'1 out -> Seq.length (view_Vec_u32_Global plan.offsets) = Seq.length (Slice64.view src) + 1
+      /\ UInt32.t'int (Seq.get (view_Vec_u32_Global plan.offsets) 0) = 0
+      /\ UInt32.t'int (Seq.get (view_Vec_u32_Global plan.offsets) (Seq.length (Slice64.view src)))
+        = UInt32.t'int plan.kept
+      /\ Seq.length (view_Vec_T_Global out) = UInt32.t'int plan.kept
+      /\ Seq.length (view_Vec_T_Global out) <= Seq.length (Slice64.view src)
+      /\ (forall i: int. 0 <= i /\ i < Seq.length (Slice64.view src)
+        -> UInt32.t'int (Seq.get (view_Vec_u32_Global plan.offsets) i)
+          <= UInt32.t'int (Seq.get (view_Vec_u32_Global plan.offsets) (i + 1))
+        /\ UInt32.t'int (Seq.get (view_Vec_u32_Global plan.offsets) (i + 1))
+        <= UInt32.t'int (Seq.get (view_Vec_u32_Global plan.offsets) i) + 1)
+      | Err'1 _ -> true
+      end)}
     (! return {result}) ]

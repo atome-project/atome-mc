@@ -1,0 +1,27 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 96 0 96 47 *)
+
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 99 27 99 29
+let%span sestimator'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 98 27 98 28
+let%span sestimator'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 91 10 94 1
+
+use creusot.int.Int8
+use creusot.prelude.Any
+use int.Int
+
+type t_Sense = Positive | Negative
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let surface_current_sign [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 96 0 96 47]
+  (sense: t_Sense) (return (x: Int8.t)) = (! bb0
+  [ bb0 = any [ br0 -> {sense = Positive} (! bb4) | br1 -> {sense = Negative} (! bb3) ]
+  | bb3 = s0 [ s0 = [ &_ret <- [%#sestimator] (-1: Int8.t) ] s1 | s1 = return {_ret} ]
+  | bb4 = s0 [ s0 = [ &_ret <- [%#sestimator'0] (1: Int8.t) ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: Int8.t = Any.any_l () | & sense: t_Sense = sense ])
+  [ return (result: Int8.t) -> {[@stop_split] [@expl:surface_current_sign ensures] [%#sestimator'1] match sense with
+      | Positive -> Int8.to_int result = 1
+      | Negative -> Int8.to_int result = - 1
+      end}
+    (! return {result}) ]

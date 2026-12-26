@@ -1,22 +1,50 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 169 4 169 44 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 192 4 192 44 *)
 
 (* rng::StreamAllocator *)
 
-let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 167 14 167 48
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 192 32 192 36
+let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 190 14 190 48
+let%span srng'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 148 20 148 69
 
 use creusot.int.UInt64
 use creusot.prelude.Any
+use int.Int
 
 type t_StreamAllocator = { stride: UInt64.t; histories_per_batch: UInt64.t }
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate invariant_StreamAllocator [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 147 4 147 30] (self: t_StreamAllocator) =
+  [%#srng'1] gt_log_Int (UInt64.t'int self.stride) 0 /\ gt_log_Int (UInt64.t'int self.histories_per_batch) 0
+
+predicate inv_StreamAllocator (_1: t_StreamAllocator)
+
+axiom inv_axiom [@rewrite]: forall _1: t_StreamAllocator [inv_StreamAllocator _1]. inv_StreamAllocator _1
+    = invariant_StreamAllocator _1
+
+predicate invariant_ref_StreamAllocator [@inline:trivial] (self: t_StreamAllocator) =
+  [%#sinvariant] inv_StreamAllocator self
+
+meta "rewrite_def" predicate invariant_ref_StreamAllocator
+
+predicate inv_ref_StreamAllocator [@inline:trivial] (_1: t_StreamAllocator) = invariant_ref_StreamAllocator _1
+
+meta "rewrite_def" predicate inv_ref_StreamAllocator
 
 meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let histories_per_batch'0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 169 4 169 44]
-  (self: t_StreamAllocator) (return (x: UInt64.t)) = (! bb0
+let histories_per_batch'0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 192 4 192 44]
+  (self: t_StreamAllocator) (return (x: UInt64.t)) =
+{[@stop_split] [@expl:histories_per_batch 'self' type invariant] [%#srng] inv_ref_StreamAllocator self}
+  (! bb0
   [ bb0 = s0 [ s0 = [ &_ret <- self.histories_per_batch ] s1 | s1 = return {_ret} ] ]
   [ & _ret: UInt64.t = Any.any_l () | & self: t_StreamAllocator = self ])
-  [ return (result: UInt64.t) -> {[@stop_split] [@expl:histories_per_batch ensures] [%#srng] result
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:histories_per_batch ensures] [%#srng'0] result
     = self.histories_per_batch}
     (! return {result}) ]

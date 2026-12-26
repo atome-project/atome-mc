@@ -2,12 +2,20 @@
   "profile": [],
   "proofs": {
     "Coma": {
-      "vc_deref_Vec_TallyKey_Global": { "prover": "alt-ergo", "time": 0.047 },
-      "vc_iter_TallyKey": { "prover": "alt-ergo", "time": 0.05 },
-      "vc_register": {
-        "tactic": "split_vc",
-        "children": [ null, { "prover": "alt-ergo", "time": 0.047 } ]
-      }
+      "vc_clone_EstimatorKind": { "prover": "alt-ergo", "time": 0.027 },
+      "vc_clone_TallyId": { "prover": "alt-ergo", "time": 0.044 },
+      "vc_clone_TallyKey": { "prover": "alt-ergo", "time": 0.027 },
+      "vc_clone_u32": { "prover": "alt-ergo", "time": 0.044 },
+      "vc_default_Score": { "prover": "alt-ergo", "time": 0.027 },
+      "vc_deref_Vec_TallyKey_Global": { "prover": "alt-ergo", "time": 0.032 },
+      "vc_elim_Some": { "prover": "alt-ergo", "time": 0.028 },
+      "vc_eq_ref_TallyKey": { "prover": "alt-ergo", "time": 0.031 },
+      "vc_get_TallyKey": { "prover": "alt-ergo", "time": 0.028 },
+      "vc_len_Score": { "prover": "alt-ergo", "time": 0.034 },
+      "vc_len_TallyKey": { "prover": "alt-ergo", "time": 0.027 },
+      "vc_push_Score": { "prover": "alt-ergo", "time": 0.027 },
+      "vc_push_TallyKey": { "prover": "alt-ergo", "time": 0.027 },
+      "vc_register": { "prover": "cvc5", "time": 0.557 }
     }
   }
 }

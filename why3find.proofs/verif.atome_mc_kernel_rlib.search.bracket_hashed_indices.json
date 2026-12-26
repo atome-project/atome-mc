@@ -1,0 +1,15 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_as_slice": { "prover": "alt-ergo", "time": 0.025 },
+      "vc_bracket_hashed_indices_H": { "prover": "z3", "time": 0.156 },
+      "vc_float_to_bin_H": { "prover": "alt-ergo", "time": 0.026 },
+      "vc_len_f64": { "prover": "alt-ergo", "time": 0.025 },
+      "vc_len_u32": { "prover": "alt-ergo", "time": 0.028 },
+      "vc_min_usize": { "prover": "alt-ergo", "time": 0.027 },
+      "vc_saturating_add": { "prover": "alt-ergo", "time": 0.027 },
+      "vc_u32_to_usize": { "prover": "alt-ergo", "time": 0.03 }
+    }
+  }
+}

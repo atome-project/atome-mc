@@ -1,4 +1,4 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 167 29 167 36 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 238 29 238 36 *)
 
 (* <tracking::CsTracker as std::default::Default> *)
 
@@ -8,7 +8,7 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let default_CsTracker [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 167 29 167 36]
+let default_CsTracker [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 238 29 238 36]
   (return (x: ())) = (! bb0
   [ bb0 = s0 [ s0 = [ &_ret <- () ] s1 | s1 = return {_ret} ] ] [ & _ret: () = Any.any_l () ])
   [ return (result: ()) -> (! return {result}) ]

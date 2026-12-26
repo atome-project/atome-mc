@@ -1,0 +1,35 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 74 0 74 67 *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 71 11 72 43
+let%span sestimator'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 73 10 73 80
+
+use real.Real
+
+predicate ge_log_Real [@inline:trivial] (self: Real.real) (other: Real.real) = [%#sord] Real.(<=) other self
+
+meta "rewrite_def" predicate ge_log_Real
+
+predicate gt_log_Real [@inline:trivial] (self: Real.real) (other: Real.real) = [%#sord'0] Real.(<) other self
+
+meta "rewrite_def" predicate gt_log_Real
+
+type tup3_Real_Real_Real = { f0: Real.real; f1: Real.real; f2: Real.real }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant weight : Real.real
+
+constant xs_r : Real.real
+
+constant xs_t : Real.real
+
+function collision_bounded_real [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 74 0 74 67] (weight: Real.real) (xs_r: Real.real) (xs_t: Real.real) : ()
+
+goal vc_collision_bounded_real: ([%#sestimator] ge_log_Real weight Real.zero
+    /\ gt_log_Real xs_t Real.zero /\ Real.(<=) Real.zero xs_r /\ Real.(<=) xs_r xs_t)
+  -> ([@stop_split] [@expl:collision_bounded_real ensures] [%#sestimator'0] Real.(<=) Real.zero (Real.(/) (Real.(*) weight xs_r) xs_t)
+  /\ Real.(<=) (Real.(/) (Real.(*) weight xs_r) xs_t) weight)

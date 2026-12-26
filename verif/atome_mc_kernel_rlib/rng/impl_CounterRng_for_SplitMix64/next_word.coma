@@ -1,36 +1,40 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 319 4 319 51 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 406 4 406 51 *)
 
 (* <rng::SplitMix64 as rng::CounterRng> *)
 
 let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 438 26 438 48
 let%span snum'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 438 26 438 48
-let%span soption = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 49 19 49 79
-let%span soption'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 50 18 53 9
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
 let%span sconvert = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 100 19 100 61
 let%span sconvert'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 101 18 101 69
 let%span sconvert'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 242 18 242 31
-let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 320 11 320 64
-let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 321 36 321 69
-let%span srng'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 321 36 321 76
-let%span srng'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 323 53 323 54
-let%span srng'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 323 27 323 55
-let%span srng'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 324 71 324 77
-let%span srng'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 324 45 324 78
-let%span srng'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 324 20 324 79
-let%span srng'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 325 19 325 31
-let%span srng'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 319 31 319 51
-let%span srng'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 319 4 319 51
-let%span srng'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 320 34 320 41
+let%span soption = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 49 19 49 79
+let%span soption'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 50 18 53 9
+let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 407 11 407 64
+let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 408 36 408 69
+let%span srng'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 408 36 408 76
+let%span srng'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 410 53 410 54
+let%span srng'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 410 27 410 55
+let%span srng'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 411 71 411 77
+let%span srng'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 411 45 411 78
+let%span srng'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 411 20 411 79
+let%span srng'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 412 19 412 31
+let%span srng'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 406 31 406 51
+let%span srng'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 391 14 391 74
+let%span srng'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 392 14 405 5
+let%span srng'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 406 4 406 51
+let%span srng'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 407 34 407 41
 
 use creusot.int.UInt64
 use creusot.prelude.Any
 use creusot.prelude.MutBorrow
 use creusot.prelude.Char
 use seq.Seq
+use int.Int
 
 type closure0 = { c0: UInt64.t }
 
-let closure0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 320 34 320 41] [@coma:extspec]
+let closure0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 407 34 407 41] [@coma:extspec]
   (self: closure0) (limit: UInt64.t) (return (x: bool)) = bb0
   [ bb0 = s0 [ s0 = [ &_ret <- UInt64.ge self.c0 limit ] s1 | s1 = return {_ret} ] ]
   [ & _ret: bool = Any.any_l () | & self: closure0 = self | & limit: UInt64.t = limit ]
@@ -45,7 +49,7 @@ type t_Option_u64 = None | Some UInt64.t
 type t_SplitMix64 = { origin: UInt64.t; counter: UInt64.t; limit: t_Option_u64 }
 
 predicate precondition_closure0 (self: closure0) (args: UInt64.t) =
-  [%#srng'10] let limit'0 = args in closure0'pre self limit'0
+  [%#srng'12] let limit'0 = args in closure0'pre self limit'0
 
 meta "rewrite_def" predicate precondition_closure0
 
@@ -54,7 +58,7 @@ predicate resolve_closure0 [@inline:trivial] (_1: closure0) = true
 meta "rewrite_def" predicate resolve_closure0
 
 predicate postcondition_once_closure0 (self: closure0) (args: UInt64.t) (result: bool) =
-  [%#srng'10] let limit'0 = args in closure0'post'return self limit'0 result
+  [%#srng'12] let limit'0 = args in closure0'post'return self limit'0 result
 
 meta "rewrite_def" predicate postcondition_once_closure0
 
@@ -120,7 +124,7 @@ let wrapping_add (self: UInt64.t) (rhs: UInt64.t) (return (x: UInt64.t)) = any
   [ return (result: UInt64.t) -> {[@stop_split] [@expl:wrapping_add ensures] [%#snum] result = UInt64.add self rhs}
     (! return {result}) ]
 
-constant const_GOLDEN: UInt64.t = [%#srng'9] (11400714819323198485: UInt64.t)
+constant const_GOLDEN: UInt64.t = [%#srng'11] (11400714819323198485: UInt64.t)
 
 let wrapping_mul (self: UInt64.t) (rhs: UInt64.t) (return (x: UInt64.t)) = any
   [ return (result: UInt64.t) -> {[@stop_split] [@expl:wrapping_mul ensures] [%#snum'0] result = UInt64.mul self rhs}
@@ -149,28 +153,32 @@ axiom inv_axiom'0 [@rewrite]: forall _1: t_Result_u64_McError [inv_Result_u64_Mc
       | Err f0 -> inv_McError f0
       end
 
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
 meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let next_word_SplitMix64 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 319 4 319 51]
+let next_word_SplitMix64 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 406 4 406 51]
   (self: MutBorrow.t t_SplitMix64) (return (x: t_Result_u64_McError)) = (! bb0
   [ bb0 = s0
-    [ s0 = [ &_5 <- { c0 = self.current.counter } ] s1
-    | s1 = is_some_and_u64 [%#srng] {self.current.limit} {_5} (fun (_x: bool) -> [ &_3 <- _x ] s2)
-    | s2 = any [ br0 -> {_3 = false} (! bb6) | br1 -> {_3} (! bb2) ] ]
+    [ s0 = [ &_9 <- { c0 = self.current.counter } ] s1
+    | s1 = is_some_and_u64 [%#srng] {self.current.limit} {_9} (fun (_x: bool) -> [ &_7 <- _x ] s2)
+    | s2 = any [ br0 -> {_7 = false} (! bb6) | br1 -> {_7} (! bb2) ] ]
   | bb2 = s0
     [ s0 = -{resolve_refmut_SplitMix64 self}- s1
-    | s1 = [ &_11 <- [%#srng'0] "bounded random stream exhausted" ] s2
-    | s2 = into_ref_str [%#srng'1] {_11} (fun (_x: t_String) -> [ &_9 <- _x ] s3)
-    | s3 = [ &_8 <- Rng _9 ] s4
-    | s4 = [ &_ret <- Err _8 ] s5
+    | s1 = [ &_15 <- [%#srng'0] "bounded random stream exhausted" ] s2
+    | s2 = into_ref_str [%#srng'1] {_15} (fun (_x: t_String) -> [ &_13 <- _x ] s3)
+    | s3 = [ &_12 <- Rng _13 ] s4
+    | s4 = [ &_ret <- Err _12 ] s5
     | s5 = return {_ret} ]
   | bb6 = s0
     [ s0 = wrapping_add [%#srng'3] {self.current.counter} {[%#srng'2] (1: UInt64.t)}
         (fun (_x: UInt64.t) -> [ &next_counter <- _x ] s1)
-    | s1 = wrapping_mul [%#srng'5] {next_counter} {[%#srng'4] const_GOLDEN} (fun (_x: UInt64.t) -> [ &_16 <- _x ] s2)
-    | s2 = wrapping_add [%#srng'6] {self.current.origin} {_16} (fun (_x: UInt64.t) -> [ &state <- _x ] s3)
+    | s1 = wrapping_mul [%#srng'5] {next_counter} {[%#srng'4] const_GOLDEN} (fun (_x: UInt64.t) -> [ &_20 <- _x ] s2)
+    | s2 = wrapping_add [%#srng'6] {self.current.origin} {_20} (fun (_x: UInt64.t) -> [ &state <- _x ] s3)
     | s3 = mix64 [%#srng'7] {state} (fun (_x: UInt64.t) -> [ &word <- _x ] s4)
     | s4 = [ &self <- { self with current = { self.current with counter = next_counter } } ] s5
     | s5 = -{resolve_refmut_SplitMix64 self}- s6
@@ -178,15 +186,29 @@ let next_word_SplitMix64 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/
     | s7 = return {_ret} ] ]
   [ & _ret: t_Result_u64_McError = Any.any_l ()
   | & self: MutBorrow.t t_SplitMix64 = self
-  | & _3: bool = Any.any_l ()
-  | & _5: closure0 = Any.any_l ()
-  | & _8: t_McError = Any.any_l ()
-  | & _9: t_String = Any.any_l ()
-  | & _11: string = Any.any_l ()
+  | & _7: bool = Any.any_l ()
+  | & _9: closure0 = Any.any_l ()
+  | & _12: t_McError = Any.any_l ()
+  | & _13: t_String = Any.any_l ()
+  | & _15: string = Any.any_l ()
   | & next_counter: UInt64.t = Any.any_l ()
   | & state: UInt64.t = Any.any_l ()
-  | & _16: UInt64.t = Any.any_l ()
+  | & _20: UInt64.t = Any.any_l ()
   | & word: UInt64.t = Any.any_l () ])
   [ return (result: t_Result_u64_McError) ->
-  {[@stop_split] [@expl:next_word result type invariant] [%#srng'8] inv_Result_u64_McError result}
+  {[@stop_split] [@expl:next_word_SplitMix64 ensures] ([@stop_split] [@expl:next_word result type invariant] [%#srng'8] inv_Result_u64_McError result)
+    /\ ([@stop_split] [@expl:next_word ensures #0] [%#srng'9] self.final.origin = self.current.origin
+      /\ self.final.limit = self.current.limit)
+    /\ ([@stop_split] [@expl:next_word ensures #1] [%#srng'10] match result with
+      | Ok _ -> match self.current.limit with
+        | Some limit'0 -> UInt64.t'int self.current.counter < UInt64.t'int limit'0
+        /\ UInt64.t'int self.final.counter = UInt64.t'int self.current.counter + 1
+        | None -> true
+        end
+      | Err _ -> match self.current.limit with
+        | Some limit'0 -> ge_log_Int (UInt64.t'int self.current.counter) (UInt64.t'int limit'0)
+        /\ self.final.counter = self.current.counter
+        | None -> false
+        end
+      end)}
     (! return {result}) ]

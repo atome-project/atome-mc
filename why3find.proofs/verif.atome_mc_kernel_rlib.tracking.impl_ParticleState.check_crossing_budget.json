@@ -1,0 +1,10 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_check_crossing_budget": { "prover": "z3", "time": 0.013 },
+      "vc_from_String": { "prover": "alt-ergo", "time": 0.03 },
+      "vc_into_ref_str": { "prover": "alt-ergo", "time": 0.037 }
+    }
+  }
+}

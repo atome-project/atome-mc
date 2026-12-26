@@ -1,0 +1,11 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_hex_pin_count_strictly_increasing": {
+        "prover": "z3",
+        "time": 0.01
+      }
+    }
+  }
+}

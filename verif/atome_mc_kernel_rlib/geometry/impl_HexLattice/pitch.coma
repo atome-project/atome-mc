@@ -1,22 +1,46 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 254 4 254 30 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 369 4 369 30 *)
 
 (* geometry::HexLattice *)
 
-let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 252 14 252 34
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 369 18 369 22
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 367 14 367 34
+let%span sgeometry'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 324 20 324 49
+let%span sgeometry'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 369 4 369 30
 
 use creusot.float.Float64
 use creusot.int.UInt32
 use creusot.prelude.Any
+use int.Int
 
 type t_HexLattice = { pitch: Float64.t; rings: UInt32.t }
+
+constant const_MAX_HEX_RINGS: UInt32.t = [%#sgeometry'2] (256: UInt32.t)
+
+predicate invariant_HexLattice [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 323 4 323 30] (self: t_HexLattice) =
+  [%#sgeometry'1] UInt32.t'int self.rings <= UInt32.t'int const_MAX_HEX_RINGS
+
+predicate inv_HexLattice (_1: t_HexLattice)
+
+axiom inv_axiom [@rewrite]: forall _1: t_HexLattice [inv_HexLattice _1]. inv_HexLattice _1 = invariant_HexLattice _1
+
+predicate invariant_ref_HexLattice [@inline:trivial] (self: t_HexLattice) = [%#sinvariant] inv_HexLattice self
+
+meta "rewrite_def" predicate invariant_ref_HexLattice
+
+predicate inv_ref_HexLattice [@inline:trivial] (_1: t_HexLattice) = invariant_ref_HexLattice _1
+
+meta "rewrite_def" predicate inv_ref_HexLattice
 
 meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let pitch'0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 254 4 254 30]
-  (self: t_HexLattice) (return (x: Float64.t)) = (! bb0
+let pitch'0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 369 4 369 30]
+  (self: t_HexLattice) (return (x: Float64.t)) =
+{[@stop_split] [@expl:pitch 'self' type invariant] [%#sgeometry] inv_ref_HexLattice self}
+  (! bb0
   [ bb0 = s0 [ s0 = [ &_ret <- self.pitch ] s1 | s1 = return {_ret} ] ]
   [ & _ret: Float64.t = Any.any_l () | & self: t_HexLattice = self ])
-  [ return (result: Float64.t) -> {[@stop_split] [@expl:pitch ensures] [%#sgeometry] result = self.pitch}
+  [ return (result: Float64.t) -> {[@stop_split] [@expl:pitch ensures] [%#sgeometry'0] result = self.pitch}
     (! return {result}) ]

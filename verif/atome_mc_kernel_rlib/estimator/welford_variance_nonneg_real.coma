@@ -1,0 +1,27 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 84 0 84 54 *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 82 11 82 55
+let%span sestimator'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 83 10 83 54
+
+use real.Real
+use real.FromInt
+
+predicate ge_log_Real [@inline:trivial] (self: Real.real) (other: Real.real) = [%#sord] Real.(<=) other self
+
+meta "rewrite_def" predicate ge_log_Real
+
+type tup2_Real_Real = { f0: Real.real; f1: Real.real }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant m2 : Real.real
+
+constant n : Real.real
+
+function welford_variance_nonneg_real [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 84 0 84 54] (m2: Real.real) (n: Real.real) : ()
+
+goal vc_welford_variance_nonneg_real: ([%#sestimator] ge_log_Real m2 Real.zero /\ ge_log_Real n (FromInt.from_int 2))
+  -> ([@stop_split] [@expl:welford_variance_nonneg_real ensures] [%#sestimator'0] ge_log_Real (Real.(/) m2 (Real.(*) n (Real.(-) n Real.one))) Real.zero)

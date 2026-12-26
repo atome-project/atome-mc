@@ -1,12 +1,16 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 319 4 319 51 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 406 4 406 51 *)
 
 (* <rng::SplitMix64 as rng::CounterRng> *)
 
-let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 319 31 319 51
-let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 245 31 245 51
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 406 31 406 51
+let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 391 14 391 74
+let%span srng'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 392 14 405 5
+let%span srng'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 293 31 293 51
 
 use creusot.prelude.MutBorrow
 use creusot.int.UInt64
+use int.Int
 
 type t_Option_u64 = None | Some UInt64.t
 
@@ -48,10 +52,26 @@ axiom inv_axiom'0 [@rewrite]: forall _1: t_Result_u64_McError [inv_Result_u64_Mc
       | Err f0 -> inv_McError f0
       end
 
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
 meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
 goal refines:
   forall self: MutBorrow.t t_SplitMix64. forall result: t_Result_u64_McError. ([%#srng] inv_Result_u64_McError result)
-      -> ([%#srng'0] inv_Result_u64_McError result)
+        /\ ([%#srng'0] self.final.origin = self.current.origin /\ self.final.limit = self.current.limit)
+        /\ ([%#srng'1] match result with
+          | Ok _ -> match self.current.limit with
+            | Some limit'0 -> UInt64.t'int self.current.counter < UInt64.t'int limit'0
+            /\ UInt64.t'int self.final.counter = UInt64.t'int self.current.counter + 1
+            | None -> true
+            end
+          | Err _ -> match self.current.limit with
+            | Some limit'0 -> ge_log_Int (UInt64.t'int self.current.counter) (UInt64.t'int limit'0)
+            /\ self.final.counter = self.current.counter
+            | None -> false
+            end
+          end) -> ([%#srng'2] inv_Result_u64_McError result)

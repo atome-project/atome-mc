@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Pinned strictly for local Creusot 0.16 / Kani verification, identical to
+# atome-core and atome-nuclear. CI jobs pin RUSTUP_TOOLCHAIN=stable explicitly
+# (see .github/workflows/ci.yml); ordinary downstream builds use stable >= 1.89.
+[toolchain]
+channel = "nightly-2026-10-26"
+components = ["rustfmt", "clippy"]

@@ -1,14 +1,24 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 152 28 152 45 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 242 28 242 45 *)
 
 (* <estimator::TallyStore as std::clone::Clone> *)
 
+let%span slib = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-proc-0.16.0/src/lib.rs" 94 0 94 44
+let%span slib'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-proc-0.16.0/src/lib.rs" 94 0 94 44
+let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 89 26 89 33
+let%span snum'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 66 28 66 33
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
 let%span svec = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 247 18 247 22
 let%span svec'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 248 18 248 18
 let%span svec'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 18 14 18 41
-let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 156 4 156 23
-let%span sestimator'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 158 4 158 22
-let%span sestimator'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 78 16 78 21
-let%span sestimator'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 105 28 105 45
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 246 4 246 23
+let%span sestimator'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 248 4 248 22
+let%span sestimator'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 242 28 242 45
+let%span sestimator'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 155 8 155 35
+let%span sestimator'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 189 28 189 45
+let%span sestimator'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 110 8 110 35
+let%span sestimator'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 131 8 131 35
+let%span sestimator'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 256 12 258 81
+let%span sestimator'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 130 8 130 39
 
 use seq.Seq
 use creusot.int.UInt32
@@ -37,13 +47,60 @@ axiom view_Vec_TallyKey_Global_spec:
   forall self: t_Vec_TallyKey_Global [view_Vec_TallyKey_Global self]. [%#svec'1] Seq.length (view_Vec_TallyKey_Global self)
     <= UInt64.t'int const_MAX
 
-predicate postcondition_clone (self: ()) (args: t_TallyKey) (result: t_TallyKey) =
-  [%#sestimator'1] let self'0 = args in true
+predicate postcondition_clone (self: ()) (args: UInt32.t) (result: UInt32.t) =
+  let self'0 = args in [%#snum] result = self'0
 
 meta "rewrite_def" predicate postcondition_clone
 
+predicate postcondition_clone'0 (self: ()) (args: t_TallyId) (result: t_TallyId) =
+  [%#sestimator'4] let self'0 = args in [%#sestimator'4] postcondition_clone () self'0.cell result.cell
+  /\ postcondition_clone () self'0.reaction result.reaction
+  /\ postcondition_clone () self'0.energy_bin result.energy_bin
+
+meta "rewrite_def" predicate postcondition_clone'0
+
+type tup2_EstimatorKind_EstimatorKind = { f0: t_EstimatorKind; f1: t_EstimatorKind }
+
+predicate postcondition_clone'1 (self: ()) (args: t_EstimatorKind) (result: t_EstimatorKind) =
+  [%#sestimator'5] let self'0 = args in [%#sestimator'5] match { f0 = self'0; f1 = result } with
+    | {f0 = TrackLength; f1 = TrackLength} -> true
+    | {f0 = Collision; f1 = Collision} -> true
+    | {f0 = SurfaceCurrent; f1 = SurfaceCurrent} -> true
+    | _ -> false
+    end
+
+meta "rewrite_def" predicate postcondition_clone'1
+
+predicate postcondition_clone'2 (self: ()) (args: t_TallyKey) (result: t_TallyKey) =
+  [%#sestimator'2] let self'0 = args in [%#sestimator'2] postcondition_clone'0 () self'0.id result.id
+  /\ postcondition_clone'1 () self'0.kind result.kind
+
+meta "rewrite_def" predicate postcondition_clone'2
+
+let clone_u32 (self: UInt32.t) (return (x: UInt32.t)) = any
+  [ return (result: UInt32.t) -> {[@stop_split] [@expl:clone ensures] [%#snum] result = self} (! return {result}) ]
+
+let clone_TallyId (self: t_TallyId) (return (x: t_TallyId)) = any
+  [ return (result: t_TallyId) ->
+  {[@stop_split] [@expl:clone ensures] [%#sestimator'4] postcondition_clone () self.cell result.cell
+    /\ postcondition_clone () self.reaction result.reaction /\ postcondition_clone () self.energy_bin result.energy_bin}
+    (! return {result}) ]
+
+let clone_EstimatorKind (self: t_EstimatorKind) (return (x: t_EstimatorKind)) = any
+  [ return (result: t_EstimatorKind) -> {[@stop_split] [@expl:clone ensures] [%#sestimator'5] match { f0 = self;
+                                                                                                      f1 = result } with
+      | {f0 = TrackLength; f1 = TrackLength} -> true
+      | {f0 = Collision; f1 = Collision} -> true
+      | {f0 = SurfaceCurrent; f1 = SurfaceCurrent} -> true
+      | _ -> false
+      end}
+    (! return {result}) ]
+
 let clone_TallyKey (self: t_TallyKey) (return (x: t_TallyKey)) = any
-  [ return (result: t_TallyKey) -> (! return {result}) ]
+  [ return (result: t_TallyKey) ->
+  {[@stop_split] [@expl:clone ensures] [%#sestimator'2] postcondition_clone'0 () self.id result.id
+    /\ postcondition_clone'1 () self.kind result.kind}
+    (! return {result}) ]
 
 let clone_Vec_TallyKey_Global (self: t_Vec_TallyKey_Global) (return (x: t_Vec_TallyKey_Global)) = any
   [ return (result: t_Vec_TallyKey_Global) ->
@@ -51,7 +108,7 @@ let clone_Vec_TallyKey_Global (self: t_Vec_TallyKey_Global) (return (x: t_Vec_Ta
       = Seq.length (view_Vec_TallyKey_Global result))
     /\ ([@stop_split] [@expl:clone ensures #1] [%#svec'0] forall i: int. 0 <= i
         /\ i < Seq.length (view_Vec_TallyKey_Global self)
-      -> postcondition_clone () (Seq.get (view_Vec_TallyKey_Global self) i) (Seq.get (view_Vec_TallyKey_Global result) i))}
+      -> postcondition_clone'2 () (Seq.get (view_Vec_TallyKey_Global self) i) (Seq.get (view_Vec_TallyKey_Global result) i))}
     (! return {result}) ]
 
 type t_Score = { value: Float64.t; events: UInt64.t; mean: Float64.t; m2: Float64.t }
@@ -62,10 +119,10 @@ axiom view_Vec_Score_Global_spec:
   forall self: t_Vec_Score_Global [view_Vec_Score_Global self]. [%#svec'1] Seq.length (view_Vec_Score_Global self)
     <= UInt64.t'int const_MAX
 
-predicate postcondition_clone'0 (self: ()) (args: t_Score) (result: t_Score) =
-  [%#sestimator'2] let self'0 = args in true
+predicate postcondition_clone'3 (self: ()) (args: t_Score) (result: t_Score) =
+  [%#sestimator'3] let self'0 = args in true
 
-meta "rewrite_def" predicate postcondition_clone'0
+meta "rewrite_def" predicate postcondition_clone'3
 
 let clone_Score (self: t_Score) (return (x: t_Score)) = any [ return (result: t_Score) -> (! return {result}) ]
 
@@ -75,15 +132,60 @@ let clone_Vec_Score_Global (self: t_Vec_Score_Global) (return (x: t_Vec_Score_Gl
       = Seq.length (view_Vec_Score_Global result))
     /\ ([@stop_split] [@expl:clone ensures #1] [%#svec'0] forall i: int. 0 <= i
         /\ i < Seq.length (view_Vec_Score_Global self)
-      -> postcondition_clone'0 () (Seq.get (view_Vec_Score_Global self) i) (Seq.get (view_Vec_Score_Global result) i))}
+      -> postcondition_clone'3 () (Seq.get (view_Vec_Score_Global self) i) (Seq.get (view_Vec_Score_Global result) i))}
     (! return {result}) ]
+
+type t_TallyIdDeepModel = { cell'0: int; reaction'0: int; energy_bin'0: int }
+
+type t_EstimatorKindDeepModel = TrackLength'0 | Collision'0 | SurfaceCurrent'0
+
+type t_TallyKeyDeepModel = { id'0: t_TallyIdDeepModel; kind'0: t_EstimatorKindDeepModel }
+
+function deep_model_u32 [@inline:trivial] (self: UInt32.t) : int = [%#snum'0] UInt32.t'int self
+
+meta "rewrite_def" function deep_model_u32
+
+function deep_model_TallyId [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 109 8 109 39] (self: t_TallyId) : t_TallyIdDeepModel
+ = [%#slib'0] { cell'0 = deep_model_u32 self.cell;
+                reaction'0 = deep_model_u32 self.reaction;
+                energy_bin'0 = deep_model_u32 self.energy_bin }
+
+function deep_model_EstimatorKind [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 130 8 130 39] (self: t_EstimatorKind) : t_EstimatorKindDeepModel
+ = [%#sestimator'7] match self with
+    | TrackLength -> TrackLength'0
+    | Collision -> Collision'0
+    | SurfaceCurrent -> SurfaceCurrent'0
+    end
+
+function deep_model_TallyKey [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 154 8 154 39] (self: t_TallyKey) : t_TallyKeyDeepModel
+ = [%#slib] { id'0 = deep_model_TallyId self.id; kind'0 = deep_model_EstimatorKind self.kind }
+
+predicate invariant_TallyStore [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 254 4 254 30] (self: t_TallyStore) =
+  [%#sestimator'6] Seq.length (view_Vec_TallyKey_Global self.keys) = Seq.length (view_Vec_Score_Global self.scores)
+  /\ (forall i: int, j: int. 0 <= i /\ i < j /\ j < Seq.length (view_Vec_TallyKey_Global self.keys)
+    -> deep_model_TallyKey (Seq.get (view_Vec_TallyKey_Global self.keys) i)
+    <> deep_model_TallyKey (Seq.get (view_Vec_TallyKey_Global self.keys) j))
+
+predicate inv_TallyStore (_1: t_TallyStore)
+
+axiom inv_axiom [@rewrite]: forall _1: t_TallyStore [inv_TallyStore _1]. inv_TallyStore _1 = invariant_TallyStore _1
+
+predicate invariant_ref_TallyStore [@inline:trivial] (self: t_TallyStore) = [%#sinvariant] inv_TallyStore self
+
+meta "rewrite_def" predicate invariant_ref_TallyStore
+
+predicate inv_ref_TallyStore [@inline:trivial] (_1: t_TallyStore) = invariant_ref_TallyStore _1
+
+meta "rewrite_def" predicate inv_ref_TallyStore
 
 meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let clone_TallyStore [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 152 28 152 45]
-  (self: t_TallyStore) (return (x: t_TallyStore)) = (! bb0
+let clone_TallyStore [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 242 28 242 45]
+  (self: t_TallyStore) (return (x: t_TallyStore)) =
+{[@stop_split] [@expl:clone 'self' type invariant] [%#sestimator'1] inv_ref_TallyStore self}
+  (! bb0
   [ bb0 = s0
     [ s0 = [ &_4 <- self.keys ] s1
     | s1 = clone_Vec_TallyKey_Global [%#sestimator] {_4} (fun (_x: t_Vec_TallyKey_Global) -> [ &_2 <- _x ] s2)
@@ -96,4 +198,7 @@ let clone_TallyStore [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crat
   | & _2: t_Vec_TallyKey_Global = Any.any_l ()
   | & _4: t_Vec_TallyKey_Global = Any.any_l ()
   | & _5: t_Vec_Score_Global = Any.any_l ()
-  | & _7: t_Vec_Score_Global = Any.any_l () ]) [ return (result: t_TallyStore) -> (! return {result}) ]
+  | & _7: t_Vec_Score_Global = Any.any_l () ])
+  [ return (result: t_TallyStore) ->
+  {[@stop_split] [@expl:clone result type invariant] [%#sestimator'1] inv_TallyStore result}
+    (! return {result}) ]

@@ -1,8 +1,8 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 488 4 488 37 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 650 4 650 37 *)
 
 (* geometry::Point *)
 
-let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 489 8 489 22
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 651 8 651 22
 
 use creusot.float.Float64
 use creusot.prelude.Any
@@ -16,7 +16,7 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let norm_squared [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 488 4 488 37]
+let norm_squared [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 650 4 650 37]
   (self: t_Point) (return (x'0: Float64.t)) = (! bb0
   [ bb0 = s0 [ s0 = dot [%#sgeometry] {self} {self} (fun (_x: Float64.t) -> [ &_ret <- _x ] s1) | s1 = return {_ret} ] ]
   [ & _ret: Float64.t = Any.any_l () | & self: t_Point = self ]) [ return (result: Float64.t) -> (! return {result}) ]

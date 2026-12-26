@@ -1,0 +1,29 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 63 0 63 67 *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 61 11 61 79
+let%span sestimator'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 62 10 62 44
+
+use real.Real
+
+predicate ge_log_Real [@inline:trivial] (self: Real.real) (other: Real.real) = [%#sord] Real.(<=) other self
+
+meta "rewrite_def" predicate ge_log_Real
+
+type tup3_Real_Real_Real = { f0: Real.real; f1: Real.real; f2: Real.real }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant weight : Real.real
+
+constant path : Real.real
+
+constant xs : Real.real
+
+function track_length_nonneg_real [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 63 0 63 67] (weight: Real.real) (path: Real.real) (xs: Real.real) : ()
+
+goal vc_track_length_nonneg_real: ([%#sestimator] ge_log_Real weight Real.zero
+    /\ ge_log_Real path Real.zero /\ ge_log_Real xs Real.zero)
+  -> ([@stop_split] [@expl:track_length_nonneg_real ensures] [%#sestimator'0] ge_log_Real (Real.(*) (Real.(*) weight path) xs) Real.zero)

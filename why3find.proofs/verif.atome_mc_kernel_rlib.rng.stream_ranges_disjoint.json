@@ -1,0 +1,8 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_stream_ranges_disjoint": { "prover": "z3", "time": 0.006 }
+    }
+  }
+}

@@ -1,12 +1,12 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 59 27 59 42 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 71 27 71 42 *)
 
 (* <tracking::Hit as std::fmt::Debug> *)
 
 let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 98 20 98 44
-let%span stracking = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 59 27 59 42
-let%span stracking'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 62 4 62 21
-let%span stracking'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 64 4 64 26
-let%span stracking'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 66 4 66 20
+let%span stracking = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 71 27 71 42
+let%span stracking'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 74 4 74 21
+let%span stracking'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 76 4 76 26
+let%span stracking'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 78 4 78 20
 
 use creusot.float.Float64
 use creusot.int.UInt64
@@ -53,7 +53,7 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let fmt_Hit [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 59 27 59 42]
+let fmt_Hit [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 71 27 71 42]
   (self: t_Hit) (f: MutBorrow.t t_Formatter) (return (x: t_Result_unit_Error)) =
 {[@stop_split] [@expl:fmt 'f' type invariant] [%#stracking] inv_refmut_Formatter f}
   (! bb0

@@ -1,0 +1,13 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_elim_Not": { "prover": "alt-ergo", "time": 0.017 },
+      "vc_elim_Op": { "prover": "alt-ergo", "time": 0.016 },
+      "vc_elim_Region": { "prover": "alt-ergo", "time": 0.016 },
+      "vc_saturating_add": { "prover": "alt-ergo", "time": 0.016 },
+      "vc_validate_refs": { "prover": "alt-ergo", "time": 0.016 },
+      "vc_validate_refs'0": { "prover": "alt-ergo", "time": 0.028 }
+    }
+  }
+}

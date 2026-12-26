@@ -1,17 +1,32 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 63 16 63 21 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 131 8 131 35 *)
 
 (* <estimator::EstimatorKind as std::clone::Clone> *)
+
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 131 8 131 35
 
 use creusot.prelude.Any
 
 type t_EstimatorKind = TrackLength | Collision | SurfaceCurrent
 
+type tup2_EstimatorKind_EstimatorKind = { f0: t_EstimatorKind; f1: t_EstimatorKind }
+
 meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let clone_EstimatorKind [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 63 16 63 21]
+let clone_EstimatorKind [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 131 8 131 35]
   (self: t_EstimatorKind) (return (x: t_EstimatorKind)) = (! bb0
-  [ bb0 = s0 [ s0 = [ &_ret <- self ] s1 | s1 = return {_ret} ] ]
+  [ bb0 = any
+    [ br0 -> {self = TrackLength} (! bb6) | br1 -> {self = Collision} (! bb5) | br2 -> {self = SurfaceCurrent} (! bb4) ]
+  | bb4 = s0 [ s0 = [ &_ret <- SurfaceCurrent ] s1 | s1 = return {_ret} ]
+  | bb5 = s0 [ s0 = [ &_ret <- Collision ] s1 | s1 = return {_ret} ]
+  | bb6 = s0 [ s0 = [ &_ret <- TrackLength ] s1 | s1 = return {_ret} ] ]
   [ & _ret: t_EstimatorKind = Any.any_l () | & self: t_EstimatorKind = self ])
-  [ return (result: t_EstimatorKind) -> (! return {result}) ]
+  [ return (result: t_EstimatorKind) -> {[@stop_split] [@expl:clone ensures] [%#sestimator] match { f0 = self;
+                                                                                                    f1 = result } with
+      | {f0 = TrackLength; f1 = TrackLength} -> true
+      | {f0 = Collision; f1 = Collision} -> true
+      | {f0 = SurfaceCurrent; f1 = SurfaceCurrent} -> true
+      | _ -> false
+      end}
+    (! return {result}) ]

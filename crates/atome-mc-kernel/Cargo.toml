@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: MIT
+
+
+# - package section                                                                - #
+
+[package]
+name = "atome-mc-kernel"
+description = "Creusot/Kani-verified Monte Carlo substrate for atome-mc: geometry, tracking, RNG, search, compaction, estimators (Paper 3)"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+documentation = "https://docs.rs/atome-mc-kernel"
+readme = "README.md"
+keywords.workspace = true
+categories.workspace = true
+publish = false
+exclude = [
+  "why3find.proofs/",
+  "verif/",
+  "export/",
+  "*.proofs",
+]
+
+
+# - dependencies section                                                           - #
+
+# runtime
+[dependencies]
+creusot-std.workspace = true       # Creusot proof annotations (#[ensures], DeepModel)
+# atome-kernel = "0.1.0" # Activate once atome-core 0.1.0 publishes to crates.io
+#                        # Reuses verified contracts C2 (binary search),
+#                        # C16 (prefix-sum compaction), C17/C23 (hex bijections),
+#                        # C19 (SplitMix64), C30/C36 (CheckedLaunch descriptors)
+
+
+# - lints section                                                                  - #
+
+[lints]
+workspace = true

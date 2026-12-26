@@ -1,22 +1,25 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 374 0 374 65 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 516 0 516 65 *)
 
 let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 789 26 789 99
 let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
-let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 375 15 375 16
-let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 376 16 376 17
-let%span sgeometry'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 376 19 376 20
-let%span sgeometry'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 378 12 378 31
-let%span sgeometry'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 378 42 378 50
-let%span sgeometry'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 378 12 378 51
-let%span sgeometry'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 379 12 379 33
-let%span sgeometry'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 379 44 379 52
-let%span sgeometry'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 379 12 379 53
-let%span sgeometry'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 380 15 380 20
-let%span sgeometry'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 381 17 381 22
-let%span sgeometry'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 398 17 398 28
-let%span sgeometry'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 396 14 396 25
-let%span sgeometry'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 395 18 395 28
-let%span sgeometry'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 393 14 393 24
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 517 15 517 16
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 518 16 518 17
+let%span sgeometry'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 518 19 518 20
+let%span sgeometry'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 520 12 520 31
+let%span sgeometry'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 520 42 520 50
+let%span sgeometry'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 520 12 520 51
+let%span sgeometry'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 521 12 521 33
+let%span sgeometry'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 521 44 521 52
+let%span sgeometry'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 521 12 521 53
+let%span sgeometry'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 522 15 522 20
+let%span sgeometry'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 523 17 523 22
+let%span sgeometry'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 540 17 540 28
+let%span sgeometry'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 538 14 538 25
+let%span sgeometry'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 537 18 537 28
+let%span sgeometry'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 535 14 535 24
+let%span sgeometry'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 507 10 507 57
+let%span sgeometry'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 508 10 514 77
+let%span sgeometry'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 516 0 516 65
 let%span sresult = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/result.rs" 71 18 71 18
 let%span sresult'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/result.rs" 72 18 72 69
 
@@ -68,41 +71,43 @@ let unwrap_or_i32 (self: t_Result_i32_TryFromIntError) (default: Int32.t) (retur
     -> result = default)}
     (! return {result}) ]
 
+constant const_MAX_HEX_RINGS: UInt32.t = [%#sgeometry'16] (256: UInt32.t)
+
 meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let ring_sector_to_axial [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 374 0 374 65]
+let ring_sector_to_axial [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 516 0 516 65]
   (ring: UInt32.t) (sector: UInt32.t) (return (x: tup2_i32_i32)) = (! bb0
   [ bb0 = s0
-    [ s0 = [ &_4 <- ring = ([%#sgeometry] (0: UInt32.t)) ] s1
-    | s1 = any [ br0 -> {_4 = false} (! bb2) | br1 -> {_4} (! bb1) ] ]
+    [ s0 = [ &_9 <- ring = ([%#sgeometry] (0: UInt32.t)) ] s1
+    | s1 = any [ br0 -> {_9 = false} (! bb2) | br1 -> {_9} (! bb1) ] ]
   | bb1 = s0
     [ s0 = [ &_ret <- { f0 = ([%#sgeometry'0] (0: Int32.t)); f1 = ([%#sgeometry'1] (0: Int32.t)) } ] s1
     | s1 = return {_ret} ]
   | bb2 = s0
-    [ s0 = try_from_i32 [%#sgeometry'2] {ring} (fun (_x: t_Result_i32_TryFromIntError) -> [ &_8 <- _x ] s1)
-    | s1 = unwrap_or_i32 [%#sgeometry'4] {_8} {[%#sgeometry'3] const_MAX} (fun (_x: Int32.t) -> [ &k <- _x ] s2)
-    | s2 = try_from_i32 [%#sgeometry'5] {sector} (fun (_x: t_Result_i32_TryFromIntError) -> [ &_11 <- _x ] s3)
-    | s3 = unwrap_or_i32 [%#sgeometry'7] {_11} {[%#sgeometry'6] const_MAX} (fun (_x: Int32.t) -> [ &s <- _x ] s4)
-    | s4 = [ &_14 <- s ] s5
-    | s5 = [ &_15 <- k ] s6
-    | s6 = [ &_16 <- _15 = ([%#sgeometry'8] (0: Int32.t)) ] s7
-    | s7 = {[@expl:division by zero] [%#sgeometry'8] not _16} s8
-    | s8 = [ &_17 <- _15 = ([%#sgeometry'8] (-1: Int32.t)) ] s9
-    | s9 = [ &_18 <- _14 = ([%#sgeometry'8] (-2147483648: Int32.t)) ] s10
-    | s10 = [ &_19 <- Bool.bw_and _17 _18 ] s11
-    | s11 = {[@expl:Div overflow] [%#sgeometry'8] not _19} s12
-    | s12 = Int32.div [%#sgeometry'8] {_14} {_15} (fun (_x: Int32.t) -> [ &edge <- _x ] s13)
-    | s13 = [ &_21 <- s ] s14
-    | s14 = [ &_22 <- k ] s15
-    | s15 = [ &_23 <- _22 = ([%#sgeometry'9] (0: Int32.t)) ] s16
-    | s16 = {[@expl:remainder by zero] [%#sgeometry'9] not _23} s17
-    | s17 = [ &_24 <- _22 = ([%#sgeometry'9] (-1: Int32.t)) ] s18
-    | s18 = [ &_25 <- _21 = ([%#sgeometry'9] (-2147483648: Int32.t)) ] s19
-    | s19 = [ &_26 <- Bool.bw_and _24 _25 ] s20
-    | s20 = {[@expl:Rem overflow] [%#sgeometry'9] not _26} s21
-    | s21 = Int32.rem [%#sgeometry'9] {_21} {_22} (fun (_x: Int32.t) -> [ &offset <- _x ] s22)
+    [ s0 = try_from_i32 [%#sgeometry'2] {ring} (fun (_x: t_Result_i32_TryFromIntError) -> [ &_13 <- _x ] s1)
+    | s1 = unwrap_or_i32 [%#sgeometry'4] {_13} {[%#sgeometry'3] const_MAX} (fun (_x: Int32.t) -> [ &k <- _x ] s2)
+    | s2 = try_from_i32 [%#sgeometry'5] {sector} (fun (_x: t_Result_i32_TryFromIntError) -> [ &_16 <- _x ] s3)
+    | s3 = unwrap_or_i32 [%#sgeometry'7] {_16} {[%#sgeometry'6] const_MAX} (fun (_x: Int32.t) -> [ &s <- _x ] s4)
+    | s4 = [ &_19 <- s ] s5
+    | s5 = [ &_20 <- k ] s6
+    | s6 = [ &_21 <- _20 = ([%#sgeometry'8] (0: Int32.t)) ] s7
+    | s7 = {[@expl:division by zero] [%#sgeometry'8] not _21} s8
+    | s8 = [ &_22 <- _20 = ([%#sgeometry'8] (-1: Int32.t)) ] s9
+    | s9 = [ &_23 <- _19 = ([%#sgeometry'8] (-2147483648: Int32.t)) ] s10
+    | s10 = [ &_24 <- Bool.bw_and _22 _23 ] s11
+    | s11 = {[@expl:Div overflow] [%#sgeometry'8] not _24} s12
+    | s12 = Int32.div [%#sgeometry'8] {_19} {_20} (fun (_x: Int32.t) -> [ &edge <- _x ] s13)
+    | s13 = [ &_26 <- s ] s14
+    | s14 = [ &_27 <- k ] s15
+    | s15 = [ &_28 <- _27 = ([%#sgeometry'9] (0: Int32.t)) ] s16
+    | s16 = {[@expl:remainder by zero] [%#sgeometry'9] not _28} s17
+    | s17 = [ &_29 <- _27 = ([%#sgeometry'9] (-1: Int32.t)) ] s18
+    | s18 = [ &_30 <- _26 = ([%#sgeometry'9] (-2147483648: Int32.t)) ] s19
+    | s19 = [ &_31 <- Bool.bw_and _29 _30 ] s20
+    | s20 = {[@expl:Rem overflow] [%#sgeometry'9] not _31} s21
+    | s21 = Int32.rem [%#sgeometry'9] {_26} {_27} (fun (_x: Int32.t) -> [ &offset <- _x ] s22)
     | s22 = any
       [ br0 -> {edge = (0: Int32.t)} (! bb21)
       | br1 -> {edge = (1: Int32.t)} (! bb20)
@@ -113,70 +118,88 @@ let ring_sector_to_axial [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/
         /\ edge <> (1: Int32.t) /\ edge <> (2: Int32.t) /\ edge <> (3: Int32.t) /\ edge <> (4: Int32.t)}-
         (! bb11) ] ]
   | bb11 = s0
-    [ s0 = Int32.neg {k} (fun (_x: Int32.t) -> [ &_53 <- _x ] s1)
-    | s1 = Int32.add [%#sgeometry'10] {_53} {offset} (fun (_x: Int32.t) -> [ &_52 <- _x ] s2)
-    | s2 = [ &_29 <- { f0 = k; f1 = _52 } ] s3
+    [ s0 = Int32.neg {k} (fun (_x: Int32.t) -> [ &_58 <- _x ] s1)
+    | s1 = Int32.add [%#sgeometry'10] {_58} {offset} (fun (_x: Int32.t) -> [ &_57 <- _x ] s2)
+    | s2 = [ &_34 <- { f0 = k; f1 = _57 } ] s3
     | s3 = bb22 ]
   | bb17 = s0
-    [ s0 = Int32.neg {k} (fun (_x: Int32.t) -> [ &_49 <- _x ] s1)
-    | s1 = [ &_29 <- { f0 = offset; f1 = _49 } ] s2
+    [ s0 = Int32.neg {k} (fun (_x: Int32.t) -> [ &_54 <- _x ] s1)
+    | s1 = [ &_34 <- { f0 = offset; f1 = _54 } ] s2
     | s2 = bb22 ]
   | bb18 = s0
-    [ s0 = Int32.neg {k} (fun (_x: Int32.t) -> [ &_43 <- _x ] s1)
-    | s1 = Int32.add [%#sgeometry'11] {_43} {offset} (fun (_x: Int32.t) -> [ &_42 <- _x ] s2)
-    | s2 = Int32.neg {offset} (fun (_x: Int32.t) -> [ &_46 <- _x ] s3)
-    | s3 = [ &_29 <- { f0 = _42; f1 = _46 } ] s4
+    [ s0 = Int32.neg {k} (fun (_x: Int32.t) -> [ &_48 <- _x ] s1)
+    | s1 = Int32.add [%#sgeometry'11] {_48} {offset} (fun (_x: Int32.t) -> [ &_47 <- _x ] s2)
+    | s2 = Int32.neg {offset} (fun (_x: Int32.t) -> [ &_51 <- _x ] s3)
+    | s3 = [ &_34 <- { f0 = _47; f1 = _51 } ] s4
     | s4 = bb22 ]
   | bb19 = s0
-    [ s0 = Int32.neg {k} (fun (_x: Int32.t) -> [ &_37 <- _x ] s1)
-    | s1 = Int32.sub [%#sgeometry'12] {k} {offset} (fun (_x: Int32.t) -> [ &_39 <- _x ] s2)
-    | s2 = [ &_29 <- { f0 = _37; f1 = _39 } ] s3
+    [ s0 = Int32.neg {k} (fun (_x: Int32.t) -> [ &_42 <- _x ] s1)
+    | s1 = Int32.sub [%#sgeometry'12] {k} {offset} (fun (_x: Int32.t) -> [ &_44 <- _x ] s2)
+    | s2 = [ &_34 <- { f0 = _42; f1 = _44 } ] s3
     | s3 = bb22 ]
   | bb20 = s0
-    [ s0 = Int32.neg {offset} (fun (_x: Int32.t) -> [ &_34 <- _x ] s1)
-    | s1 = [ &_29 <- { f0 = _34; f1 = k } ] s2
+    [ s0 = Int32.neg {offset} (fun (_x: Int32.t) -> [ &_39 <- _x ] s1)
+    | s1 = [ &_34 <- { f0 = _39; f1 = k } ] s2
     | s2 = bb22 ]
   | bb21 = s0
-    [ s0 = Int32.sub [%#sgeometry'13] {k} {offset} (fun (_x: Int32.t) -> [ &_30 <- _x ] s1)
-    | s1 = [ &_29 <- { f0 = _30; f1 = offset } ] s2
+    [ s0 = Int32.sub [%#sgeometry'13] {k} {offset} (fun (_x: Int32.t) -> [ &_35 <- _x ] s1)
+    | s1 = [ &_34 <- { f0 = _35; f1 = offset } ] s2
     | s2 = bb22 ]
   | bb22 = s0
-    [ s0 = [ &q <- _29.f0 ] s1
-    | s1 = [ &r <- _29.f1 ] s2
+    [ s0 = [ &q <- _34.f0 ] s1
+    | s1 = [ &r <- _34.f1 ] s2
     | s2 = [ &_ret <- { f0 = q; f1 = r } ] s3
     | s3 = return {_ret} ] ]
   [ & _ret: tup2_i32_i32 = Any.any_l ()
   | & ring: UInt32.t = ring
   | & sector: UInt32.t = sector
-  | & _4: bool = Any.any_l ()
+  | & _9: bool = Any.any_l ()
   | & k: Int32.t = Any.any_l ()
-  | & _8: t_Result_i32_TryFromIntError = Any.any_l ()
+  | & _13: t_Result_i32_TryFromIntError = Any.any_l ()
   | & s: Int32.t = Any.any_l ()
-  | & _11: t_Result_i32_TryFromIntError = Any.any_l ()
+  | & _16: t_Result_i32_TryFromIntError = Any.any_l ()
   | & edge: Int32.t = Any.any_l ()
-  | & _14: Int32.t = Any.any_l ()
-  | & _15: Int32.t = Any.any_l ()
-  | & _16: bool = Any.any_l ()
-  | & _17: bool = Any.any_l ()
-  | & _18: bool = Any.any_l ()
-  | & _19: bool = Any.any_l ()
-  | & offset: Int32.t = Any.any_l ()
-  | & _21: Int32.t = Any.any_l ()
-  | & _22: Int32.t = Any.any_l ()
+  | & _19: Int32.t = Any.any_l ()
+  | & _20: Int32.t = Any.any_l ()
+  | & _21: bool = Any.any_l ()
+  | & _22: bool = Any.any_l ()
   | & _23: bool = Any.any_l ()
   | & _24: bool = Any.any_l ()
-  | & _25: bool = Any.any_l ()
-  | & _26: bool = Any.any_l ()
+  | & offset: Int32.t = Any.any_l ()
+  | & _26: Int32.t = Any.any_l ()
+  | & _27: Int32.t = Any.any_l ()
+  | & _28: bool = Any.any_l ()
+  | & _29: bool = Any.any_l ()
+  | & _30: bool = Any.any_l ()
+  | & _31: bool = Any.any_l ()
   | & q: Int32.t = Any.any_l ()
   | & r: Int32.t = Any.any_l ()
-  | & _29: tup2_i32_i32 = Any.any_l ()
-  | & _30: Int32.t = Any.any_l ()
-  | & _34: Int32.t = Any.any_l ()
-  | & _37: Int32.t = Any.any_l ()
+  | & _34: tup2_i32_i32 = Any.any_l ()
+  | & _35: Int32.t = Any.any_l ()
   | & _39: Int32.t = Any.any_l ()
   | & _42: Int32.t = Any.any_l ()
-  | & _43: Int32.t = Any.any_l ()
-  | & _46: Int32.t = Any.any_l ()
-  | & _49: Int32.t = Any.any_l ()
-  | & _52: Int32.t = Any.any_l ()
-  | & _53: Int32.t = Any.any_l () ]) [ return (result: tup2_i32_i32) -> (! return {result}) ]
+  | & _44: Int32.t = Any.any_l ()
+  | & _47: Int32.t = Any.any_l ()
+  | & _48: Int32.t = Any.any_l ()
+  | & _51: Int32.t = Any.any_l ()
+  | & _54: Int32.t = Any.any_l ()
+  | & _57: Int32.t = Any.any_l ()
+  | & _58: Int32.t = Any.any_l () ])
+  [ return (result: tup2_i32_i32) ->
+  {[@stop_split] [@expl:ring_sector_to_axial ensures] ([@stop_split] [@expl:ring_sector_to_axial ensures #0] [%#sgeometry'14] UInt32.t'int ring
+        = 0 -> Int32.to_int result.f0 = 0 /\ Int32.to_int result.f1 = 0)
+    /\ ([@stop_split] [@expl:ring_sector_to_axial ensures #1] [%#sgeometry'15] 1 <= UInt32.t'int ring
+      /\ UInt32.t'int ring <= UInt32.t'int const_MAX_HEX_RINGS /\ UInt32.t'int sector < 6 * UInt32.t'int ring
+    -> - UInt32.t'int ring <= Int32.to_int result.f0
+    /\ Int32.to_int result.f0 <= UInt32.t'int ring
+    /\ - UInt32.t'int ring <= Int32.to_int result.f1
+    /\ Int32.to_int result.f1 <= UInt32.t'int ring
+    /\ - UInt32.t'int ring <= - (Int32.to_int result.f0 + Int32.to_int result.f1)
+    /\ - (Int32.to_int result.f0 + Int32.to_int result.f1) <= UInt32.t'int ring
+    /\ (Int32.to_int result.f0 = UInt32.t'int ring
+    \/ Int32.to_int result.f0 = - UInt32.t'int ring
+    \/ Int32.to_int result.f1 = UInt32.t'int ring
+    \/ Int32.to_int result.f1 = - UInt32.t'int ring
+    \/ Int32.to_int result.f0 + Int32.to_int result.f1 = UInt32.t'int ring
+    \/ Int32.to_int result.f0 + Int32.to_int result.f1 = - UInt32.t'int ring))}
+    (! return {result}) ]

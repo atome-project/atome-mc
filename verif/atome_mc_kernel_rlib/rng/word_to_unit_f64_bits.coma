@@ -1,0 +1,40 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 309 0 309 46 *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 312 27 312 31
+let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 312 19 312 32
+let%span srng'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 312 4 312 16
+let%span srng'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 312 4 312 32
+let%span srng'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 307 10 307 69
+let%span srng'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 309 0 309 46
+
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+constant const_F64_ONE_BITS: UInt64.t = [%#srng'4] (4607182418800017408: UInt64.t)
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let word_to_unit_f64_bits [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 309 0 309 46]
+  (word: UInt64.t) (return (x: UInt64.t)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_5 <- ([%#srng] (4096: UInt64.t)) = ([%#srng'0] (0: UInt64.t)) ] s1
+    | s1 = {[@expl:division by zero] [%#srng'0] not _5} s2
+    | s2 = UInt64.div [%#srng'0] {word} {[%#srng] (4096: UInt64.t)} (fun (_x: UInt64.t) -> [ &_3 <- _x ] s3)
+    | s3 = UInt64.add [%#srng'2] {[%#srng'1] const_F64_ONE_BITS} {_3} (fun (_x: UInt64.t) -> [ &_ret <- _x ] s4)
+    | s4 = return {_ret} ] ]
+  [ & _ret: UInt64.t = Any.any_l ()
+  | & word: UInt64.t = word
+  | & _3: UInt64.t = Any.any_l ()
+  | & _5: bool = Any.any_l () ])
+  [ return (result: UInt64.t) ->
+  {[@stop_split] [@expl:word_to_unit_f64_bits ensures] [%#srng'3] ge_log_Int (UInt64.t'int result) (UInt64.t'int const_F64_ONE_BITS)
+    /\ UInt64.t'int result < 4611686018427387904}
+    (! return {result}) ]

@@ -3,7 +3,7 @@
   "proofs": {
     "Coma": {
       "vc_default_Score": { "prover": "alt-ergo", "time": 0.046 },
-      "vc_default_f64": { "prover": "alt-ergo", "time": 0.049 },
+      "vc_default_f64": { "prover": "alt-ergo", "time": 0.04 },
       "vc_default_u64": { "prover": "alt-ergo", "time": 0.04 }
     }
   }

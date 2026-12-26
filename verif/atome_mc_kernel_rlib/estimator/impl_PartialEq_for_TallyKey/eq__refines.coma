@@ -1,4 +1,4 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 78 23 78 32 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 156 8 156 39 *)
 
 (* <estimator::TallyKey as std::cmp::PartialEq> *)
 
@@ -7,7 +7,8 @@ let%span slib'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b55
 let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 66 28 66 33
 let%span scmp = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/cmp.rs" 22 26 22 75
 let%span smodel = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/model.rs" 99 8 99 28
-let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 62 27 62 58
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 156 8 156 39
+let%span sestimator'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 130 8 130 39
 
 use creusot.int.UInt32
 
@@ -27,19 +28,19 @@ function deep_model_u32 [@inline:trivial] (self: UInt32.t) : int = [%#snum] UInt
 
 meta "rewrite_def" function deep_model_u32
 
-function deep_model_TallyId [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 50 27 50 58] (self: t_TallyId) : t_TallyIdDeepModel
+function deep_model_TallyId [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 109 8 109 39] (self: t_TallyId) : t_TallyIdDeepModel
  = [%#slib'0] { cell'0 = deep_model_u32 self.cell;
                 reaction'0 = deep_model_u32 self.reaction;
                 energy_bin'0 = deep_model_u32 self.energy_bin }
 
-function deep_model_EstimatorKind [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 62 27 62 58] (self: t_EstimatorKind) : t_EstimatorKindDeepModel
- = [%#sestimator] match self with
+function deep_model_EstimatorKind [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 130 8 130 39] (self: t_EstimatorKind) : t_EstimatorKindDeepModel
+ = [%#sestimator'0] match self with
     | TrackLength -> TrackLength'0
     | Collision -> Collision'0
     | SurfaceCurrent -> SurfaceCurrent'0
     end
 
-function deep_model_TallyKey [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 77 27 77 58] (self: t_TallyKey) : t_TallyKeyDeepModel
+function deep_model_TallyKey [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 154 8 154 39] (self: t_TallyKey) : t_TallyKeyDeepModel
  = [%#slib] { id'0 = deep_model_TallyId self.id; kind'0 = deep_model_EstimatorKind self.kind }
 
 function deep_model_ref_TallyKey [@inline:trivial] (self: t_TallyKey) : t_TallyKeyDeepModel =
@@ -51,5 +52,6 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-goal refines: forall self: t_TallyKey, other: t_TallyKey. forall result: bool. [%#scmp] result
-      = (deep_model_ref_TallyKey self = deep_model_ref_TallyKey other)
+goal refines: forall self: t_TallyKey, other: t_TallyKey. forall result: bool. ([%#sestimator] result
+        = (deep_model_ref_TallyKey self = deep_model_ref_TallyKey other))
+      -> ([%#scmp] result = (deep_model_ref_TallyKey self = deep_model_ref_TallyKey other))

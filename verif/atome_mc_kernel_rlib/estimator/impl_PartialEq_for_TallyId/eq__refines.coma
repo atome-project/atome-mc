@@ -1,4 +1,4 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 51 23 51 32 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 111 8 111 39 *)
 
 (* <estimator::TallyId as std::cmp::PartialEq> *)
 
@@ -6,6 +6,7 @@ let%span slib = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f
 let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 66 28 66 33
 let%span scmp = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/cmp.rs" 22 26 22 75
 let%span smodel = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/model.rs" 99 8 99 28
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 111 8 111 39
 
 use creusot.int.UInt32
 
@@ -17,7 +18,7 @@ function deep_model_u32 [@inline:trivial] (self: UInt32.t) : int = [%#snum] UInt
 
 meta "rewrite_def" function deep_model_u32
 
-function deep_model_TallyId [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 50 27 50 58] (self: t_TallyId) : t_TallyIdDeepModel
+function deep_model_TallyId [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 109 8 109 39] (self: t_TallyId) : t_TallyIdDeepModel
  = [%#slib] { cell'0 = deep_model_u32 self.cell;
               reaction'0 = deep_model_u32 self.reaction;
               energy_bin'0 = deep_model_u32 self.energy_bin }
@@ -31,5 +32,6 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-goal refines: forall self: t_TallyId, other: t_TallyId. forall result: bool. [%#scmp] result
-      = (deep_model_ref_TallyId self = deep_model_ref_TallyId other)
+goal refines: forall self: t_TallyId, other: t_TallyId. forall result: bool. ([%#sestimator] result
+        = (deep_model_ref_TallyId self = deep_model_ref_TallyId other))
+      -> ([%#scmp] result = (deep_model_ref_TallyId self = deep_model_ref_TallyId other))

@@ -1,9 +1,0 @@
-{
-  "profile": [],
-  "proofs": {
-    "Coma": {
-      "vc_eq_CompactionPlan": { "prover": "alt-ergo", "time": 0.017 },
-      "vc_eq_Vec_u32_Global": { "prover": "alt-ergo", "time": 0.018 }
-    }
-  }
-}

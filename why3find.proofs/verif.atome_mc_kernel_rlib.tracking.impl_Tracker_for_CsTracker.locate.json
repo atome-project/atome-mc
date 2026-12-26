@@ -1,9 +1,0 @@
-{
-  "profile": [],
-  "proofs": {
-    "Coma": {
-      "vc_locate": { "prover": "alt-ergo", "time": 0.052 },
-      "vc_locate_CsTracker": { "prover": "alt-ergo", "time": 0.052 }
-    }
-  }
-}

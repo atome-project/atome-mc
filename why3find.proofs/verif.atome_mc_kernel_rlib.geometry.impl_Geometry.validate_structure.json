@@ -1,0 +1,10 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_len_SurfaceKind": { "prover": "alt-ergo", "time": 0.027 },
+      "vc_validate_refs": { "prover": "alt-ergo", "time": 0.027 },
+      "vc_validate_structure": { "prover": "alt-ergo", "time": 0.044 }
+    }
+  }
+}

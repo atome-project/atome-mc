@@ -2,7 +2,7 @@
   "profile": [],
   "proofs": {
     "Coma": {
-      "vc_ring_sector_to_axial": { "prover": "z3", "time": 0.019 },
+      "vc_ring_sector_to_axial": { "prover": "z3", "time": 0.026 },
       "vc_try_from_i32": { "prover": "alt-ergo", "time": 0.02 },
       "vc_unwrap_or_i32": { "prover": "alt-ergo", "time": 0.02 }
     }

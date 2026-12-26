@@ -1,0 +1,31 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 60 0 60 71 *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span swoodcock = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 57 11 57 86
+let%span swoodcock'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 58 10 58 83
+let%span swoodcock'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 59 10 59 80
+
+use real.Real
+
+predicate gt_log_Real [@inline:trivial] (self: Real.real) (other: Real.real) = [%#sord] Real.(<) other self
+
+meta "rewrite_def" predicate gt_log_Real
+
+type tup2_Real_Real = { f0: Real.real; f1: Real.real }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+constant sigma_t : Real.real
+
+constant sigma_maj : Real.real
+
+function woodcock_accept_prob_bounds_real [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 60 0 60 71] (sigma_t: Real.real) (sigma_maj: Real.real) : ()
+
+goal vc_woodcock_accept_prob_bounds_real: ([%#swoodcock] gt_log_Real sigma_maj Real.zero
+    /\ Real.(<=) Real.zero sigma_t /\ Real.(<=) sigma_t sigma_maj)
+  -> ([@stop_split] [@expl:woodcock_accept_prob_bounds_real ensures] ([@stop_split] [@expl:woodcock_accept_prob_bounds_real ensures #0] [%#swoodcock'0] Real.(<=) Real.zero (Real.(/) sigma_t sigma_maj)
+    /\ Real.(<=) (Real.(/) sigma_t sigma_maj) Real.one)
+  /\ ([@stop_split] [@expl:woodcock_accept_prob_bounds_real ensures #1] [%#swoodcock'1] Real.(-) Real.one (Real.(/) sigma_t sigma_maj)
+  = Real.(/) (Real.(-) sigma_maj sigma_t) sigma_maj))

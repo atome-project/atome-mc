@@ -1,41 +1,63 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 63 29 63 38 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 132 8 132 39 *)
 
 (* <estimator::EstimatorKind as std::cmp::PartialEq> *)
 
-let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 63 29 63 38
-let%span sintrinsics = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/intrinsics.rs" 25 12 25 56
+let%span smodel = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/model.rs" 99 8 99 28
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 132 8 132 39
+let%span sestimator'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 130 8 130 39
 
-use creusot.int.Int64
 use creusot.prelude.Any
 
 type t_EstimatorKind = TrackLength | Collision | SurfaceCurrent
 
-function discriminant_value_EstimatorKind [@inline:trivial] (_1: t_EstimatorKind) : Int64.t = match _1 with
-    | TrackLength -> (0: Int64.t)
-    | Collision -> (1: Int64.t)
-    | SurfaceCurrent -> (2: Int64.t)
+type tup2_ref_EstimatorKind_ref_EstimatorKind = { f0: t_EstimatorKind; f1: t_EstimatorKind }
+
+type t_EstimatorKindDeepModel = TrackLength'0 | Collision'0 | SurfaceCurrent'0
+
+function deep_model_EstimatorKind [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 130 8 130 39] (self: t_EstimatorKind) : t_EstimatorKindDeepModel
+ = [%#sestimator'0] match self with
+    | TrackLength -> TrackLength'0
+    | Collision -> Collision'0
+    | SurfaceCurrent -> SurfaceCurrent'0
     end
 
-meta "rewrite_def" function discriminant_value_EstimatorKind
+function deep_model_ref_EstimatorKind [@inline:trivial] (self: t_EstimatorKind) : t_EstimatorKindDeepModel =
+  [%#smodel] deep_model_EstimatorKind self
 
-let discriminant_value_EstimatorKind'0 (v: t_EstimatorKind) (return (x: Int64.t)) = any
-  [ return (result: Int64.t) -> {[@stop_split] [@expl:discriminant_value ensures] [%#sintrinsics] result
-    = discriminant_value_EstimatorKind v}
-    (! return {result}) ]
+meta "rewrite_def" function deep_model_ref_EstimatorKind
 
 meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let eq_EstimatorKind [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 63 29 63 38]
-  (self: t_EstimatorKind) (other: t_EstimatorKind) (return (x: bool)) = (! bb0
+let eq_EstimatorKind [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 132 8 132 39]
+  (self: t_EstimatorKind) (rhs: t_EstimatorKind) (return (x: bool)) = (! bb0
   [ bb0 = s0
-    [ s0 = discriminant_value_EstimatorKind'0 [%#sestimator] {self} (fun (_x: Int64.t) -> [ &_3 <- _x ] s1)
-    | s1 = discriminant_value_EstimatorKind'0 [%#sestimator] {other} (fun (_x: Int64.t) -> [ &_5 <- _x ] s2)
-    | s2 = [ &_ret <- _3 = _5 ] s3
-    | s3 = return {_ret} ] ]
+    [ s0 = [ &_6 <- { f0 = self; f1 = rhs } ] s1
+    | s1 = any
+      [ br0 -> {_6.f0 = TrackLength} (! bb2)
+      | br1 -> {_6.f0 = Collision} (! bb4)
+      | br2 -> {_6.f0 = SurfaceCurrent} (! bb6) ] ]
+  | bb6 = any
+    [ br0 -> {_6.f1 = TrackLength} (! bb1)
+    | br1 -> {_6.f1 = Collision} (! bb1)
+    | br2 -> {_6.f1 = SurfaceCurrent} (! bb8) ]
+  | bb8 = s0 [ s0 = [ &_ret <- [%#sestimator] true ] s1 | s1 = return {_ret} ]
+  | bb4 = any
+    [ br0 -> {_6.f1 = TrackLength} (! bb1)
+    | br1 -> {_6.f1 = Collision} (! bb9)
+    | br2 -> {_6.f1 = SurfaceCurrent} (! bb1) ]
+  | bb9 = s0 [ s0 = [ &_ret <- [%#sestimator] true ] s1 | s1 = return {_ret} ]
+  | bb2 = any
+    [ br0 -> {_6.f1 = TrackLength} (! bb10)
+    | br1 -> {_6.f1 = Collision} (! bb1)
+    | br2 -> {_6.f1 = SurfaceCurrent} (! bb1) ]
+  | bb1 = s0 [ s0 = [ &_ret <- [%#sestimator] false ] s1 | s1 = return {_ret} ]
+  | bb10 = s0 [ s0 = [ &_ret <- [%#sestimator] true ] s1 | s1 = return {_ret} ] ]
   [ & _ret: bool = Any.any_l ()
   | & self: t_EstimatorKind = self
-  | & other: t_EstimatorKind = other
-  | & _3: Int64.t = Any.any_l ()
-  | & _5: Int64.t = Any.any_l () ]) [ return (result: bool) -> (! return {result}) ]
+  | & rhs: t_EstimatorKind = rhs
+  | & _6: tup2_ref_EstimatorKind_ref_EstimatorKind = Any.any_l () ])
+  [ return (result: bool) -> {[@stop_split] [@expl:eq ensures] [%#sestimator] result
+    = (deep_model_ref_EstimatorKind self = deep_model_ref_EstimatorKind rhs)}
+    (! return {result}) ]

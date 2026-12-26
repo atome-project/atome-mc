@@ -4,7 +4,7 @@
     "Coma": {
       "vc_clone_DeltaStep": { "prover": "z3", "time": 0.007 },
       "vc_clone_f64": { "prover": "alt-ergo", "time": 0.049 },
-      "vc_elim_Boundary": { "prover": "alt-ergo", "time": 0.048 },
+      "vc_elim_Boundary": { "prover": "alt-ergo", "time": 0.049 },
       "vc_elim_Collision": { "prover": "alt-ergo", "time": 0.049 },
       "vc_elim_Virtual": { "prover": "alt-ergo", "time": 0.049 }
     }

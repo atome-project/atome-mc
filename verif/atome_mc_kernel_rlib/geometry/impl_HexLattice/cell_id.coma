@@ -1,88 +1,117 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 279 4 279 67 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 408 4 408 67 *)
 
 (* geometry::HexLattice *)
 
-let%span sconvert = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 282 26 282 51
-let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 283 19 283 20
-let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 284 32 284 33
-let%span sgeometry'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 284 41 284 42
-let%span sgeometry'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 286 21 286 22
-let%span sgeometry'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 286 21 286 29
-let%span sgeometry'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 289 16 289 31
-let%span sgeometry'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 290 26 290 27
-let%span sgeometry'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 290 26 290 31
-let%span sgeometry'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 290 39 290 40
-let%span sgeometry'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 290 34 290 41
-let%span sgeometry'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 290 26 290 41
-let%span sgeometry'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 290 22 290 23
-let%span sgeometry'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 290 22 290 41
-let%span sgeometry'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 290 44 290 61
-let%span sgeometry'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 290 22 290 61
-let%span sgeometry'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 291 8 291 30
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 412 19 412 20
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 413 32 413 33
+let%span sgeometry'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 413 41 413 42
+let%span sgeometry'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 415 21 415 22
+let%span sgeometry'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 415 21 415 29
+let%span sgeometry'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 420 26 420 27
+let%span sgeometry'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 420 26 420 34
+let%span sgeometry'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 420 45 420 46
+let%span sgeometry'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 420 37 420 47
+let%span sgeometry'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 420 26 420 47
+let%span sgeometry'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 420 22 420 23
+let%span sgeometry'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 420 22 420 47
+let%span sgeometry'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 420 22 420 56
+let%span sgeometry'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 408 20 408 24
+let%span sgeometry'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 397 14 406 5
+let%span sgeometry'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 324 20 324 49
+let%span sgeometry'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 408 4 408 67
 
 use creusot.float.Float64
 use creusot.int.UInt32
-use creusot.int.UInt64
 use creusot.prelude.Any
+use int.Int
 
 type t_HexLattice = { pitch: Float64.t; rings: UInt32.t }
 
 type t_Option_u32 = None | Some UInt32.t
 
-let from_u64 (small: UInt32.t) (return (x: UInt64.t)) = any
-  [ return (result: UInt64.t) -> {[@stop_split] [@expl:from ensures] [%#sconvert] result
-    = UInt64.of_int (UInt32.t'int small)}
-    (! return {result}) ]
+constant const_MAX_HEX_RINGS: UInt32.t = [%#sgeometry'15] (256: UInt32.t)
 
-type t_TryFromIntError
+predicate invariant_HexLattice [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 323 4 323 30] (self: t_HexLattice) =
+  [%#sgeometry'14] UInt32.t'int self.rings <= UInt32.t'int const_MAX_HEX_RINGS
 
-type t_Result_u32_TryFromIntError = Ok UInt32.t | Err t_TryFromIntError
+predicate inv_HexLattice (_1: t_HexLattice)
+
+axiom inv_axiom [@rewrite]: forall _1: t_HexLattice [inv_HexLattice _1]. inv_HexLattice _1 = invariant_HexLattice _1
+
+predicate invariant_ref_HexLattice [@inline:trivial] (self: t_HexLattice) = [%#sinvariant] inv_HexLattice self
+
+meta "rewrite_def" predicate invariant_ref_HexLattice
+
+predicate inv_ref_HexLattice [@inline:trivial] (_1: t_HexLattice) = invariant_ref_HexLattice _1
+
+meta "rewrite_def" predicate inv_ref_HexLattice
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
 
 meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let cell_id [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 279 4 279 67]
-  (self: t_HexLattice) (ring: UInt32.t) (sector: UInt32.t) (return (x: t_Option_u32)) = (! bb0
+let cell_id [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 408 4 408 67]
+  (self: t_HexLattice) (ring: UInt32.t) (sector: UInt32.t) (return (x: t_Option_u32)) =
+{[@stop_split] [@expl:cell_id 'self' type invariant] [%#sgeometry'12] inv_ref_HexLattice self}
+  (! bb0
   [ bb0 = s0
-    [ s0 = [ &_5 <- UInt32.gt ring self.rings ] s1 | s1 = any [ br0 -> {_5 = false} (! bb2) | br1 -> {_5} (! bb1) ] ]
+    [ s0 = [ &_9 <- UInt32.gt ring self.rings ] s1 | s1 = any [ br0 -> {_9 = false} (! bb2) | br1 -> {_9} (! bb1) ] ]
   | bb1 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
   | bb2 = s0
-    [ s0 = [ &_10 <- ring = ([%#sgeometry] (0: UInt32.t)) ] s1
-    | s1 = any [ br0 -> {_10 = false} (! bb4) | br1 -> {_10} (! bb3) ] ]
+    [ s0 = [ &_14 <- ring = ([%#sgeometry] (0: UInt32.t)) ] s1
+    | s1 = any [ br0 -> {_14 = false} (! bb4) | br1 -> {_14} (! bb3) ] ]
   | bb3 = s0
-    [ s0 = [ &_13 <- sector = ([%#sgeometry'0] (0: UInt32.t)) ] s1
-    | s1 = any [ br0 -> {_13 = false} (! bb6) | br1 -> {_13} (! bb5) ] ]
+    [ s0 = [ &_17 <- sector = ([%#sgeometry'0] (0: UInt32.t)) ] s1
+    | s1 = any [ br0 -> {_17 = false} (! bb6) | br1 -> {_17} (! bb5) ] ]
   | bb5 = s0 [ s0 = [ &_ret <- Some ([%#sgeometry'1] (0: UInt32.t)) ] s1 | s1 = return {_ret} ]
   | bb6 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
   | bb4 = s0
-    [ s0 = UInt32.mul [%#sgeometry'3] {[%#sgeometry'2] (6: UInt32.t)} {ring} (fun (_x: UInt32.t) -> [ &_18 <- _x ] s1)
-    | s1 = [ &_16 <- UInt32.ge sector _18 ] s2
-    | s2 = any [ br0 -> {_16 = false} (! bb9) | br1 -> {_16} (! bb8) ] ]
+    [ s0 = UInt32.mul [%#sgeometry'3] {[%#sgeometry'2] (6: UInt32.t)} {ring} (fun (_x: UInt32.t) -> [ &_22 <- _x ] s1)
+    | s1 = [ &_20 <- UInt32.ge sector _22 ] s2
+    | s2 = any [ br0 -> {_20 = false} (! bb9) | br1 -> {_20} (! bb8) ] ]
   | bb8 = s0 [ s0 = [ &_ret <- None ] s1 | s1 = return {_ret} ]
   | bb9 = s0
-    [ s0 = from_u64 [%#sgeometry'4] {ring} (fun (_x: UInt64.t) -> [ &r <- _x ] s1)
-    | s1 = UInt64.mul [%#sgeometry'6] {[%#sgeometry'5] (3: UInt64.t)} {r} (fun (_x: UInt64.t) -> [ &_26 <- _x ] s2)
-    | s2 = UInt64.sub [%#sgeometry'8] {r} {[%#sgeometry'7] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_28 <- _x ] s3)
-    | s3 = UInt64.mul [%#sgeometry'9] {_26} {_28} (fun (_x: UInt64.t) -> [ &_25 <- _x ] s4)
-    | s4 = UInt64.add [%#sgeometry'11] {[%#sgeometry'10] (1: UInt64.t)} {_25} (fun (_x: UInt64.t) -> [ &_24 <- _x ] s5)
-    | s5 = from_u64 [%#sgeometry'12] {sector} (fun (_x: UInt64.t) -> [ &_30 <- _x ] s6)
-    | s6 = UInt64.add [%#sgeometry'13] {_24} {_30} (fun (_x: UInt64.t) -> [ &ordinal <- _x ] s7)
-    | s7 = {[%#sgeometry'14] false} any ] ]
+    [ s0 = UInt32.mul [%#sgeometry'5] {[%#sgeometry'4] (3: UInt32.t)} {ring} (fun (_x: UInt32.t) -> [ &_28 <- _x ] s1)
+    | s1 = UInt32.sub [%#sgeometry'7] {ring} {[%#sgeometry'6] (1: UInt32.t)} (fun (_x: UInt32.t) -> [ &_30 <- _x ] s2)
+    | s2 = UInt32.mul [%#sgeometry'8] {_28} {_30} (fun (_x: UInt32.t) -> [ &_27 <- _x ] s3)
+    | s3 = UInt32.add [%#sgeometry'10] {[%#sgeometry'9] (1: UInt32.t)} {_27} (fun (_x: UInt32.t) -> [ &_26 <- _x ] s4)
+    | s4 = UInt32.add [%#sgeometry'11] {_26} {sector} (fun (_x: UInt32.t) -> [ &ordinal <- _x ] s5)
+    | s5 = [ &_ret <- Some ordinal ] s6
+    | s6 = return {_ret} ] ]
   [ & _ret: t_Option_u32 = Any.any_l ()
   | & self: t_HexLattice = self
   | & ring: UInt32.t = ring
   | & sector: UInt32.t = sector
-  | & _5: bool = Any.any_l ()
-  | & _10: bool = Any.any_l ()
-  | & _13: bool = Any.any_l ()
-  | & _16: bool = Any.any_l ()
-  | & _18: UInt32.t = Any.any_l ()
-  | & r: UInt64.t = Any.any_l ()
-  | & ordinal: UInt64.t = Any.any_l ()
-  | & _24: UInt64.t = Any.any_l ()
-  | & _25: UInt64.t = Any.any_l ()
-  | & _26: UInt64.t = Any.any_l ()
-  | & _28: UInt64.t = Any.any_l ()
-  | & _30: UInt64.t = Any.any_l ()
-  | & _32: t_Result_u32_TryFromIntError = Any.any_l () ]) [ return (result: t_Option_u32) -> (! return {result}) ]
+  | & _9: bool = Any.any_l ()
+  | & _14: bool = Any.any_l ()
+  | & _17: bool = Any.any_l ()
+  | & _20: bool = Any.any_l ()
+  | & _22: UInt32.t = Any.any_l ()
+  | & ordinal: UInt32.t = Any.any_l ()
+  | & _26: UInt32.t = Any.any_l ()
+  | & _27: UInt32.t = Any.any_l ()
+  | & _28: UInt32.t = Any.any_l ()
+  | & _30: UInt32.t = Any.any_l () ])
+  [ return (result: t_Option_u32) -> {[@stop_split] [@expl:cell_id ensures] [%#sgeometry'13] match result with
+      | Some id -> UInt32.t'int ring <= UInt32.t'int self.rings
+      /\ (UInt32.t'int ring = 0 -> UInt32.t'int sector = 0 /\ UInt32.t'int id = 0)
+      /\ (gt_log_Int (UInt32.t'int ring) 0
+        -> UInt32.t'int sector < 6 * UInt32.t'int ring
+        /\ UInt32.t'int id = 1 + 3 * UInt32.t'int ring * (UInt32.t'int ring - 1) + UInt32.t'int sector)
+      /\ UInt32.t'int id < 1 + 3 * UInt32.t'int self.rings * (UInt32.t'int self.rings + 1)
+      | None -> gt_log_Int (UInt32.t'int ring) (UInt32.t'int self.rings)
+      \/ UInt32.t'int ring = 0 /\ gt_log_Int (UInt32.t'int sector) 0
+      \/ gt_log_Int (UInt32.t'int ring) 0 /\ ge_log_Int (UInt32.t'int sector) (6 * UInt32.t'int ring)
+      end}
+    (! return {result}) ]

@@ -1,0 +1,140 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 1063 4 1063 72 *)
+
+(* geometry::Cell *)
+
+let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 447 20 448 51
+let%span snum'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 451 26 451 83
+let%span snum'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 452 26 452 83
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 1064 20 1064 33
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 1065 19 1065 24
+let%span sgeometry'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 1075 70 1075 71
+let%span sgeometry'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 1075 49 1075 72
+let%span sgeometry'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 1075 16 1075 73
+let%span sgeometry'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 1070 48 1070 49
+let%span sgeometry'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 1070 27 1070 50
+let%span sgeometry'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 1071 16 1071 54
+let%span sgeometry'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 1072 23 1072 62
+let%span sgeometry'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 1071 16 1072 62
+let%span sgeometry'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 1061 14 1061 50
+let%span sgeometry'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 1063 4 1063 72
+
+use creusot.int.UInt32
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+constant const_MAX_CSG_DEPTH: UInt32.t = [%#sgeometry'10] (64: UInt32.t)
+
+type t_Sense = Positive | Negative
+
+type t_CellOp = Union | Intersection
+
+type t_Cell = Region UInt64.t t_Sense | Op t_CellOp t_Cell t_Cell | Not t_Cell
+
+let elim_Not (_x: t_Cell) (return (cell: t_Cell)) = any
+  [ _k (cell: t_Cell) -> {Not cell = _x} (! return {cell})
+  | _chk -> (! {[@expl:elim Not] match _x with
+      | Not _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+constant const_MIN: UInt32.t = (0: UInt32.t)
+
+constant const_MAX: UInt32.t = (4294967295: UInt32.t)
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+let saturating_add (self: UInt32.t) (rhs: UInt32.t) (return (x: UInt32.t)) = any
+  [ return (result: UInt32.t) ->
+  {[@stop_split] [@expl:saturating_add ensures] ([@stop_split] [@expl:saturating_add ensures #0] [%#snum] ge_log_Int (UInt32.t'int self
+          + UInt32.t'int rhs) (UInt32.t'int const_MIN)
+        /\ UInt32.t'int self + UInt32.t'int rhs <= UInt32.t'int const_MAX
+      -> UInt32.t'int result = UInt32.t'int self + UInt32.t'int rhs)
+    /\ ([@stop_split] [@expl:saturating_add ensures #1] [%#snum'0] UInt32.t'int self + UInt32.t'int rhs
+        < UInt32.t'int const_MIN -> UInt32.t'int result = UInt32.t'int const_MIN)
+    /\ ([@stop_split] [@expl:saturating_add ensures #2] [%#snum'1] gt_log_Int (UInt32.t'int self
+      + UInt32.t'int rhs) (UInt32.t'int const_MAX) -> UInt32.t'int result = UInt32.t'int const_MAX)}
+    (! return {result}) ]
+
+let validate_refs (self: t_Cell) (num_surfaces: UInt64.t) (depth: UInt32.t) (return (x: bool)) = any
+  [ return (result: bool) ->
+  {[@stop_split] [@expl:validate_refs ensures] [%#sgeometry'9] ge_log_Int (UInt32.t'int depth) (UInt32.t'int const_MAX_CSG_DEPTH)
+    -> not result}
+    (! return {result}) ]
+
+let elim_Op (_x: t_Cell) (return (op: t_CellOp) (left: t_Cell) (right: t_Cell)) = any
+  [ _k (op: t_CellOp) (left: t_Cell) (right: t_Cell) -> {Op op left right = _x} (! return {op} {left} {right})
+  | _chk -> (! {[@expl:elim Op] match _x with
+      | Op _ _ _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+let elim_Region (_x: t_Cell) (return (surface: UInt64.t) (sense: t_Sense)) = any
+  [ _k (surface: UInt64.t) (sense: t_Sense) -> {Region surface sense = _x} (! return {surface} {sense})
+  | _chk -> (! {[@expl:elim Region] match _x with
+      | Region _ _ -> true
+      | _ -> false
+      end}
+    any) ]
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let validate_refs'0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 1063 4 1063 72]
+  (self: t_Cell) (num_surfaces: UInt64.t) (depth: UInt32.t) (return (x: bool)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_7 <- UInt32.ge depth ([%#sgeometry] const_MAX_CSG_DEPTH) ] s1
+    | s1 = any [ br0 -> {_7 = false} (! bb2) | br1 -> {_7} (! bb1) ] ]
+  | bb1 = s0 [ s0 = [ &_ret <- [%#sgeometry'0] false ] s1 | s1 = return {_ret} ]
+  | bb2 = any
+    [ br0 (x0: UInt64.t) (x1: t_Sense) -> {self = Region x0 x1} (! bb8)
+    | br1 (x0: t_CellOp) (x1: t_Cell) (x2: t_Cell) -> {self = Op x0 x1 x2} (! bb7)
+    | br2 (x0: t_Cell) -> {self = Not x0} (! bb6) ]
+  | bb6 = s0
+    [ s0 = elim_Not {self} (fun (rcell: t_Cell) -> [ &cell <- rcell ] s1)
+    | s1 = saturating_add [%#sgeometry'2] {depth} {[%#sgeometry'1] (1: UInt32.t)}
+        (fun (_x: UInt32.t) -> [ &_28 <- _x ] s2)
+    | s2 = validate_refs [%#sgeometry'3] {cell} {num_surfaces} {_28} (fun (_x: bool) -> [ &_ret <- _x ] s3)
+    | s3 = return {_ret} ]
+  | bb7 = s0
+    [ s0 = elim_Op {self} (fun (rop: t_CellOp) (rleft: t_Cell) (rright: t_Cell) -> [ &left <- rleft ] s1)
+    | s1 = elim_Op {self} (fun (rop: t_CellOp) (rleft: t_Cell) (rright: t_Cell) -> [ &right <- rright ] s2)
+    | s2 = saturating_add [%#sgeometry'5] {depth} {[%#sgeometry'4] (1: UInt32.t)}
+        (fun (_x: UInt32.t) -> [ &next <- _x ] s3)
+    | s3 = validate_refs [%#sgeometry'6] {left} {num_surfaces} {next} (fun (_x: bool) -> [ &_18 <- _x ] s4)
+    | s4 = any [ br0 -> {_18 = false} (! bb12) | br1 -> {_18} (! bb11) ] ]
+  | bb11 = s0
+    [ s0 = validate_refs [%#sgeometry'7] {right} {num_surfaces} {next} (fun (_x: bool) -> [ &_ret <- _x ] s1)
+    | s1 = return {_ret} ]
+  | bb12 = s0 [ s0 = [ &_ret <- [%#sgeometry'8] false ] s1 | s1 = return {_ret} ]
+  | bb8 = s0
+    [ s0 = elim_Region {self} (fun (rsurface: UInt64.t) (rsense: t_Sense) -> [ &surface <- rsurface ] s1)
+    | s1 = [ &_ret <- UInt64.lt surface num_surfaces ] s2
+    | s2 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l ()
+  | & self: t_Cell = self
+  | & num_surfaces: UInt64.t = num_surfaces
+  | & depth: UInt32.t = depth
+  | & _7: bool = Any.any_l ()
+  | & surface: UInt64.t = Any.any_l ()
+  | & left: t_Cell = Any.any_l ()
+  | & right: t_Cell = Any.any_l ()
+  | & next: UInt32.t = Any.any_l ()
+  | & _18: bool = Any.any_l ()
+  | & cell: t_Cell = Any.any_l ()
+  | & _28: UInt32.t = Any.any_l () ])
+  [ return (result: bool) ->
+  {[@stop_split] [@expl:validate_refs ensures] [%#sgeometry'9] ge_log_Int (UInt32.t'int depth) (UInt32.t'int const_MAX_CSG_DEPTH)
+    -> not result}
+    (! return {result}) ]

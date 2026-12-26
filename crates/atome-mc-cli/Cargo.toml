@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: MIT
+
+
+# - package section                                                                - #
+
+[package]
+name = "atome-mc-cli"
+description = "Benchmark runner CLI for atome-mc: ICSBEP / Superphenix / fusion decks, oracle fixture export, parity runs"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+documentation = "https://docs.rs/atome-mc-cli"
+readme = "README.md"
+keywords.workspace = true
+categories.workspace = true
+publish = false
+
+[[bin]]
+name = "atome-mc"
+path = "src/main.rs"
+doc = false
+
+
+# - dependencies section                                                           - #
+
+# runtime
+[dependencies]
+# Intra-workspace deps (activated for the MVP demo command):
+atome-mc-kernel.workspace = true     # geometry/tracking for demo runs
+atome-mc-data.workspace = true       # toy CE data for the demo
+atome-mc-transport.workspace = true  # CPU reference runs
+# atome-mc-cuda = { workspace = true, optional = true }  # MC-5: GPU runs
+# Planned — uncomment at MC-4:
+# clap = { version = "4", features = ["derive"] }   # argument parsing
+# serde = { version = "1", features = ["derive"] }  # deck manifests
+# serde_json = "1"                                   # deck manifests
+# thiserror = "2"                                    # error derive
+
+
+# - features section                                                               - #
+
+[features]
+# GPU benchmark runs (MC-5+). Default builds are CPU-only.
+# cuda = ["dep:atome-mc-cuda"]   # activates with the optional dep above
+
+
+# - lints section                                                                  - #
+
+[lints]
+workspace = true

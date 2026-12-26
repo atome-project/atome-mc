@@ -1,0 +1,15 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 133 8 133 33 *)
+
+(* <estimator::EstimatorKind as estimator::_::AssertEq> *)
+
+use creusot.prelude.Any
+
+type t_EstimatorKind = TrackLength | Collision | SurfaceCurrent
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let assert_receiver_is_total_eq_EstimatorKind [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 133 8 133 33]
+  (self: t_EstimatorKind) (return (x: ())) = (! bb0
+  [ bb0 = return {_ret} ] [ & _ret: () = Any.any_l () ]) [ return (result: ()) -> (! return {result}) ]

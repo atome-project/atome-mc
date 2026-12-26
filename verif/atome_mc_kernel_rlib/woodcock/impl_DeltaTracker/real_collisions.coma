@@ -1,8 +1,8 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 258 4 258 40 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 362 4 362 40 *)
 
 (* woodcock::DeltaTracker *)
 
-let%span swoodcock = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 256 14 256 44
+let%span swoodcock = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 360 14 360 44
 
 use creusot.int.UInt32
 use creusot.prelude.Any
@@ -13,7 +13,7 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let real_collisions'0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 258 4 258 40]
+let real_collisions'0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 362 4 362 40]
   (self: t_DeltaTracker) (return (x: UInt32.t)) = (! bb0
   [ bb0 = s0 [ s0 = [ &_ret <- self.real_collisions ] s1 | s1 = return {_ret} ] ]
   [ & _ret: UInt32.t = Any.any_l () | & self: t_DeltaTracker = self ])

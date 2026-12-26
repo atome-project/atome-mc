@@ -1,17 +1,18 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 63 29 63 38 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 132 8 132 39 *)
 
 (* <estimator::EstimatorKind as std::cmp::PartialEq> *)
 
 let%span scmp = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/cmp.rs" 22 26 22 75
 let%span smodel = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/model.rs" 99 8 99 28
-let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 62 27 62 58
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 132 8 132 39
+let%span sestimator'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 130 8 130 39
 
 type t_EstimatorKind = TrackLength | Collision | SurfaceCurrent
 
 type t_EstimatorKindDeepModel = TrackLength'0 | Collision'0 | SurfaceCurrent'0
 
-function deep_model_EstimatorKind [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 62 27 62 58] (self: t_EstimatorKind) : t_EstimatorKindDeepModel
- = [%#sestimator] match self with
+function deep_model_EstimatorKind [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 130 8 130 39] (self: t_EstimatorKind) : t_EstimatorKindDeepModel
+ = [%#sestimator'0] match self with
     | TrackLength -> TrackLength'0
     | Collision -> Collision'0
     | SurfaceCurrent -> SurfaceCurrent'0
@@ -26,5 +27,6 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-goal refines: forall self: t_EstimatorKind, other: t_EstimatorKind. forall result: bool. [%#scmp] result
-      = (deep_model_ref_EstimatorKind self = deep_model_ref_EstimatorKind other)
+goal refines: forall self: t_EstimatorKind, other: t_EstimatorKind. forall result: bool. ([%#sestimator] result
+        = (deep_model_ref_EstimatorKind self = deep_model_ref_EstimatorKind other))
+      -> ([%#scmp] result = (deep_model_ref_EstimatorKind self = deep_model_ref_EstimatorKind other))

@@ -6,7 +6,7 @@
         "prover": "alt-ergo",
         "time": 0.049
       },
-      "vc_fmt_HexLattice": { "prover": "alt-ergo", "time": 0.048 }
+      "vc_fmt_HexLattice": { "prover": "alt-ergo", "time": 0.026 }
     }
   }
 }

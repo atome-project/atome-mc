@@ -1,4 +1,4 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 458 4 458 46 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 615 4 615 46 *)
 
 (* geometry::Point *)
 
@@ -11,7 +11,7 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let new [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 458 4 458 46]
+let new [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 615 4 615 46]
   (x'0: Float64.t) (y'0: Float64.t) (z'0: Float64.t) (return (x'1: t_Point)) = (! bb0
   [ bb0 = s0 [ s0 = [ &_ret <- { x = x'0; y = y'0; z = z'0 } ] s1 | s1 = return {_ret} ] ]
   [ & _ret: t_Point = Any.any_l () | & x'0: Float64.t = x'0 | & y'0: Float64.t = y'0 | & z'0: Float64.t = z'0 ])

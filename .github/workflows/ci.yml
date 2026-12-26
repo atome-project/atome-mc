@@ -1,0 +1,187 @@
+# SPDX-License-Identifier: MIT
+name: atome-mc CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  fast-checks:
+    name: fmt / style / clippy / doc / test
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      CARGO_ENCODED_RUSTFLAGS: "-Dwarnings"
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install system HDF5 (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libhdf5-dev pkg-config
+      - name: Install system HDF5 (macOS)
+        if: runner.os == 'macOS'
+        run: brew install hdf5 pkg-config
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all -- --check
+      - run: ./scripts/check_rust_style.sh
+      - run: ./scripts/check_cuda_style.sh
+      - run: ./scripts/check_rocq_style.sh
+      - run: ./scripts/check_trusted_count.sh
+      - run: ./scripts/check_bridge_map.sh
+      - run: ./scripts/check_status_claims.sh
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Rustdoc check (zero warnings)
+        env:
+          RUSTDOCFLAGS: "-D warnings"
+        run: cargo doc --workspace --no-deps
+      - run: cargo test --workspace
+      - run: cargo check -p atome-mc --features cuda
+
+  rocq-replay:
+    name: Rocq 9.3.1 / Flocq / Interval Replay & Assumptions Audit
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/atome-project/rocq:9.3.1
+    env:
+      ATOME_REQUIRE_ROCQ: "1"
+    steps:
+      - uses: actions/checkout@v6
+      - name: Verify locked opam switch (10/10 mandatory base packages)
+        run: make check-rocq-switch
+      - name: Build Rocq proofs (Dune), strict axioms, 84-theorem audit & bridge map
+        run: |
+          make rocq
+          make check-axioms-strict
+          make check-assumptions
+          make check-bridge-map
+
+  layer2:
+    name: Kani bounded model checking (atome-mc-kernel + transport)
+    runs-on: ubuntu-latest
+    env:
+      KANI_VERSION: 0.68.0
+      RUSTUP_TOOLCHAIN: stable
+    # Creusot replay (`make creusot`) stays a local-only gate until all 22
+    # remaining unproved Creusot files (176/198 .coma files proved today) close in MC-1b.
+    # Once all contracts close, enable the commented `creusot-replay` job below
+    # using `ghcr.io/atome-project/creusot-why3:0.16` and add it to `ci-gate`.
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install system HDF5 (Linux)
+        run: sudo apt-get update && sudo apt-get install -y libhdf5-dev pkg-config
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Cache Kani verifier and CBMC bundle
+        id: cache-kani
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/.cargo/bin/cargo-kani
+            ~/.cargo/bin/kani
+            ~/.kani
+          key: kani-${{ runner.os }}-${{ env.KANI_VERSION }}
+      - name: Install Kani (if cache miss)
+        if: steps.cache-kani.outputs.cache-hit != 'true'
+        run: |
+          cargo install --locked kani-verifier --version "${KANI_VERSION}"
+          cargo kani setup
+      - name: Run Kani harnesses (kernel 8 + transport 1 = 9/9)
+        run: make kani
+
+  # Optional Creusot 0.16 / Why3 replay job: keep local-only until all 22
+  # remaining unproved files in atome-mc-kernel close in MC-1b and
+  # `make creusot` replays cleanly. Then uncomment this job and add
+  # `creusot-replay` to `ci-gate.needs`:
+  #
+  # creusot-replay:
+  #   name: Creusot 0.16 / Why3 Replay
+  #   runs-on: ubuntu-latest
+  #   container:
+  #     image: ghcr.io/atome-project/creusot-why3:0.16
+  #   steps:
+  #     - uses: actions/checkout@v6
+  #     - run: make creusot
+  #     - run: make check-creusot-warnings
+
+  opgraph:
+    name: Layer 3 C++20 kernel host emulation & CTA schedules
+    runs-on: ubuntu-latest
+    env:
+      ATOME_REQUIRE_CXX: "1"
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install clang++ (C++20)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang
+      - name: Compile all 6 .cu kernels & run 479-check C++20 host emulation suite
+        run: make opgraph
+
+  hygiene:
+    name: shellcheck / cargo-deny / cargo-machete
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: taiki-e/install-action@cargo-deny
+      - uses: taiki-e/install-action@cargo-machete
+      - run: shellcheck -S error scripts/*.sh
+      - run: make deny
+      - run: make machete
+
+  msrv:
+    name: MSRV 1.89.0 check
+    runs-on: ubuntu-latest
+    env:
+      RUSTUP_TOOLCHAIN: 1.89.0
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install system HDF5 (Linux)
+        run: sudo apt-get update && sudo apt-get install -y libhdf5-dev pkg-config
+      - uses: dtolnay/rust-toolchain@1.89.0
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo check --workspace --all-targets
+
+  windows-check:
+    name: Windows Build & Test (pure-Rust crates)
+    runs-on: windows-latest
+    env:
+      CARGO_ENCODED_RUSTFLAGS: "-Dwarnings"
+    # Scoped to the pure-Rust crates (atome-mc-kernel, atome-mc-adapter).
+    # The HDF5-linked crates (atome-mc-data, atome-mc-transport,
+    # atome-mc-cuda, atome-mc-cli, atome-mc) depend on native libhdf5 via
+    # hdf5-metno-sys (not preinstalled on windows-latest) and are built and
+    # tested with native HDF5 in fast-checks on Ubuntu and macOS.
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo check -p atome-mc-kernel -p atome-mc-adapter --all-targets
+      - run: cargo test -p atome-mc-kernel -p atome-mc-adapter
+      - run: cargo test -p atome-mc-kernel -p atome-mc-adapter --doc
+
+  ci-gate:
+    name: Required CI Gate
+    if: always()
+    needs: [fast-checks, rocq-replay, layer2, opgraph, hygiene, msrv, windows-check]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all CI jobs to succeed
+        run: |
+          echo "fast-checks=${{ needs.fast-checks.result }}"
+          echo "rocq-replay=${{ needs.rocq-replay.result }}"
+          echo "layer2=${{ needs.layer2.result }}"
+          echo "opgraph=${{ needs.opgraph.result }}"
+          echo "hygiene=${{ needs.hygiene.result }}"
+          echo "msrv=${{ needs.msrv.result }}"
+          echo "windows-check=${{ needs.windows-check.result }}"
+          test "${{ needs.fast-checks.result }}" = "success"
+          test "${{ needs.rocq-replay.result }}" = "success"
+          test "${{ needs.layer2.result }}" = "success"
+          test "${{ needs.opgraph.result }}" = "success"
+          test "${{ needs.hygiene.result }}" = "success"
+          test "${{ needs.msrv.result }}" = "success"
+          test "${{ needs.windows-check.result }}" = "success"

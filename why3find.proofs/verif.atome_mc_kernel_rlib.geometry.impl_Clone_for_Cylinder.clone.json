@@ -3,7 +3,7 @@
   "proofs": {
     "Coma": {
       "vc_clone_Cylinder": { "prover": "alt-ergo", "time": 0.044 },
-      "vc_clone_Direction": { "prover": "alt-ergo", "time": 0.048 },
+      "vc_clone_Direction": { "prover": "alt-ergo", "time": 0.047 },
       "vc_clone_Option_f64": { "prover": "alt-ergo", "time": 0.047 },
       "vc_clone_f64": { "prover": "alt-ergo", "time": 0.047 }
     }

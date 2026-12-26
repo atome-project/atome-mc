@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: MIT
+
+
+# - package section                                                                - #
+
+[package]
+name = "atome-mc-cuda"
+description = "Native event-based CUDA backend for atome-mc: SoA particle banks, event queues, CheckedLaunch, CPU-GPU parity (Paper 3)"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+documentation = "https://docs.rs/atome-mc-cuda"
+readme = "README.md"
+keywords.workspace = true
+categories.workspace = true
+publish = false
+
+
+# - dependencies section                                                           - #
+
+# runtime
+[dependencies]
+atome-mc-data.workspace = true
+atome-mc-kernel.workspace = true
+atome-mc-transport.workspace = true
+# Planned for live GPU driver dispatch (unsafe FFI remains strictly scoped):
+# cudarc = { version = "0.16", optional = true }
+
+
+# - benches section                                                                - #
+
+[[bench]]
+name = "mc_cuda_bench"
+harness = false
+
+
+# - lints section                                                                  - #
+
+[lints]
+workspace = true

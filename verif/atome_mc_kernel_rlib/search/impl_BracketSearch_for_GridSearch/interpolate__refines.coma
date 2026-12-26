@@ -1,13 +1,17 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 144 4 149 29 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 388 4 393 29 *)
 
 (* <search::GridSearch as search::BracketSearch> *)
 
-let%span ssearch = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 149 9 149 29
-let%span ssearch'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 76 9 76 29
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span ssearch = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 393 9 393 29
+let%span ssearch'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 384 14 387 5
+let%span ssearch'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/search.rs" 120 9 120 29
 
 use creusot.slice.Slice64
 use creusot.float.Float64
 use creusot.int.UInt64
+use seq.Seq
+use int.Int
 
 type t_Bracket = { lo: UInt64.t; hi: UInt64.t; t: Float64.t }
 
@@ -47,10 +51,19 @@ axiom inv_axiom'0 [@rewrite]: forall _1: t_Result_f64_McError [inv_Result_f64_Mc
       | Err f0 -> inv_McError f0
       end
 
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
 meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
 goal refines:
   forall self: (), grid: Slice64.slice Float64.t, values: Slice64.slice Float64.t, b: t_Bracket. forall result: t_Result_f64_McError. ([%#ssearch] inv_Result_f64_McError result)
-      -> ([%#ssearch'0] inv_Result_f64_McError result)
+        /\ ([%#ssearch'0] match result with
+          | Ok _ -> UInt64.t'int b.lo < Seq.length (Slice64.view values)
+          /\ UInt64.t'int b.hi < Seq.length (Slice64.view values)
+          | Err _ -> ge_log_Int (UInt64.t'int b.lo) (Seq.length (Slice64.view values))
+          \/ ge_log_Int (UInt64.t'int b.hi) (Seq.length (Slice64.view values))
+          end) -> ([%#ssearch'1] inv_Result_f64_McError result)

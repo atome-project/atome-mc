@@ -2,12 +2,12 @@
   "profile": [],
   "proofs": {
     "Coma": {
-      "vc_clone_Cylinder": { "prover": "alt-ergo", "time": 0.045 },
+      "vc_clone_Cylinder": { "prover": "alt-ergo", "time": 0.049 },
       "vc_clone_Plane": { "prover": "alt-ergo", "time": 0.048 },
-      "vc_clone_Sphere": { "prover": "alt-ergo", "time": 0.046 },
+      "vc_clone_Sphere": { "prover": "alt-ergo", "time": 0.049 },
       "vc_clone_SurfaceKind": { "prover": "z3", "time": 0.032 },
-      "vc_elim_Cylinder": { "prover": "alt-ergo", "time": 0.046 },
-      "vc_elim_Plane": { "prover": "alt-ergo", "time": 0.046 },
+      "vc_elim_Cylinder": { "prover": "alt-ergo", "time": 0.049 },
+      "vc_elim_Plane": { "prover": "alt-ergo", "time": 0.049 },
       "vc_elim_Sphere": { "prover": "alt-ergo", "time": 0.049 }
     }
   }

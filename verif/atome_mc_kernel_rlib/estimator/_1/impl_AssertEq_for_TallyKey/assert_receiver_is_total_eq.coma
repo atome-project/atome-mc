@@ -1,0 +1,30 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 157 8 157 33 *)
+
+(* <estimator::TallyKey as estimator::_::AssertEq> *)
+
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 157 8 157 33
+
+use creusot.prelude.Any
+use creusot.int.UInt32
+
+let assert_eq_TallyId (return (x: ())) = any [ return (result: ()) -> (! return {result}) ]
+
+let assert_eq_EstimatorKind (return (x: ())) = any [ return (result: ()) -> (! return {result}) ]
+
+type t_TallyId = { cell: UInt32.t; reaction: UInt32.t; energy_bin: UInt32.t }
+
+type t_EstimatorKind = TrackLength | Collision | SurfaceCurrent
+
+type t_TallyKey = { id: t_TallyId; kind: t_EstimatorKind }
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let assert_receiver_is_total_eq_TallyKey [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 157 8 157 33]
+  (self: t_TallyKey) (return (x: ())) = (! bb0
+  [ bb0 = s0
+    [ s0 = assert_eq_TallyId [%#sestimator] (fun (_x: ()) -> [ &_2 <- _x ] s1)
+    | s1 = assert_eq_EstimatorKind [%#sestimator] (fun (_x: ()) -> [ &_3 <- _x ] s2)
+    | s2 = return {_ret} ] ] [ & _ret: () = Any.any_l () | & _2: () = Any.any_l () | & _3: () = Any.any_l () ])
+  [ return (result: ()) -> (! return {result}) ]

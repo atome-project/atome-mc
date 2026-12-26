@@ -1,0 +1,6 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": { "vc_hex_cell_id_injective": { "prover": "z3", "time": 0.026 } }
+  }
+}

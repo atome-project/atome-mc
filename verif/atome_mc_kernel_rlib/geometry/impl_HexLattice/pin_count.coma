@@ -1,21 +1,27 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 267 4 267 34 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 385 4 385 34 *)
 
 (* geometry::HexLattice *)
 
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
 let%span sconvert = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 282 26 282 51
-let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 268 16 268 37
-let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 269 12 269 13
-let%span sgeometry'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 269 12 269 17
-let%span sgeometry'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 269 25 269 26
-let%span sgeometry'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 269 20 269 27
-let%span sgeometry'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 269 12 269 27
-let%span sgeometry'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 269 8 269 9
-let%span sgeometry'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 269 8 269 27
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 386 16 386 37
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 387 12 387 13
+let%span sgeometry'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 387 12 387 17
+let%span sgeometry'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 387 25 387 26
+let%span sgeometry'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 387 20 387 27
+let%span sgeometry'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 387 12 387 27
+let%span sgeometry'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 387 8 387 9
+let%span sgeometry'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 387 8 387 27
+let%span sgeometry'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 385 22 385 26
+let%span sgeometry'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 383 14 383 64
+let%span sgeometry'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 324 20 324 49
+let%span sgeometry'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 385 4 385 34
 
 use creusot.int.UInt32
 use creusot.float.Float64
 use creusot.int.UInt64
 use creusot.prelude.Any
+use int.Int
 
 type t_HexLattice = { pitch: Float64.t; rings: UInt32.t }
 
@@ -24,22 +30,44 @@ let from_u64 (small: UInt32.t) (return (x: UInt64.t)) = any
     = UInt64.of_int (UInt32.t'int small)}
     (! return {result}) ]
 
+constant const_MAX_HEX_RINGS: UInt32.t = [%#sgeometry'10] (256: UInt32.t)
+
+predicate invariant_HexLattice [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 323 4 323 30] (self: t_HexLattice) =
+  [%#sgeometry'9] UInt32.t'int self.rings <= UInt32.t'int const_MAX_HEX_RINGS
+
+predicate inv_HexLattice (_1: t_HexLattice)
+
+axiom inv_axiom [@rewrite]: forall _1: t_HexLattice [inv_HexLattice _1]. inv_HexLattice _1 = invariant_HexLattice _1
+
+predicate invariant_ref_HexLattice [@inline:trivial] (self: t_HexLattice) = [%#sinvariant] inv_HexLattice self
+
+meta "rewrite_def" predicate invariant_ref_HexLattice
+
+predicate inv_ref_HexLattice [@inline:trivial] (_1: t_HexLattice) = invariant_ref_HexLattice _1
+
+meta "rewrite_def" predicate inv_ref_HexLattice
+
 meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let pin_count [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 267 4 267 34]
-  (self: t_HexLattice) (return (x: UInt64.t)) = (! bb0
+let pin_count [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 385 4 385 34]
+  (self: t_HexLattice) (return (x: UInt64.t)) =
+{[@stop_split] [@expl:pin_count 'self' type invariant] [%#sgeometry'7] inv_ref_HexLattice self}
+  (! bb0
   [ bb0 = s0
     [ s0 = from_u64 [%#sgeometry] {self.rings} (fun (_x: UInt64.t) -> [ &r <- _x ] s1)
-    | s1 = UInt64.mul [%#sgeometry'1] {[%#sgeometry'0] (3: UInt64.t)} {r} (fun (_x: UInt64.t) -> [ &_5 <- _x ] s2)
-    | s2 = UInt64.add [%#sgeometry'3] {r} {[%#sgeometry'2] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_7 <- _x ] s3)
-    | s3 = UInt64.mul [%#sgeometry'4] {_5} {_7} (fun (_x: UInt64.t) -> [ &_4 <- _x ] s4)
-    | s4 = UInt64.add [%#sgeometry'6] {[%#sgeometry'5] (1: UInt64.t)} {_4} (fun (_x: UInt64.t) -> [ &_ret <- _x ] s5)
+    | s1 = UInt64.mul [%#sgeometry'1] {[%#sgeometry'0] (3: UInt64.t)} {r} (fun (_x: UInt64.t) -> [ &_7 <- _x ] s2)
+    | s2 = UInt64.add [%#sgeometry'3] {r} {[%#sgeometry'2] (1: UInt64.t)} (fun (_x: UInt64.t) -> [ &_9 <- _x ] s3)
+    | s3 = UInt64.mul [%#sgeometry'4] {_7} {_9} (fun (_x: UInt64.t) -> [ &_6 <- _x ] s4)
+    | s4 = UInt64.add [%#sgeometry'6] {[%#sgeometry'5] (1: UInt64.t)} {_6} (fun (_x: UInt64.t) -> [ &_ret <- _x ] s5)
     | s5 = return {_ret} ] ]
   [ & _ret: UInt64.t = Any.any_l ()
   | & self: t_HexLattice = self
   | & r: UInt64.t = Any.any_l ()
-  | & _4: UInt64.t = Any.any_l ()
-  | & _5: UInt64.t = Any.any_l ()
-  | & _7: UInt64.t = Any.any_l () ]) [ return (result: UInt64.t) -> (! return {result}) ]
+  | & _6: UInt64.t = Any.any_l ()
+  | & _7: UInt64.t = Any.any_l ()
+  | & _9: UInt64.t = Any.any_l () ])
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:pin_count ensures] [%#sgeometry'8] UInt64.t'int result
+    = 1 + 3 * UInt32.t'int self.rings * (UInt32.t'int self.rings + 1)}
+    (! return {result}) ]

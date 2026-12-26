@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: MIT
+# cargo-deny v2 policy for atome-mc (mirrored from atome-core).
+
+[graph]
+all-features = false
+
+[advisories]
+ignore = []
+
+[licenses]
+allow = [
+  "MIT",
+  # Uncommented 2026-12-24: thiserror 2.x is dual-licensed MIT OR Apache-2.0
+  # (first external dependency, atome-mc-data error derive).
+  "Apache-2.0",
+  # Uncomment as further external dependencies land in MC-1b / MC-2 / MC-4:
+  # Uncommented 2026-12-25 at MC-2 (per the note below): libloading 0.8.9,
+  # build-only transitive dep of hdf5-metno-sys (dynamic loading in its
+  # build script), is ISC-licensed — permissive, OSI-approved, MIT-equivalent.
+  "ISC",
+  # "Zlib",
+  # "0BSD",
+  # "Unlicense",
+  # "MPL-2.0",
+  # Uncommented 2026-12-24: unicode-ident (transitive via thiserror → syn →
+  # proc-macro2) is "(MIT OR Apache-2.0) AND Unicode-3.0".
+  "Unicode-3.0",
+]
+
+# Activated 2026-12-25 at MC-1b (creusot-std enabled in Cargo.toml).
+# Creusot proof-annotation crates: compile-time specs / deductive proofs
+# only, scoped per-crate exceptions (org pattern, mirrors atome-core).
+# Kept with explicit owner approval (2026-12-25): creusot-std is used
+# unmodified as a normal dependency, so LGPL's share-modifications clause
+# is not triggered; atome-mc's own code remains MIT-licensed.
+[[licenses.exceptions]]
+crate = "creusot-std"
+allow = ["LGPL-2.1-or-later"]
+
+[[licenses.exceptions]]
+crate = "creusot-std-proc"
+allow = ["LGPL-2.1-or-later"]
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+deny = []
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

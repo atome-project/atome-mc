@@ -1,25 +1,53 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 125 16 125 21 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 135 16 135 21 *)
 
 (* <rng::StreamAllocator as std::clone::Clone> *)
 
 let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 89 26 89 33
-let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 129 4 129 15
-let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 131 4 131 28
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 139 4 139 15
+let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 141 4 141 28
+let%span srng'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 135 16 135 21
+let%span srng'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 148 20 148 69
 
 use creusot.int.UInt64
 use creusot.prelude.Any
+use int.Int
 
 type t_StreamAllocator = { stride: UInt64.t; histories_per_batch: UInt64.t }
 
 let clone_u64 (self: UInt64.t) (return (x: UInt64.t)) = any
   [ return (result: UInt64.t) -> {[@stop_split] [@expl:clone ensures] [%#snum] result = self} (! return {result}) ]
 
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate invariant_StreamAllocator [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 147 4 147 30] (self: t_StreamAllocator) =
+  [%#srng'2] gt_log_Int (UInt64.t'int self.stride) 0 /\ gt_log_Int (UInt64.t'int self.histories_per_batch) 0
+
+predicate inv_StreamAllocator (_1: t_StreamAllocator)
+
+axiom inv_axiom [@rewrite]: forall _1: t_StreamAllocator [inv_StreamAllocator _1]. inv_StreamAllocator _1
+    = invariant_StreamAllocator _1
+
+predicate invariant_ref_StreamAllocator [@inline:trivial] (self: t_StreamAllocator) =
+  [%#sinvariant] inv_StreamAllocator self
+
+meta "rewrite_def" predicate invariant_ref_StreamAllocator
+
+predicate inv_ref_StreamAllocator [@inline:trivial] (_1: t_StreamAllocator) = invariant_ref_StreamAllocator _1
+
+meta "rewrite_def" predicate inv_ref_StreamAllocator
+
 meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let clone_StreamAllocator [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 125 16 125 21]
-  (self: t_StreamAllocator) (return (x: t_StreamAllocator)) = (! bb0
+let clone_StreamAllocator [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 135 16 135 21]
+  (self: t_StreamAllocator) (return (x: t_StreamAllocator)) =
+{[@stop_split] [@expl:clone 'self' type invariant] [%#srng'1] inv_ref_StreamAllocator self}
+  (! bb0
   [ bb0 = s0
     [ s0 = [ &_4 <- self.stride ] s1
     | s1 = clone_u64 [%#srng] {_4} (fun (_x: UInt64.t) -> [ &_2 <- _x ] s2)
@@ -32,4 +60,7 @@ let clone_StreamAllocator [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc
   | & _2: UInt64.t = Any.any_l ()
   | & _4: UInt64.t = Any.any_l ()
   | & _5: UInt64.t = Any.any_l ()
-  | & _7: UInt64.t = Any.any_l () ]) [ return (result: t_StreamAllocator) -> (! return {result}) ]
+  | & _7: UInt64.t = Any.any_l () ])
+  [ return (result: t_StreamAllocator) ->
+  {[@stop_split] [@expl:clone result type invariant] [%#srng'1] inv_StreamAllocator result}
+    (! return {result}) ]

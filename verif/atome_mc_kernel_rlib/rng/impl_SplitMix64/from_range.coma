@@ -1,4 +1,4 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 294 4 294 78 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 364 4 364 78 *)
 
 (* rng::SplitMix64 *)
 
@@ -6,31 +6,31 @@ let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f
 let%span snum'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 432 26 432 26
 let%span snum'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 438 26 438 48
 let%span snum'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 438 26 438 48
-let%span soption = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 257 19 257 23
-let%span soption'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 258 18 261 9
-let%span sops = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 720 18 723 9
-let%span sops'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 733 18 736 9
 let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
 let%span sconvert = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 100 19 100 61
 let%span sconvert'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 101 18 101 69
 let%span sconvert'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 242 18 242 31
 let%span sconvert'2 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 94 28 94 32
-let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 295 27 295 28
-let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 296 36 296 74
-let%span srng'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 296 36 296 81
-let%span srng'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 298 8 300 38
-let%span srng'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 298 8 301 87
-let%span srng'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 298 8 301 88
-let%span srng'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 302 63 302 69
-let%span srng'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 302 39 302 70
-let%span srng'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 302 21 302 71
-let%span srng'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 305 21 305 22
-let%span srng'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 294 57 294 78
-let%span srng'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 290 14 293 5
-let%span srng'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 301 40 301 78
-let%span srng'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 301 40 301 85
-let%span srng'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 301 24 301 26
-let%span srng'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 294 4 294 78
+let%span soption = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 257 19 257 23
+let%span soption'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/option.rs" 258 18 261 9
+let%span sops = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 720 18 723 9
+let%span sops'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/ops.rs" 733 18 736 9
+let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 365 27 365 28
+let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 366 36 366 74
+let%span srng'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 366 36 366 81
+let%span srng'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 368 8 370 38
+let%span srng'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 368 8 371 87
+let%span srng'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 368 8 371 88
+let%span srng'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 372 63 372 69
+let%span srng'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 372 39 372 70
+let%span srng'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 372 21 372 71
+let%span srng'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 375 21 375 22
+let%span srng'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 364 57 364 78
+let%span srng'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 355 14 363 5
+let%span srng'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 371 40 371 78
+let%span srng'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 371 40 371 85
+let%span srng'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 371 24 371 26
+let%span srng'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 364 4 364 78
 
 use creusot.int.UInt64
 use creusot.prelude.Char
@@ -116,7 +116,7 @@ axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _
       | Estimator f0 -> inv_String f0
       end
 
-let closure0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 301 24 301 26] [@coma:extspec]
+let closure0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 371 24 371 26] [@coma:extspec]
   (self: ()) (return (x: t_McError)) = bb0
   [ bb0 = s0
     [ s0 = [ &_4 <- [%#srng'11] "stream range overflows counter space" ] s1
@@ -302,62 +302,65 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let from_range [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 294 4 294 78]
+let from_range [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 364 4 364 78]
   (seed: UInt64.t) (range: t_StreamRange) (return (x: t_Result_SplitMix64_McError)) = (! bb0
   [ bb0 = s0
-    [ s0 = [ &_5 <- range.stride = ([%#srng] (0: UInt64.t)) ] s1
-    | s1 = any [ br0 -> {_5 = false} (! bb5) | br1 -> {_5} (! bb1) ] ]
+    [ s0 = [ &_6 <- range.stride = ([%#srng] (0: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_6 = false} (! bb5) | br1 -> {_6} (! bb1) ] ]
   | bb1 = s0
-    [ s0 = [ &_11 <- [%#srng'0] "stream range stride must be positive" ] s1
-    | s1 = into_ref_str [%#srng'1] {_11} (fun (_x: t_String) -> [ &_9 <- _x ] s2)
-    | s2 = [ &_8 <- Rng _9 ] s3
-    | s3 = [ &_ret <- Err _8 ] s4
+    [ s0 = [ &_12 <- [%#srng'0] "stream range stride must be positive" ] s1
+    | s1 = into_ref_str [%#srng'1] {_12} (fun (_x: t_String) -> [ &_10 <- _x ] s2)
+    | s2 = [ &_9 <- Rng _10 ] s3
+    | s3 = [ &_ret <- Err _9 ] s4
     | s4 = return {_ret} ]
   | bb5 = s0
-    [ s0 = checked_add [%#srng'2] {range.base} {range.stride} (fun (_x: t_Option_u64) -> [ &_15 <- _x ] s1)
-    | s1 = [ &_18 <- () ] s2
-    | s2 = ok_or_else_u64 [%#srng'3] {_15} {_18} (fun (_x: t_Result_u64_McError) -> [ &_14 <- _x ] s3)
-    | s3 = branch_Result_u64_McError [%#srng'4] {_14}
-        (fun (_x: t_ControlFlow_Result_never_McError_u64) -> [ &_13 <- _x ] s4)
+    [ s0 = checked_add [%#srng'2] {range.base} {range.stride} (fun (_x: t_Option_u64) -> [ &_16 <- _x ] s1)
+    | s1 = [ &_19 <- () ] s2
+    | s2 = ok_or_else_u64 [%#srng'3] {_16} {_19} (fun (_x: t_Result_u64_McError) -> [ &_15 <- _x ] s3)
+    | s3 = branch_Result_u64_McError [%#srng'4] {_15}
+        (fun (_x: t_ControlFlow_Result_never_McError_u64) -> [ &_14 <- _x ] s4)
     | s4 = any
-      [ br0 (x0: UInt64.t) -> {_13 = Continue x0} (! bb11)
-      | br1 (x0: t_Result_never_McError) -> {_13 = Break x0} (! bb12) ] ]
+      [ br0 (x0: UInt64.t) -> {_14 = Continue x0} (! bb11)
+      | br1 (x0: t_Result_never_McError) -> {_14 = Break x0} (! bb12) ] ]
   | bb12 = s0
-    [ s0 = elim_Break {_13} (fun (r0: t_Result_never_McError) -> [ &residual <- r0 ] s1)
+    [ s0 = elim_Break {_14} (fun (r0: t_Result_never_McError) -> [ &residual <- r0 ] s1)
     | s1 = from_residual_Result_SplitMix64_McError [%#srng'4] {residual}
         (fun (_x: t_Result_SplitMix64_McError) -> [ &_ret <- _x ] s2)
     | s2 = return {_ret} ]
   | bb11 = s0
-    [ s0 = s1 [ _ck -> (! {[@expl:type invariant] inv_ControlFlow_Result_never_McError_u64 _13} any) ]
-    | s1 = -{resolve_ControlFlow_Result_never_McError_u64 _13}- s2
-    | s2 = elim_Continue {_13} (fun (r0: UInt64.t) -> [ &val' <- r0 ] s3)
-    | s3 = wrapping_mul [%#srng'6] {range.base} {[%#srng'5] const_GOLDEN} (fun (_x: UInt64.t) -> [ &_26 <- _x ] s4)
-    | s4 = wrapping_add [%#srng'7] {seed} {_26} (fun (_x: UInt64.t) -> [ &origin'0 <- _x ] s5)
-    | s5 = [ &_30 <- Some (range.stride) ] s6
-    | s6 = [ &_28 <- { origin = origin'0; counter = ([%#srng'8] (0: UInt64.t)); limit = _30 } ] s7
-    | s7 = [ &_ret <- Ok _28 ] s8
+    [ s0 = s1 [ _ck -> (! {[@expl:type invariant] inv_ControlFlow_Result_never_McError_u64 _14} any) ]
+    | s1 = -{resolve_ControlFlow_Result_never_McError_u64 _14}- s2
+    | s2 = elim_Continue {_14} (fun (r0: UInt64.t) -> [ &val' <- r0 ] s3)
+    | s3 = wrapping_mul [%#srng'6] {range.base} {[%#srng'5] const_GOLDEN} (fun (_x: UInt64.t) -> [ &_27 <- _x ] s4)
+    | s4 = wrapping_add [%#srng'7] {seed} {_27} (fun (_x: UInt64.t) -> [ &origin'0 <- _x ] s5)
+    | s5 = [ &_31 <- Some (range.stride) ] s6
+    | s6 = [ &_29 <- { origin = origin'0; counter = ([%#srng'8] (0: UInt64.t)); limit = _31 } ] s7
+    | s7 = [ &_ret <- Ok _29 ] s8
     | s8 = return {_ret} ] ]
   [ & _ret: t_Result_SplitMix64_McError = Any.any_l ()
   | & seed: UInt64.t = seed
   | & range: t_StreamRange = range
-  | & _5: bool = Any.any_l ()
-  | & _8: t_McError = Any.any_l ()
-  | & _9: t_String = Any.any_l ()
-  | & _11: string = Any.any_l ()
-  | & _13: t_ControlFlow_Result_never_McError_u64 = Any.any_l ()
-  | & _14: t_Result_u64_McError = Any.any_l ()
-  | & _15: t_Option_u64 = Any.any_l ()
-  | & _18: () = Any.any_l ()
+  | & _6: bool = Any.any_l ()
+  | & _9: t_McError = Any.any_l ()
+  | & _10: t_String = Any.any_l ()
+  | & _12: string = Any.any_l ()
+  | & _14: t_ControlFlow_Result_never_McError_u64 = Any.any_l ()
+  | & _15: t_Result_u64_McError = Any.any_l ()
+  | & _16: t_Option_u64 = Any.any_l ()
+  | & _19: () = Any.any_l ()
   | & residual: t_Result_never_McError = Any.any_l ()
   | & val': UInt64.t = Any.any_l ()
   | & origin'0: UInt64.t = Any.any_l ()
-  | & _26: UInt64.t = Any.any_l ()
-  | & _28: t_SplitMix64 = Any.any_l ()
-  | & _30: t_Option_u64 = Any.any_l () ])
+  | & _27: UInt64.t = Any.any_l ()
+  | & _29: t_SplitMix64 = Any.any_l ()
+  | & _31: t_Option_u64 = Any.any_l () ])
   [ return (result: t_Result_SplitMix64_McError) ->
   {[@stop_split] [@expl:from_range ensures] ([@stop_split] [@expl:from_range result type invariant] [%#srng'9] inv_Result_SplitMix64_McError result)
     /\ ([@stop_split] [@expl:from_range ensures] [%#srng'10] match result with
-      | Ok stream -> stream.counter = (0: UInt64.t)
-      | Err _ -> true
+      | Ok stream -> gt_log_Int (UInt64.t'int range.stride) 0
+      /\ UInt64.t'int range.base + UInt64.t'int range.stride <= UInt64.t'int const_MAX
+      /\ stream.counter = (0: UInt64.t) /\ stream.limit = Some (range.stride)
+      | Err _ -> UInt64.t'int range.stride = 0
+      \/ gt_log_Int (UInt64.t'int range.base + UInt64.t'int range.stride) (UInt64.t'int const_MAX)
       end)}
     (! return {result}) ]

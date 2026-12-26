@@ -1,4 +1,4 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 628 4 628 36 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 802 4 802 36 *)
 
 (* geometry::Cylinder *)
 
@@ -15,7 +15,7 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let axis'0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 628 4 628 36]
+let axis'0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 802 4 802 36]
   (self: t_Cylinder) (return (x: t_Direction)) = (! bb0
   [ bb0 = s0 [ s0 = [ &_2 <- self.axis ] s1 | s1 = [ &_ret <- _2 ] s2 | s2 = return {_ret} ] ]
   [ & _ret: t_Direction = Any.any_l () | & self: t_Cylinder = self | & _2: t_Direction = Any.any_l () ])

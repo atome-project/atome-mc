@@ -1,12 +1,20 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 85 4 85 68 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 126 4 126 68 *)
 
 (* <compact::Compactor as compact::Compact> *)
 
-let%span scompact = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 85 37 85 68
-let%span scompact'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 68 37 68 68
+let%span scompact = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 126 37 126 68
+let%span scompact'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 115 14 125 5
+let%span scompact'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 91 37 91 68
+let%span scompact'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 37 10 37 13
+let%span scompact'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 40 8 44 9
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span svec = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/vec.rs" 18 14 18 41
 
 use creusot.slice.Slice64
 use creusot.int.UInt32
+use seq.Seq
+use creusot.int.UInt64
+use int.Int
 
 type t_Vec_u32_Global
 
@@ -49,10 +57,44 @@ axiom inv_axiom'0 [@rewrite]:
       | Err f0 -> inv_McError f0
       end
 
+constant const_MAX: UInt64.t = (18446744073709551615: UInt64.t)
+
+function view_Vec_u32_Global (self: t_Vec_u32_Global) : Seq.seq UInt32.t
+
+axiom view_Vec_u32_Global_spec:
+  forall self: t_Vec_u32_Global [view_Vec_u32_Global self]. [%#svec] Seq.length (view_Vec_u32_Global self)
+    <= UInt64.t'int const_MAX
+
+function count_kept_prefix [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/compact.rs" 38 0 38 58] (keep: Seq.seq bool) (len: int) : int
+
+axiom count_kept_prefix_def:
+  forall keep: Seq.seq bool, len: int [count_kept_prefix keep len]. count_kept_prefix keep len
+    = ([%#scompact'3] if len <= 0 then
+      0
+    else
+      count_kept_prefix keep (len - 1) + (if Seq.get keep (len - 1) then 1 else 0)
+    )
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
 meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
 goal refines:
   forall self: (), keep: Slice64.slice bool. forall result: t_Result_CompactionPlan_McError. ([%#scompact] inv_Result_CompactionPlan_McError result)
-      -> ([%#scompact'0] inv_Result_CompactionPlan_McError result)
+        /\ ([%#scompact'0] match result with
+          | Ok plan -> Seq.length (view_Vec_u32_Global plan.offsets) = Seq.length (Slice64.view keep) + 1
+          /\ UInt32.t'int (Seq.get (view_Vec_u32_Global plan.offsets) 0) = 0
+          /\ UInt32.t'int (Seq.get (view_Vec_u32_Global plan.offsets) (Seq.length (Slice64.view keep)))
+            = UInt32.t'int plan.kept
+          /\ UInt32.t'int plan.kept = count_kept_prefix (Slice64.view keep) (Seq.length (Slice64.view keep))
+          /\ UInt32.t'int plan.kept <= Seq.length (Slice64.view keep)
+          /\ (forall i: int. 0 <= i /\ i < Seq.length (Slice64.view keep)
+            -> UInt32.t'int (Seq.get (view_Vec_u32_Global plan.offsets) (i + 1))
+            = UInt32.t'int (Seq.get (view_Vec_u32_Global plan.offsets) i)
+            + (if Seq.get (Slice64.view keep) i then 1 else 0))
+          | Err _ -> ge_log_Int (Seq.length (Slice64.view keep)) 4294967295
+          end) -> ([%#scompact'1] inv_Result_CompactionPlan_McError result)

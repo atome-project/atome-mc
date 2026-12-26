@@ -1,0 +1,10 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_with_capacity": { "prover": "alt-ergo", "time": 0.082 },
+      "vc_with_capacity_Score": { "prover": "alt-ergo", "time": 0.026 },
+      "vc_with_capacity_TallyKey": { "prover": "alt-ergo", "time": 0.027 }
+    }
+  }
+}

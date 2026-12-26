@@ -1,0 +1,32 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 113 4 113 36 *)
+
+(* tracking::ParticleLife *)
+
+let%span stracking = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 108 14 111 5
+
+use creusot.prelude.Any
+
+type t_ParticleLife = Flying | Crossed | Collided | Absorbed | Fissioned | Leaked
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let is_terminal [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 113 4 113 36]
+  (self: t_ParticleLife) (return (x: bool)) = (! bb0
+  [ bb0 = any
+    [ br0 -> {self = Flying} (! bb1)
+    | br1 -> {self = Crossed} (! bb1)
+    | br2 -> {self = Collided} (! bb1)
+    | br3 -> {self = Absorbed} (! bb3)
+    | br4 -> {self = Fissioned} (! bb3)
+    | br5 -> {self = Leaked} (! bb3) ]
+  | bb1 = s0 [ s0 = [ &_ret <- false ] s1 | s1 = return {_ret} ]
+  | bb3 = s0 [ s0 = [ &_ret <- true ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: bool = Any.any_l () | & self: t_ParticleLife = self ])
+  [ return (result: bool) -> {[@stop_split] [@expl:is_terminal ensures] [%#stracking] result
+    = match self with
+      | Absorbed | Fissioned | Leaked -> true
+      | _ -> false
+      end}
+    (! return {result}) ]

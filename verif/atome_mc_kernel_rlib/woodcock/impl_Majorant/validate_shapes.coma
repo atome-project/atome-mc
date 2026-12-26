@@ -1,0 +1,228 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 115 4 115 85 *)
+
+(* woodcock::Majorant *)
+
+let%span swell_founded = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/well_founded.rs" 43 8 43 33
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sord'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
+let%span sslice = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 339 18 339 46
+let%span sslice'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/slice.rs" 335 18 335 22
+let%span sconvert = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 100 19 100 61
+let%span sconvert'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 101 18 101 69
+let%span sconvert'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 242 18 242 31
+let%span swoodcock = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 116 11 116 28
+let%span swoodcock'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 118 16 118 73
+let%span swoodcock'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 118 16 118 80
+let%span swoodcock'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 121 22 121 23
+let%span swoodcock'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 123 16 123 57
+let%span swoodcock'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 123 16 123 64
+let%span swoodcock'5 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 126 24 126 31
+let%span swoodcock'6 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 130 18 130 40
+let%span swoodcock'7 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 131 22 131 34
+let%span swoodcock'8 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 128 20 128 20
+let%span swoodcock'9 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 127 20 127 43
+let%span swoodcock'10 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 132 15 132 28
+let%span swoodcock'11 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 132 15 132 34
+let%span swoodcock'12 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 137 21 137 22
+let%span swoodcock'13 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 137 12 137 22
+let%span swoodcock'14 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 134 20 134 57
+let%span swoodcock'15 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 134 20 134 64
+let%span swoodcock'16 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 115 66 115 85
+let%span swoodcock'17 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 105 14 114 5
+
+use creusot.slice.Slice64
+use creusot.float.Float64
+use seq.Seq
+use creusot.prelude.Char
+use creusot.int.UInt64
+use creusot.prelude.Any
+use int.Int
+
+let is_empty_ref_slice_f64 (self: Slice64.slice (Slice64.slice Float64.t)) (return (x: bool)) = any
+  [ return (result: bool) -> {[@stop_split] [@expl:is_empty ensures] [%#sslice] result
+    = (Seq.length (Slice64.view self) = 0)}
+    (! return {result}) ]
+
+type t_String
+
+predicate precondition_from (self: ()) (args: string) = let s = args in true
+
+meta "rewrite_def" predicate precondition_from
+
+predicate inv_String (_1: t_String)
+
+function view_String (self: t_String) : Seq.seq Char.t
+
+function view_str (self: string) : Seq.seq Char.t
+
+let from_String (s: string) (return (x: t_String)) = any
+  [ return (result: t_String) ->
+  {[@stop_split] [@expl:from_String ensures] ([@stop_split] [@expl:from result type invariant] inv_String result)
+    /\ ([@stop_split] [@expl:from ensures] [%#sconvert'1] view_String result = view_str s)}
+    (! return {result}) ]
+
+predicate postcondition_from (self: ()) (args: string) (result: t_String) =
+  let s = args in inv_String result /\ ([%#sconvert'1] view_String result = view_str s)
+
+meta "rewrite_def" predicate postcondition_from
+
+let into_ref_str (self: string) (return (x: t_String)) =
+{[@stop_split] [@expl:into requires] [%#sconvert] precondition_from () self}
+  any
+  [ return (result: t_String) ->
+  {[@stop_split] [@expl:into_ref_str ensures] ([@stop_split] [@expl:into result type invariant] inv_String result)
+    /\ ([@stop_split] [@expl:into ensures] [%#sconvert'0] postcondition_from () self result)}
+    (! return {result}) ]
+
+type t_McError =
+  | Geometry t_String
+  | Tracking t_String
+  | Search t_String
+  | Rng t_String
+  | Compaction t_String
+  | Launch t_String
+  | Estimator t_String
+
+type t_Result_unit_McError = Ok () | Err t_McError
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord'0] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate well_founded_relation_Int [@inline:trivial] (self: int) (other: int) =
+  [%#swell_founded] ge_log_Int self 0 /\ gt_log_Int self other
+
+meta "rewrite_def" predicate well_founded_relation_Int
+
+let len_ref_slice_f64 (self: Slice64.slice (Slice64.slice Float64.t)) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice'0] Seq.length (Slice64.view self)
+    = UInt64.t'int result}
+    (! return {result}) ]
+
+let len_f64 (self: Slice64.slice Float64.t) (return (x: UInt64.t)) = any
+  [ return (result: UInt64.t) -> {[@stop_split] [@expl:len ensures] [%#sslice'0] Seq.length (Slice64.view self)
+    = UInt64.t'int result}
+    (! return {result}) ]
+
+predicate inv_McError (_1: t_McError)
+
+axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _1
+    = match _1 with
+      | Geometry f0 -> inv_String f0
+      | Tracking f0 -> inv_String f0
+      | Search f0 -> inv_String f0
+      | Rng f0 -> inv_String f0
+      | Compaction f0 -> inv_String f0
+      | Launch f0 -> inv_String f0
+      | Estimator f0 -> inv_String f0
+      end
+
+predicate inv_Result_unit_McError (_1: t_Result_unit_McError)
+
+axiom inv_axiom'0 [@rewrite]: forall _1: t_Result_unit_McError [inv_Result_unit_McError _1]. inv_Result_unit_McError _1
+    = match _1 with
+      | Ok f0 -> true
+      | Err f0 -> inv_McError f0
+      end
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let validate_shapes [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/woodcock.rs" 115 4 115 85]
+  (grid_len: UInt64.t) (tables: Slice64.slice (Slice64.slice Float64.t)) (return (x: t_Result_unit_McError)) = (! bb0
+  [ bb0 = s0
+    [ s0 = is_empty_ref_slice_f64 [%#swoodcock] {tables} (fun (_x: bool) -> [ &_7 <- _x ] s1)
+    | s1 = any [ br0 -> {_7 = false} (! bb6) | br1 -> {_7} (! bb2) ] ]
+  | bb2 = s0
+    [ s0 = [ &_13 <- [%#swoodcock'0] "majorant construction needs at least one total-xs table" ] s1
+    | s1 = into_ref_str [%#swoodcock'1] {_13} (fun (_x: t_String) -> [ &_11 <- _x ] s2)
+    | s2 = [ &_10 <- Tracking _11 ] s3
+    | s3 = [ &_ret <- Err _10 ] s4
+    | s4 = return {_ret} ]
+  | bb6 = s0
+    [ s0 = [ &_15 <- UInt64.lt grid_len ([%#swoodcock'2] (2: UInt64.t)) ] s1
+    | s1 = any [ br0 -> {_15 = false} (! bb8) | br1 -> {_15} (! bb7) ] ]
+  | bb7 = s0
+    [ s0 = [ &_21 <- [%#swoodcock'3] "majorant grid needs at least two points" ] s1
+    | s1 = into_ref_str [%#swoodcock'4] {_21} (fun (_x: t_String) -> [ &_19 <- _x ] s2)
+    | s2 = [ &_18 <- Tracking _19 ] s3
+    | s3 = [ &_ret <- Err _18 ] s4
+    | s4 = return {_ret} ]
+  | bb8 = s0 [ s0 = [ &t_idx <- [%#swoodcock'5] (0: UInt64.t) ] s1 | s1 = bb12 ]
+  | bb12 = bb12invariant
+    [ bb12 =
+      {[@expl:loop variant] well_founded_relation_Int variant_old_bb12 ([%#swoodcock'6] Seq.length (Slice64.view tables)
+      - UInt64.t'int t_idx)}
+      bb12invariant
+    | bb12invariant = {[@expl:loop invariant #0] [%#swoodcock'9] UInt64.t'int t_idx <= Seq.length (Slice64.view tables)}
+      {[@expl:loop invariant #1] [%#swoodcock'8] forall k: int. 0 <= k /\ k < UInt64.t'int t_idx
+        -> Seq.length (Slice64.view (Seq.get (Slice64.view tables) k)) = UInt64.t'int grid_len}
+      (! [ &variant_old_bb12 <- [%#swoodcock'6] Seq.length (Slice64.view tables) - UInt64.t'int t_idx ] s0)
+      [ s0 = len_ref_slice_f64 [%#swoodcock'7] {tables} (fun (_x: UInt64.t) -> [ &_38 <- _x ] s1)
+      | s1 = [ &_36 <- UInt64.lt t_idx _38 ] s2
+      | s2 = any [ br0 -> {_36 = false} (! bb23) | br1 -> {_36} (! bb15) ] ]
+      [ bb15 = s0
+        [ s0 = [ &_44 <- t_idx ] s1
+        | s1 = [ &_45 <- Slice64.length tables ] s2
+        | s2 = [ &_46 <- UInt64.lt _44 _45 ] s3
+        | s3 = {[@expl:index in bounds] [%#swoodcock'10] _46} s4
+        | s4 = Slice64.get [%#swoodcock'10] <Slice64.slice Float64.t> {tables} {_44}
+            (fun (r: Slice64.slice Float64.t) -> [ &_43 <- r ] s5)
+        | s5 = len_f64 [%#swoodcock'11] {_43} (fun (_x: UInt64.t) -> [ &_42 <- _x ] s6)
+        | s6 = [ &_41 <- _42 <> grid_len ] s7
+        | s7 = any [ br0 -> {_41 = false} (! bb22) | br1 -> {_41} (! bb18) ] ]
+      | bb22 = s0
+        [ s0 = UInt64.add [%#swoodcock'13] {t_idx} {[%#swoodcock'12] (1: UInt64.t)}
+            (fun (_x: UInt64.t) -> [ &t_idx <- _x ] s1)
+        | s1 = bb12 ] ] ]
+  | bb18 = s0
+    [ s0 = [ &_52 <- [%#swoodcock'14] "majorant table/grid length mismatch" ] s1
+    | s1 = into_ref_str [%#swoodcock'15] {_52} (fun (_x: t_String) -> [ &_50 <- _x ] s2)
+    | s2 = [ &_49 <- Tracking _50 ] s3
+    | s3 = [ &_ret <- Err _49 ] s4
+    | s4 = return {_ret} ]
+  | bb23 = s0 [ s0 = [ &_ret <- Ok _54 ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: t_Result_unit_McError = Any.any_l ()
+  | & grid_len: UInt64.t = grid_len
+  | & tables: Slice64.slice (Slice64.slice Float64.t) = tables
+  | & _7: bool = Any.any_l ()
+  | & _10: t_McError = Any.any_l ()
+  | & _11: t_String = Any.any_l ()
+  | & _13: string = Any.any_l ()
+  | & _15: bool = Any.any_l ()
+  | & _18: t_McError = Any.any_l ()
+  | & _19: t_String = Any.any_l ()
+  | & _21: string = Any.any_l ()
+  | & t_idx: UInt64.t = Any.any_l ()
+  | & _36: bool = Any.any_l ()
+  | & _38: UInt64.t = Any.any_l ()
+  | & _41: bool = Any.any_l ()
+  | & _42: UInt64.t = Any.any_l ()
+  | & _43: Slice64.slice Float64.t = Any.any_l ()
+  | & _44: UInt64.t = Any.any_l ()
+  | & _45: UInt64.t = Any.any_l ()
+  | & _46: bool = Any.any_l ()
+  | & _49: t_McError = Any.any_l ()
+  | & _50: t_String = Any.any_l ()
+  | & _52: string = Any.any_l ()
+  | & _54: () = Any.any_l ()
+  | & variant_old_bb12: int = Any.any_l () ])
+  [ return (result: t_Result_unit_McError) ->
+  {[@stop_split] [@expl:validate_shapes ensures] ([@stop_split] [@expl:validate_shapes result type invariant] [%#swoodcock'16] inv_Result_unit_McError result)
+    /\ ([@stop_split] [@expl:validate_shapes ensures] [%#swoodcock'17] match result with
+      | Ok () -> ge_log_Int (UInt64.t'int grid_len) 2
+      /\ ge_log_Int (Seq.length (Slice64.view tables)) 1
+      /\ (forall k: int. 0 <= k /\ k < Seq.length (Slice64.view tables)
+        -> Seq.length (Slice64.view (Seq.get (Slice64.view tables) k)) = UInt64.t'int grid_len)
+      | Err _ -> UInt64.t'int grid_len < 2
+      \/ Seq.length (Slice64.view tables) = 0
+      \/ (exists k: int. 0 <= k
+        /\ k < Seq.length (Slice64.view tables)
+        /\ Seq.length (Slice64.view (Seq.get (Slice64.view tables) k)) <> UInt64.t'int grid_len)
+      end)}
+    (! return {result}) ]

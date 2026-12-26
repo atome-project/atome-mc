@@ -1,0 +1,12 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_assert_eq_u32": { "prover": "alt-ergo", "time": 0.01 },
+      "vc_assert_receiver_is_total_eq_TallyId": {
+        "prover": "alt-ergo",
+        "time": 0.019
+      }
+    }
+  }
+}

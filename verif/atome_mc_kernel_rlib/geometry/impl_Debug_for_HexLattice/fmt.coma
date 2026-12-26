@@ -1,16 +1,19 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 222 27 222 42 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 312 27 312 42 *)
 
 (* <geometry::HexLattice as std::fmt::Debug> *)
 
 let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 98 20 98 44
-let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 222 27 222 42
-let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 225 4 225 14
-let%span sgeometry'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 227 4 227 14
+let%span sinvariant'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span sgeometry = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 312 27 312 42
+let%span sgeometry'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 315 4 315 14
+let%span sgeometry'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 317 4 317 14
+let%span sgeometry'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 324 20 324 49
 
 use creusot.float.Float64
 use creusot.int.UInt32
 use creusot.prelude.MutBorrow
 use creusot.prelude.Any
+use int.Int
 
 type t_HexLattice = { pitch: Float64.t; rings: UInt32.t }
 
@@ -44,13 +47,31 @@ predicate resolve_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatte
 
 meta "rewrite_def" predicate resolve_refmut_Formatter
 
+constant const_MAX_HEX_RINGS: UInt32.t = [%#sgeometry] (256: UInt32.t)
+
+predicate invariant_HexLattice [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 323 4 323 30] (self: t_HexLattice) =
+  [%#sgeometry'2] UInt32.t'int self.rings <= UInt32.t'int const_MAX_HEX_RINGS
+
+predicate inv_HexLattice (_1: t_HexLattice)
+
+axiom inv_axiom [@rewrite]: forall _1: t_HexLattice [inv_HexLattice _1]. inv_HexLattice _1 = invariant_HexLattice _1
+
+predicate invariant_ref_HexLattice [@inline:trivial] (self: t_HexLattice) = [%#sinvariant'0] inv_HexLattice self
+
+meta "rewrite_def" predicate invariant_ref_HexLattice
+
+predicate inv_ref_HexLattice [@inline:trivial] (_1: t_HexLattice) = invariant_ref_HexLattice _1
+
+meta "rewrite_def" predicate inv_ref_HexLattice
+
 meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let fmt_HexLattice [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 222 27 222 42]
+let fmt_HexLattice [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 312 27 312 42]
   (self: t_HexLattice) (f: MutBorrow.t t_Formatter) (return (x: t_Result_unit_Error)) =
-{[@stop_split] [@expl:fmt 'f' type invariant] [%#sgeometry] inv_refmut_Formatter f}
+{[@stop_split] [@expl:fmt_HexLattice requires] ([@stop_split] [@expl:fmt 'self' type invariant] [%#sgeometry] inv_ref_HexLattice self)
+  /\ ([@stop_split] [@expl:fmt 'f' type invariant] [%#sgeometry] inv_refmut_Formatter f)}
   (! bb0
   [ bb0 = s0
     [ s0 = [ &_5 <- [%#sgeometry] "HexLattice" ] s1

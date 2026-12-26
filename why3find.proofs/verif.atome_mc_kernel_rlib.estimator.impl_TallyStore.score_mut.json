@@ -4,10 +4,10 @@
     "Coma": {
       "vc_index_mut_Vec_Score_Global": {
         "prover": "alt-ergo",
-        "time": 0.045
+        "time": 0.036
       },
-      "vc_register": { "prover": "alt-ergo", "time": 0.043 },
-      "vc_score_mut": null
+      "vc_register": { "prover": "alt-ergo", "time": 0.029 },
+      "vc_score_mut": { "prover": "z3", "time": 0.026 }
     }
   }
 }

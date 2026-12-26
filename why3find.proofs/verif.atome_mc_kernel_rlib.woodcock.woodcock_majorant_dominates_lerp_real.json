@@ -1,0 +1,11 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_woodcock_majorant_dominates_lerp_real": {
+        "prover": "z3",
+        "time": 0.007
+      }
+    }
+  }
+}

@@ -1,11 +1,12 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 51 16 51 21 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 110 8 110 35 *)
 
 (* <estimator::TallyId as std::clone::Clone> *)
 
 let%span snum = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/num.rs" 89 26 89 33
-let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 54 4 54 17
-let%span sestimator'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 56 4 56 21
-let%span sestimator'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 58 4 58 23
+let%span sestimator = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 118 4 119 17
+let%span sestimator'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 120 4 121 21
+let%span sestimator'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 122 4 123 23
+let%span sestimator'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 110 8 110 35
 
 use creusot.int.UInt32
 use creusot.prelude.Any
@@ -15,26 +16,35 @@ type t_TallyId = { cell: UInt32.t; reaction: UInt32.t; energy_bin: UInt32.t }
 let clone_u32 (self: UInt32.t) (return (x: UInt32.t)) = any
   [ return (result: UInt32.t) -> {[@stop_split] [@expl:clone ensures] [%#snum] result = self} (! return {result}) ]
 
+predicate postcondition_clone (self: ()) (args: UInt32.t) (result: UInt32.t) =
+  let self'0 = args in [%#snum] result = self'0
+
+meta "rewrite_def" predicate postcondition_clone
+
 meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let clone_TallyId [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 51 16 51 21]
+let clone_TallyId [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/estimator.rs" 110 8 110 35]
   (self: t_TallyId) (return (x: t_TallyId)) = (! bb0
   [ bb0 = s0
-    [ s0 = [ &_4 <- self.cell ] s1
-    | s1 = clone_u32 [%#sestimator] {_4} (fun (_x: UInt32.t) -> [ &_2 <- _x ] s2)
-    | s2 = [ &_7 <- self.reaction ] s3
-    | s3 = clone_u32 [%#sestimator'0] {_7} (fun (_x: UInt32.t) -> [ &_5 <- _x ] s4)
-    | s4 = [ &_10 <- self.energy_bin ] s5
-    | s5 = clone_u32 [%#sestimator'1] {_10} (fun (_x: UInt32.t) -> [ &_8 <- _x ] s6)
-    | s6 = [ &_ret <- { cell = _2; reaction = _5; energy_bin = _8 } ] s7
+    [ s0 = [ &_6 <- self.cell ] s1
+    | s1 = clone_u32 [%#sestimator] {_6} (fun (_x: UInt32.t) -> [ &_4 <- _x ] s2)
+    | s2 = [ &_9 <- self.reaction ] s3
+    | s3 = clone_u32 [%#sestimator'0] {_9} (fun (_x: UInt32.t) -> [ &_7 <- _x ] s4)
+    | s4 = [ &_12 <- self.energy_bin ] s5
+    | s5 = clone_u32 [%#sestimator'1] {_12} (fun (_x: UInt32.t) -> [ &_10 <- _x ] s6)
+    | s6 = [ &_ret <- { cell = _4; reaction = _7; energy_bin = _10 } ] s7
     | s7 = return {_ret} ] ]
   [ & _ret: t_TallyId = Any.any_l ()
   | & self: t_TallyId = self
-  | & _2: UInt32.t = Any.any_l ()
   | & _4: UInt32.t = Any.any_l ()
-  | & _5: UInt32.t = Any.any_l ()
+  | & _6: UInt32.t = Any.any_l ()
   | & _7: UInt32.t = Any.any_l ()
-  | & _8: UInt32.t = Any.any_l ()
-  | & _10: UInt32.t = Any.any_l () ]) [ return (result: t_TallyId) -> (! return {result}) ]
+  | & _9: UInt32.t = Any.any_l ()
+  | & _10: UInt32.t = Any.any_l ()
+  | & _12: UInt32.t = Any.any_l () ])
+  [ return (result: t_TallyId) ->
+  {[@stop_split] [@expl:clone ensures] [%#sestimator'2] postcondition_clone () self.cell result.cell
+    /\ postcondition_clone () self.reaction result.reaction /\ postcondition_clone () self.energy_bin result.energy_bin}
+    (! return {result}) ]

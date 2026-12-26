@@ -2,8 +2,11 @@
   "profile": [],
   "proofs": {
     "Coma": {
-      "vc_debug_struct_field2_finish": { "prover": "alt-ergo", "time": 0.02 },
-      "vc_fmt_TallyStore": { "prover": "alt-ergo", "time": 0.019 }
+      "vc_debug_struct_field2_finish": {
+        "prover": "alt-ergo",
+        "time": 0.028
+      },
+      "vc_fmt_TallyStore": { "prover": "alt-ergo", "time": 0.033 }
     }
   }
 }

@@ -1,0 +1,8 @@
+{
+  "profile": [],
+  "proofs": {
+    "Coma": {
+      "vc_collision_bounded_real": { "prover": "z3", "time": 0.004 }
+    }
+  }
+}

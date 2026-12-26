@@ -1,15 +1,19 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 125 9 125 14 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 135 9 135 14 *)
 
 (* <rng::StreamAllocator as std::fmt::Debug> *)
 
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 58 8 58 20
 let%span sinvariant = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 98 20 98 44
-let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 125 9 125 14
-let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 129 4 129 15
-let%span srng'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 131 4 131 28
+let%span sinvariant'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/invariant.rs" 90 8 90 18
+let%span srng = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 135 9 135 14
+let%span srng'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 139 4 139 15
+let%span srng'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 141 4 141 28
+let%span srng'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 148 20 148 69
 
 use creusot.int.UInt64
 use creusot.prelude.MutBorrow
 use creusot.prelude.Any
+use int.Int
 
 type t_StreamAllocator = { stride: UInt64.t; histories_per_batch: UInt64.t }
 
@@ -43,13 +47,35 @@ predicate resolve_refmut_Formatter [@inline:trivial] (_1: MutBorrow.t t_Formatte
 
 meta "rewrite_def" predicate resolve_refmut_Formatter
 
+predicate gt_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other < self
+
+meta "rewrite_def" predicate gt_log_Int
+
+predicate invariant_StreamAllocator [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 147 4 147 30] (self: t_StreamAllocator) =
+  [%#srng'2] gt_log_Int (UInt64.t'int self.stride) 0 /\ gt_log_Int (UInt64.t'int self.histories_per_batch) 0
+
+predicate inv_StreamAllocator (_1: t_StreamAllocator)
+
+axiom inv_axiom [@rewrite]: forall _1: t_StreamAllocator [inv_StreamAllocator _1]. inv_StreamAllocator _1
+    = invariant_StreamAllocator _1
+
+predicate invariant_ref_StreamAllocator [@inline:trivial] (self: t_StreamAllocator) =
+  [%#sinvariant'0] inv_StreamAllocator self
+
+meta "rewrite_def" predicate invariant_ref_StreamAllocator
+
+predicate inv_ref_StreamAllocator [@inline:trivial] (_1: t_StreamAllocator) = invariant_ref_StreamAllocator _1
+
+meta "rewrite_def" predicate inv_ref_StreamAllocator
+
 meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let fmt_StreamAllocator [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 125 9 125 14]
+let fmt_StreamAllocator [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/rng.rs" 135 9 135 14]
   (self: t_StreamAllocator) (f: MutBorrow.t t_Formatter) (return (x: t_Result_unit_Error)) =
-{[@stop_split] [@expl:fmt 'f' type invariant] [%#srng] inv_refmut_Formatter f}
+{[@stop_split] [@expl:fmt_StreamAllocator requires] ([@stop_split] [@expl:fmt 'self' type invariant] [%#srng] inv_ref_StreamAllocator self)
+  /\ ([@stop_split] [@expl:fmt 'f' type invariant] [%#srng] inv_refmut_Formatter f)}
   (! bb0
   [ bb0 = s0
     [ s0 = [ &_5 <- [%#srng] "StreamAllocator" ] s1

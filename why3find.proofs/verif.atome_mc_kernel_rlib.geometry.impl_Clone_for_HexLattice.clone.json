@@ -2,8 +2,8 @@
   "profile": [],
   "proofs": {
     "Coma": {
-      "vc_clone_HexLattice": { "prover": "alt-ergo", "time": 0.041 },
-      "vc_clone_f64": { "prover": "alt-ergo", "time": 0.04 },
+      "vc_clone_HexLattice": { "prover": "alt-ergo", "time": 0.023 },
+      "vc_clone_f64": { "prover": "alt-ergo", "time": 0.044 },
       "vc_clone_u32": { "prover": "alt-ergo", "time": 0.044 }
     }
   }

@@ -1,0 +1,136 @@
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 284 4 284 62 *)
+
+(* tracking::ParticleState *)
+
+let%span sord = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/logic/ord.rs" 70 8 70 21
+let%span sconvert = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 100 19 100 61
+let%span sconvert'0 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 101 18 101 69
+let%span sconvert'1 = "/Users/ugo/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/creusot-std-0.16.0/src/std/convert.rs" 242 18 242 31
+let%span stracking = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 285 29 285 50
+let%span stracking'0 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 287 16 287 51
+let%span stracking'1 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 287 16 287 58
+let%span stracking'2 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 284 43 284 62
+let%span stracking'3 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 280 14 283 5
+let%span stracking'4 = "/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 284 4 284 62
+
+use creusot.int.UInt32
+use creusot.float.Float64
+use creusot.prelude.Char
+use seq.Seq
+use creusot.prelude.Any
+use int.Int
+
+constant const_MAX_SURFACE_CROSSINGS: UInt32.t = [%#stracking'4] (10000: UInt32.t)
+
+type t_Point = { x: Float64.t; y: Float64.t; z: Float64.t }
+
+type t_Direction = { u: Float64.t; v: Float64.t; w: Float64.t }
+
+type t_ParticleLife = Flying | Crossed | Collided | Absorbed | Fissioned | Leaked
+
+type t_ParticleState = {
+  position: t_Point;
+  direction: t_Direction;
+  energy: Float64.t;
+  weight: Float64.t;
+  life: t_ParticleLife;
+  crossings: UInt32.t;
+  cell: UInt32.t }
+
+type t_String
+
+predicate precondition_from (self: ()) (args: string) = let s = args in true
+
+meta "rewrite_def" predicate precondition_from
+
+predicate inv_String (_1: t_String)
+
+function view_String (self: t_String) : Seq.seq Char.t
+
+function view_str (self: string) : Seq.seq Char.t
+
+let from_String (s: string) (return (x'0: t_String)) = any
+  [ return (result: t_String) ->
+  {[@stop_split] [@expl:from_String ensures] ([@stop_split] [@expl:from result type invariant] inv_String result)
+    /\ ([@stop_split] [@expl:from ensures] [%#sconvert'1] view_String result = view_str s)}
+    (! return {result}) ]
+
+predicate postcondition_from (self: ()) (args: string) (result: t_String) =
+  let s = args in inv_String result /\ ([%#sconvert'1] view_String result = view_str s)
+
+meta "rewrite_def" predicate postcondition_from
+
+let into_ref_str (self: string) (return (x'0: t_String)) =
+{[@stop_split] [@expl:into requires] [%#sconvert] precondition_from () self}
+  any
+  [ return (result: t_String) ->
+  {[@stop_split] [@expl:into_ref_str ensures] ([@stop_split] [@expl:into result type invariant] inv_String result)
+    /\ ([@stop_split] [@expl:into ensures] [%#sconvert'0] postcondition_from () self result)}
+    (! return {result}) ]
+
+type t_McError =
+  | Geometry t_String
+  | Tracking t_String
+  | Search t_String
+  | Rng t_String
+  | Compaction t_String
+  | Launch t_String
+  | Estimator t_String
+
+type t_Result_unit_McError = Ok () | Err t_McError
+
+predicate inv_McError (_1: t_McError)
+
+axiom inv_axiom [@rewrite]: forall _1: t_McError [inv_McError _1]. inv_McError _1
+    = match _1 with
+      | Geometry f0 -> inv_String f0
+      | Tracking f0 -> inv_String f0
+      | Search f0 -> inv_String f0
+      | Rng f0 -> inv_String f0
+      | Compaction f0 -> inv_String f0
+      | Launch f0 -> inv_String f0
+      | Estimator f0 -> inv_String f0
+      end
+
+predicate inv_Result_unit_McError (_1: t_Result_unit_McError)
+
+axiom inv_axiom'0 [@rewrite]: forall _1: t_Result_unit_McError [inv_Result_unit_McError _1]. inv_Result_unit_McError _1
+    = match _1 with
+      | Ok f0 -> true
+      | Err f0 -> inv_McError f0
+      end
+
+predicate ge_log_Int [@inline:trivial] (self: int) (other: int) = [%#sord] other <= self
+
+meta "rewrite_def" predicate ge_log_Int
+
+meta "compute_max_steps" 1000000
+
+meta "select_lsinst" "all"
+
+let check_crossing_budget [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/tracking.rs" 284 4 284 62]
+  (self: t_ParticleState) (return (x'0: t_Result_unit_McError)) = (! bb0
+  [ bb0 = s0
+    [ s0 = [ &_5 <- UInt32.ge self.crossings ([%#stracking] const_MAX_SURFACE_CROSSINGS) ] s1
+    | s1 = any [ br0 -> {_5 = false} (! bb5) | br1 -> {_5} (! bb1) ] ]
+  | bb1 = s0
+    [ s0 = [ &_11 <- [%#stracking'0] "surface-crossing budget exhausted" ] s1
+    | s1 = into_ref_str [%#stracking'1] {_11} (fun (_x: t_String) -> [ &_9 <- _x ] s2)
+    | s2 = [ &_8 <- Tracking _9 ] s3
+    | s3 = [ &_ret <- Err _8 ] s4
+    | s4 = return {_ret} ]
+  | bb5 = s0 [ s0 = [ &_ret <- Ok _12 ] s1 | s1 = return {_ret} ] ]
+  [ & _ret: t_Result_unit_McError = Any.any_l ()
+  | & self: t_ParticleState = self
+  | & _5: bool = Any.any_l ()
+  | & _8: t_McError = Any.any_l ()
+  | & _9: t_String = Any.any_l ()
+  | & _11: string = Any.any_l ()
+  | & _12: () = Any.any_l () ])
+  [ return (result: t_Result_unit_McError) ->
+  {[@stop_split] [@expl:check_crossing_budget ensures] ([@stop_split] [@expl:check_crossing_budget result type invariant] [%#stracking'2] inv_Result_unit_McError result)
+    /\ ([@stop_split] [@expl:check_crossing_budget ensures] [%#stracking'3] match result with
+      | Ok () -> UInt32.t'int self.crossings < UInt32.t'int const_MAX_SURFACE_CROSSINGS
+      | Err _ -> ge_log_Int (UInt32.t'int self.crossings) (UInt32.t'int const_MAX_SURFACE_CROSSINGS)
+      end)}
+    (! return {result}) ]
