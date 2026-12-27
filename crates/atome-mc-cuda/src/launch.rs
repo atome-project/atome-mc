@@ -2,16 +2,15 @@
 
 //! # Launch — `CheckedLaunch` and the `KernelSig` registry
 //!
-//! Host-side kernel signature registry and fail-closed launch validation
-//! covering all six event-based CUDA kernels (`xs_lookup`, `advance_track`,
-//! `surface_cross`, `collision`, `compact_queue`, `reduce_tallies`).
-//!
-//! Mirrors `atome-nuclear`'s `CheckedLaunch` discipline:
+//! Physics-agnostic host-side kernel signature registry and fail-closed launch
+//! validation covering the core substrate `.cu` kernels (`compact_queue`,
+//! `reduce_tallies`) plus any domain kernels registered by downstream solvers
+//! (`atome-nuclear/crates/atome-continuous-mc`, `atome-astro`).
 //!
 //! - Zero-work launches (`n == 0`), zero grid/block dimensions, thread-count
 //!   overflow, out-of-range devices, and excessive shared memory are rejected
 //!   before any driver boundary.
-//! - Every `.cu` source is embedded via `include_str!` and audited by unit
+//! - Every core `.cu` source is embedded via `include_str!` and audited by unit
 //!   tests confirming 1-to-1 entry-point/parameter alignment and balanced
 //!   Faial `/*@ ... @*/` DRF annotation blocks.
 
@@ -19,21 +18,14 @@ use atome_mc_kernel::error::McError;
 
 // - constants section                                                                - //
 
-/// Default 1D CUDA thread block size shared across all six MC kernels.
+/// Default 1D CUDA thread block size shared across all core MC kernels.
 pub const DEFAULT_BLOCK_DIM: u32 = 256;
 
 /// Architectural CUDA limit on threads per block (all compute capabilities).
 pub const CUDA_MAX_BLOCK_DIM: u32 = 1024;
 
-/// Canonical names of the six primary event-based CUDA kernels.
-pub const KERNEL_NAMES: [&str; 6] = [
-    "xs_lookup",
-    "advance_track",
-    "surface_cross",
-    "collision",
-    "compact_queue",
-    "reduce_tallies",
-];
+/// Canonical names of the core physics-agnostic CUDA kernels.
+pub const KERNEL_NAMES: [&str; 2] = ["compact_queue", "reduce_tallies"];
 
 /// Hardened NVRTC compilation flags required for IEEE-754 bitwise parity
 /// (see `opgraph/NVRTC_FLAGS.md`).
@@ -45,12 +37,8 @@ pub const NVRTC_HARDENED_FLAGS: [&str; 5] = [
     "--prec-sqrt=true",
 ];
 
-/// Embedded production `.cu` kernel sources paired with their module stem.
-pub const KERNEL_SOURCES: [(&str, &str); 6] = [
-    ("xs_lookup", include_str!("../kernels/xs_lookup.cu")),
-    ("advance_track", include_str!("../kernels/advance_track.cu")),
-    ("surface_cross", include_str!("../kernels/surface_cross.cu")),
-    ("collision", include_str!("../kernels/collision.cu")),
+/// Embedded core physics-agnostic `.cu` kernel sources paired with module stem.
+pub const KERNEL_SOURCES: [(&str, &str); 2] = [
     ("compact_queue", include_str!("../kernels/compact_queue.cu")),
     (
         "reduce_tallies",
@@ -152,76 +140,12 @@ pub struct KernelDescriptor {
     pub params: &'static [ParamKind],
 }
 
-use ParamKind::{
-    ConstF64, ConstU8, ConstU32, ConstU64, F64, MutF64, MutU8, MutU32, MutU64, U32, U64,
-};
+use ParamKind::{ConstF64, ConstU8, ConstU32, MutF64, MutU32, U32};
 
-/// Complete catalog of every `extern "C" __global__` entry point across all
-/// six embedded `.cu` files (verified against `.cu` sources by unit tests).
+/// Complete catalog of every `extern "C" __global__` entry point across the
+/// two embedded core `.cu` files (verified against `.cu` sources by unit tests).
 #[rustfmt::skip]
 pub const KERNEL_CATALOG: &[KernelDescriptor] = &[
-    KernelDescriptor {
-        module: "xs_lookup",
-        name: "xs_lookup",
-        block_rule: BlockRule::Any,
-        grid_rule: GridRule::Any,
-        static_shared_bytes: 0,
-        params: &[
-            ConstU32, ConstF64, ConstU32, ConstF64, ConstF64, ConstF64, ConstF64,
-            MutF64, MutF64, MutF64, MutU32, MutF64, MutU32, MutU32,
-            U32, U32, U32, U32,
-        ],
-    },
-    KernelDescriptor {
-        module: "xs_lookup",
-        name: "xs_lookup_hashed",
-        block_rule: BlockRule::Any,
-        grid_rule: GridRule::Any,
-        static_shared_bytes: 0,
-        params: &[
-            ConstU32, ConstF64, ConstU32, ConstF64, ConstU32,
-            ConstF64, ConstF64, ConstF64,
-            MutF64, MutF64, MutF64, MutU32, MutF64, MutU32, MutU32,
-            F64, F64, U32, U32, U32, U32, U32,
-        ],
-    },
-    KernelDescriptor {
-        module: "advance_track",
-        name: "advance_track",
-        block_rule: BlockRule::Any,
-        grid_rule: GridRule::Any,
-        static_shared_bytes: 0,
-        params: &[
-            ConstU32, MutF64, MutF64, MutF64, ConstF64, ConstF64, ConstF64,
-            ConstU64, ConstU64, MutU64, ConstU8, ConstF64, ConstF64, ConstF64,
-            MutF64, MutU32, MutU32, U64, U32, U32,
-        ],
-    },
-    KernelDescriptor {
-        module: "surface_cross",
-        name: "surface_cross",
-        block_rule: BlockRule::Any,
-        grid_rule: GridRule::Any,
-        static_shared_bytes: 0,
-        params: &[
-            ConstU32, MutF64, MutF64, MutF64, ConstF64, ConstF64, ConstF64, ConstF64,
-            MutU32, MutU32, MutU32, ConstF64, ConstU8,
-            ConstF64, ConstF64, ConstF64, ConstF64, ConstF64, ConstF64, ConstU32,
-            MutU32, MutU8, MutF64, MutU32, U32, U32, U32,
-        ],
-    },
-    KernelDescriptor {
-        module: "collision",
-        name: "collision",
-        block_rule: BlockRule::Any,
-        grid_rule: GridRule::Any,
-        static_shared_bytes: 0,
-        params: &[
-            ConstU32, MutF64, MutF64, MutF64, ConstF64, ConstU64, ConstU64, MutU64,
-            MutU32, ConstF64, ConstF64, ConstF64, ConstF64,
-            MutU32, MutU32, MutF64, MutU32, F64, U64, U32, U32,
-        ],
-    },
     KernelDescriptor {
         module: "compact_queue",
         name: "compact_queue_block_scan",
@@ -235,7 +159,7 @@ pub const KERNEL_CATALOG: &[KernelDescriptor] = &[
         name: "compact_queue_scan_blocks",
         block_rule: BlockRule::Exact(256),
         grid_rule: GridRule::SingleBlock,
-        static_shared_bytes: 0,
+        static_shared_bytes: 2112,
         params: &[ConstU32, MutU32, MutU32, MutU32, U32],
     },
     KernelDescriptor {
@@ -350,10 +274,10 @@ pub trait LaunchRegistry {
 /// use atome_mc_kernel::error::McError;
 ///
 /// # fn main() -> Result<(), McError> {
-/// let registry = Registry::with_standard_kernels(1024, 4)?;
-/// assert_eq!(registry.signatures().len(), 6);
+/// let registry = Registry::with_core_kernels(1024, 4)?;
+/// assert_eq!(registry.signatures().len(), 2);
 /// let limits = DeviceLimits::cuda_baseline();
-/// let launch = CheckedLaunch::from_registered(&registry, "xs_lookup", 0, &limits)?;
+/// let launch = CheckedLaunch::from_registered(&registry, "compact_queue", 0, &limits)?;
 /// assert_eq!(launch.sig.grid, 4);
 /// assert_eq!(launch.sig.block, 256);
 /// # Ok(())
@@ -366,13 +290,13 @@ pub struct Registry {
 
 // - functions section                                                                - //
 
-/// Returns the hardened NVRTC flag slice assumed by all six `.cu` kernels.
+/// Returns the hardened NVRTC flag slice assumed by all `.cu` kernels.
 #[must_use]
 pub const fn nvrtc_flags() -> &'static [&'static str] {
     &NVRTC_HARDENED_FLAGS
 }
 
-/// Looks up the static [`KernelDescriptor`] for an embedded `.cu` entry point.
+/// Looks up the static [`KernelDescriptor`] for an embedded core `.cu` entry point.
 #[must_use]
 pub fn kernel_descriptor(name: &str) -> Option<&'static KernelDescriptor> {
     KERNEL_CATALOG.iter().find(|desc| desc.name == name)
@@ -486,32 +410,22 @@ impl Registry {
         Self::default()
     }
 
-    /// Creates a registry populated with all six standard event-based MC
-    /// kernels sized for `n_lanes` active neutrons and `n_tallies` tallies.
-    ///
-    /// Rejects `n_lanes == 0` or `n_tallies == 0` fail-closed.
+    /// Creates a registry populated with the two core physics-agnostic kernels
+    /// (`compact_queue`, `reduce_tallies`) sized for `n_lanes` and `n_tallies`.
     ///
     /// # Errors
     ///
     /// Returns [`McError::Launch`] on zero work counts or dimension overflow.
-    pub fn with_standard_kernels(n_lanes: u32, n_tallies: u32) -> Result<Self, McError> {
+    pub fn with_core_kernels(n_lanes: u32, n_tallies: u32) -> Result<Self, McError> {
         let lane_grid = grid_for_work(n_lanes, DEFAULT_BLOCK_DIM)?;
         let tally_grid = grid_for_work(n_tallies, DEFAULT_BLOCK_DIM)?;
         let mut reg = Self::new();
-        for name in [
-            "xs_lookup",
-            "advance_track",
-            "surface_cross",
-            "collision",
-            "compact_queue",
-        ] {
-            reg.register(KernelSig {
-                name,
-                grid: lane_grid,
-                block: DEFAULT_BLOCK_DIM,
-                shared_bytes: 0,
-            })?;
-        }
+        reg.register(KernelSig {
+            name: "compact_queue",
+            grid: lane_grid,
+            block: DEFAULT_BLOCK_DIM,
+            shared_bytes: 0,
+        })?;
         reg.register(KernelSig {
             name: "reduce_tallies",
             grid: tally_grid,
@@ -521,9 +435,9 @@ impl Registry {
         Ok(reg)
     }
 
-    /// Creates a registry populated with all ten `.cu` entry points
-    /// (including `xs_lookup_hashed` and multi-phase scan/reduction helper
-    /// entry points) sized for `n_lanes` lanes and `n_tallies` tallies.
+    /// Creates a registry populated with all five core `.cu` entry points
+    /// (compaction scan/scatter + two-pass reduction) sized for `n_lanes` and
+    /// `n_tallies`.
     ///
     /// # Errors
     ///
@@ -533,13 +447,7 @@ impl Registry {
         let pass1_grid = lane_grid.checked_mul(n_tallies).ok_or_else(|| {
             McError::Launch("reduce_tallies_pass1 grid overflows u32".into())
         })?;
-        let mut reg = Self::with_standard_kernels(n_lanes, n_tallies)?;
-        reg.register(KernelSig {
-            name: "xs_lookup_hashed",
-            grid: lane_grid,
-            block: DEFAULT_BLOCK_DIM,
-            shared_bytes: 0,
-        })?;
+        let mut reg = Self::with_core_kernels(n_lanes, n_tallies)?;
         reg.register(KernelSig {
             name: "compact_queue_block_scan",
             grid: lane_grid,
@@ -589,6 +497,15 @@ impl LaunchRegistry for Registry {
             return Err(McError::Launch(format!(
                 "kernel {} has zero grid ({}) or block ({})",
                 sig.name, sig.grid, sig.block
+            )));
+        }
+        if sig.block > CUDA_MAX_BLOCK_DIM {
+            #[cfg(kani)]
+            return Err(McError::Launch("block exceeds CUDA limit".into()));
+            #[cfg(not(kani))]
+            return Err(McError::Launch(format!(
+                "kernel {} block {} exceeds CUDA limit {CUDA_MAX_BLOCK_DIM}",
+                sig.name, sig.block
             )));
         }
         if sig.grid.checked_mul(sig.block).is_none() {
@@ -712,137 +629,150 @@ impl LaunchRegistry for Registry {
     }
 }
 
+// - source contract audit helpers section                                            - //
+
+/// Strips C/C++ line and block comments from a `.cu` source string.
+#[must_use]
+pub fn strip_cu_comments(src: &str) -> String {
+    let bytes = src.as_bytes();
+    let mut out = String::with_capacity(src.len());
+    let mut i = 0_usize;
+    while i < bytes.len() {
+        let b0 = bytes.get(i).copied().unwrap_or(0);
+        let b1 = bytes.get(i + 1).copied().unwrap_or(0);
+        if b0 == b'/' && b1 == b'/' {
+            i += 2;
+            while i < bytes.len() && bytes.get(i).copied() != Some(b'\n') {
+                i += 1;
+            }
+        } else if b0 == b'/' && b1 == b'*' {
+            i += 2;
+            while i + 1 < bytes.len()
+                && !(bytes.get(i).copied() == Some(b'*')
+                    && bytes.get(i + 1).copied() == Some(b'/'))
+            {
+                if bytes.get(i).copied() == Some(b'\n') {
+                    out.push('\n');
+                }
+                i += 1;
+            }
+            i = (i + 2).min(bytes.len());
+        } else {
+            out.push(char::from(b0));
+            i += 1;
+        }
+    }
+    out
+}
+
+fn kind_of_cuda_type(ty: &str) -> Option<ParamKind> {
+    let (is_const, rest) = match ty.strip_prefix("const ") {
+        Some(inner) => (true, inner),
+        None => (false, ty),
+    };
+    let base = rest
+        .strip_prefix("atome_mc::")
+        .or_else(|| rest.strip_prefix("atome_astro::"))?;
+    Some(match (is_const, base) {
+        (false, "uint32_t") => ParamKind::U32,
+        (false, "uint64_t") => ParamKind::U64,
+        (false, "f64") => ParamKind::F64,
+        (true, "uint8_t*") => ParamKind::ConstU8,
+        (true, "uint32_t*") => ParamKind::ConstU32,
+        (true, "uint64_t*") => ParamKind::ConstU64,
+        (true, "f64*") => ParamKind::ConstF64,
+        (false, "uint8_t*") => ParamKind::MutU8,
+        (false, "uint32_t*") => ParamKind::MutU32,
+        (false, "uint64_t*") => ParamKind::MutU64,
+        (false, "f64*") => ParamKind::MutF64,
+        _ => return None,
+    })
+}
+
+fn normalize_param_type(decl: &str) -> String {
+    let cleaned = decl.replace("__restrict__", " ").replace('*', " * ");
+    let mut words: Vec<&str> = cleaned.split_whitespace().collect();
+    words.pop();
+    let mut ty = String::new();
+    for w in words {
+        if w == "*" {
+            ty.push('*');
+        } else {
+            if !ty.is_empty() {
+                ty.push(' ');
+            }
+            ty.push_str(w);
+        }
+    }
+    if !ty.ends_with('*')
+        && let Some(stripped) = ty.strip_prefix("const ")
+    {
+        return stripped.to_owned();
+    }
+    ty
+}
+
+/// Parses every `extern "C" __global__ ... void <name>(<params>)` entry point
+/// from a `.cu` source using `atome_mc::*` or `atome_astro::*` scalar/pointer types.
+///
+/// # Errors
+///
+/// Returns [`McError::Launch`] on malformed kernel declarations or unknown
+/// parameter types.
+pub fn parse_cu_entry_points(
+    src: &str,
+) -> Result<Vec<(String, Vec<ParamKind>)>, McError> {
+    let stripped = strip_cu_comments(src);
+    let mut out = Vec::new();
+    let mut rest = stripped.as_str();
+    while let Some(pos) = rest.find("extern \"C\"") {
+        let after = &rest[pos + "extern \"C\"".len()..];
+        let Some(void_pos) = after.find(" void ") else {
+            return Err(McError::Launch("missing void after extern C".into()));
+        };
+        let after_void = &after[void_pos + " void ".len()..];
+        let Some(open_paren) = after_void.find('(') else {
+            return Err(McError::Launch("missing ( in kernel signature".into()));
+        };
+        let name = after_void[..open_paren].trim().to_owned();
+        let after_open = &after_void[open_paren + 1..];
+        let Some(close_paren) = after_open.find(')') else {
+            return Err(McError::Launch("missing ) in kernel signature".into()));
+        };
+        let param_str = &after_open[..close_paren];
+        let mut kinds = Vec::new();
+        for part in param_str.split(',') {
+            let norm = normalize_param_type(part);
+            let kind = kind_of_cuda_type(&norm).ok_or_else(|| {
+                McError::Launch(format!("unknown CUDA param type {norm:?} in {name}"))
+            })?;
+            kinds.push(kind);
+        }
+        out.push((name, kinds));
+        rest = &after_open[close_paren + 1..];
+    }
+    Ok(out)
+}
+
 // - tests section                                                                    - //
 
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    fn kind_of_cuda_type(ty: &str) -> Option<ParamKind> {
-        Some(match ty {
-            "atome_mc::uint32_t" => ParamKind::U32,
-            "atome_mc::uint64_t" => ParamKind::U64,
-            "atome_mc::f64" => ParamKind::F64,
-            "const atome_mc::uint8_t*" => ParamKind::ConstU8,
-            "const atome_mc::uint32_t*" => ParamKind::ConstU32,
-            "const atome_mc::uint64_t*" => ParamKind::ConstU64,
-            "const atome_mc::f64*" => ParamKind::ConstF64,
-            "atome_mc::uint8_t*" => ParamKind::MutU8,
-            "atome_mc::uint32_t*" => ParamKind::MutU32,
-            "atome_mc::uint64_t*" => ParamKind::MutU64,
-            "atome_mc::f64*" => ParamKind::MutF64,
-            _ => return None,
-        })
-    }
-
-    fn normalize_param_type(decl: &str) -> String {
-        let cleaned = decl.replace("__restrict__", " ").replace('*', " * ");
-        let mut words: Vec<&str> = cleaned.split_whitespace().collect();
-        words.pop();
-        let mut ty = String::new();
-        for w in words {
-            if w == "*" {
-                ty.push('*');
-            } else {
-                if !ty.is_empty() {
-                    ty.push(' ');
-                }
-                ty.push_str(w);
-            }
-        }
-        if !ty.ends_with('*')
-            && let Some(stripped) = ty.strip_prefix("const ")
-        {
-            return stripped.to_owned();
-        }
-        ty
-    }
-
-    fn strip_comments(src: &str) -> String {
-        let bytes = src.as_bytes();
-        let mut out = String::with_capacity(src.len());
-        let mut i = 0_usize;
-        while i < bytes.len() {
-            let b0 = bytes.get(i).copied().unwrap_or(0);
-            let b1 = bytes.get(i + 1).copied().unwrap_or(0);
-            if b0 == b'/' && b1 == b'/' {
-                i += 2;
-                while i < bytes.len() && bytes.get(i).copied() != Some(b'\n') {
-                    i += 1;
-                }
-            } else if b0 == b'/' && b1 == b'*' {
-                i += 2;
-                while i + 1 < bytes.len()
-                    && !(bytes.get(i).copied() == Some(b'*')
-                        && bytes.get(i + 1).copied() == Some(b'/'))
-                {
-                    if bytes.get(i).copied() == Some(b'\n') {
-                        out.push('\n');
-                    }
-                    i += 1;
-                }
-                i = (i + 2).min(bytes.len());
-            } else {
-                out.push(char::from(b0));
-                i += 1;
-            }
-        }
-        out
-    }
-
-    /// Parses every `extern "C" __global__ ... void <name>(<params>)` entry point
-    /// from one `.cu` source.
-    fn parse_cu_entry_points(
-        src: &str,
-    ) -> Result<Vec<(String, Vec<ParamKind>)>, McError> {
-        let stripped = strip_comments(src);
-        let mut out = Vec::new();
-        let mut rest = stripped.as_str();
-        while let Some(pos) = rest.find("extern \"C\"") {
-            let after = &rest[pos + "extern \"C\"".len()..];
-            let Some(void_pos) = after.find(" void ") else {
-                return Err(McError::Launch("missing void after extern C".into()));
-            };
-            let after_void = &after[void_pos + " void ".len()..];
-            let Some(open_paren) = after_void.find('(') else {
-                return Err(McError::Launch("missing ( in kernel signature".into()));
-            };
-            let name = after_void[..open_paren].trim().to_owned();
-            let after_open = &after_void[open_paren + 1..];
-            let Some(close_paren) = after_open.find(')') else {
-                return Err(McError::Launch("missing ) in kernel signature".into()));
-            };
-            let param_str = &after_open[..close_paren];
-            let mut kinds = Vec::new();
-            for part in param_str.split(',') {
-                let norm = normalize_param_type(part);
-                let kind = kind_of_cuda_type(&norm).ok_or_else(|| {
-                    McError::Launch(format!("unknown CUDA param type {norm:?} in {name}"))
-                })?;
-                kinds.push(kind);
-            }
-            out.push((name, kinds));
-            rest = &after_open[close_paren + 1..];
-        }
-        Ok(out)
-    }
-
     #[test]
     fn embedded_cu_kernels_match_catalog_and_faial_contracts() -> Result<(), McError> {
         let mut total_parsed = 0_usize;
         for (module, src) in KERNEL_SOURCES {
-            // Header-free invariant: zero #include directives in any .cu file.
             assert!(
                 !src.lines().any(|l| l.trim_start().starts_with("#include")),
                 "{module}.cu must be header-free"
             );
-            // Zero atomicAdd in executable code on parity paths.
-            let stripped = strip_comments(src);
+            let stripped = strip_cu_comments(src);
             assert!(
                 !stripped.contains("atomicAdd"),
                 "{module}.cu must not use atomicAdd"
             );
-            // Balanced Faial /*@ ... @*/ contracts covering every __global__ kernel.
             let faial_open = src.matches("/*@").count();
             let faial_close = src.matches("@*/").count();
             assert_eq!(faial_open, faial_close, "{module}.cu unbalanced Faial");
@@ -867,11 +797,11 @@ mod tests {
     }
 
     #[test]
-    fn standard_registry_covers_all_six_kernels_and_validates() -> Result<(), McError> {
-        let reg = Registry::with_standard_kernels(1000, 3)?;
+    fn core_registry_covers_both_kernels_and_five_entries() -> Result<(), McError> {
+        let reg = Registry::with_core_kernels(1000, 3)?;
         let names: Vec<&str> = reg.signatures().iter().map(|s| s.name).collect();
         assert_eq!(names, KERNEL_NAMES);
-        assert_eq!(reg.find("xs_lookup").map(|s| s.grid), Some(4));
+        assert_eq!(reg.find("compact_queue").map(|s| s.grid), Some(4));
         assert_eq!(reg.find("reduce_tallies").map(|s| s.grid), Some(1));
 
         let limits = DeviceLimits::cuda_baseline();
@@ -880,9 +810,8 @@ mod tests {
             assert_eq!(launch.sig.block, DEFAULT_BLOCK_DIM);
         }
 
-        // All 10 entry points register and validate cleanly too.
         let full = Registry::with_all_entry_points(1000, 3)?;
-        assert_eq!(full.signatures().len(), 10);
+        assert_eq!(full.signatures().len(), 5);
         for desc in KERNEL_CATALOG {
             let launch = CheckedLaunch::from_registered(&full, desc.name, 0, &limits)?;
             assert_eq!(launch.sig.name, desc.name);
@@ -892,15 +821,13 @@ mod tests {
 
     #[test]
     fn rejects_zero_n_and_invalid_registrations() -> Result<(), McError> {
-        // Zero work items fail closed.
-        assert!(Registry::with_standard_kernels(0, 1).is_err());
-        assert!(Registry::with_standard_kernels(1, 0).is_err());
+        assert!(Registry::with_core_kernels(0, 1).is_err());
+        assert!(Registry::with_core_kernels(1, 0).is_err());
         assert!(grid_for_work(0, 256).is_err());
         assert!(grid_for_work(10, 0).is_err());
         assert!(grid_for_work(10, 2048).is_err());
 
         let mut reg = Registry::new();
-        // Empty name, zero grid/block, thread overflow fail closed.
         assert!(
             reg.register(KernelSig {
                 name: "",
@@ -939,13 +866,12 @@ mod tests {
         );
 
         let sig = KernelSig {
-            name: "xs_lookup",
+            name: "domain_custom_kernel",
             grid: 4,
             block: 256,
             shared_bytes: 1024,
         };
         reg.register(sig.clone())?;
-        // Duplicate registration rejected.
         assert!(reg.register(sig).is_err());
         Ok(())
     }
@@ -954,7 +880,7 @@ mod tests {
     fn rejects_mismatched_and_over_limit_launches() -> Result<(), McError> {
         let mut reg = Registry::new();
         let sig = KernelSig {
-            name: "xs_lookup",
+            name: "domain_custom_kernel",
             grid: 4,
             block: 256,
             shared_bytes: 1024,
@@ -968,13 +894,11 @@ mod tests {
             max_shared_bytes: 2048,
         };
         assert!(CheckedLaunch::new(&reg, sig.clone(), 0, &limits).is_ok());
-
-        // Unregistered name fails.
         assert!(
             CheckedLaunch::new(
                 &reg,
                 KernelSig {
-                    name: "collision",
+                    name: "unregistered_kernel",
                     grid: 4,
                     block: 256,
                     shared_bytes: 1024,
@@ -985,7 +909,6 @@ mod tests {
             .is_err()
         );
 
-        // Partial signature mismatch (grid or shared_bytes) fails.
         let mut wrong_grid = sig.clone();
         wrong_grid.grid = 5;
         assert!(CheckedLaunch::new(&reg, wrong_grid, 0, &limits).is_err());
@@ -994,7 +917,6 @@ mod tests {
         wrong_shared.shared_bytes = 512;
         assert!(CheckedLaunch::new(&reg, wrong_shared, 0, &limits).is_err());
 
-        // Out-of-range device, grid, block, and shared memory fail closed.
         assert!(CheckedLaunch::new(&reg, sig.clone(), 2, &limits).is_err());
         let tight_grid = DeviceLimits {
             max_grid: 2,
@@ -1012,13 +934,29 @@ mod tests {
         };
         assert!(CheckedLaunch::new(&reg, sig, 0, &tight_shared).is_err());
 
-        // Helper for_work rejects zero n.
         assert!(
-            CheckedLaunch::for_work(&reg, "xs_lookup", 0, 256, 1024, 0, &limits).is_err()
+            CheckedLaunch::for_work(
+                &reg,
+                "domain_custom_kernel",
+                0,
+                256,
+                1024,
+                0,
+                &limits
+            )
+            .is_err()
         );
         assert!(
-            CheckedLaunch::for_work(&reg, "xs_lookup", 1000, 256, 1024, 0, &limits)
-                .is_ok()
+            CheckedLaunch::for_work(
+                &reg,
+                "domain_custom_kernel",
+                1000,
+                256,
+                1024,
+                0,
+                &limits
+            )
+            .is_ok()
         );
         Ok(())
     }

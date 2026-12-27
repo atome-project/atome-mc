@@ -1,4 +1,4 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 817 4 817 44 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 844 4 844 44 *)
 
 (* geometry::Cylinder *)
 
@@ -15,7 +15,7 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let half_height'0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 817 4 817 44]
+let half_height'0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 844 4 844 44]
   (self: t_Cylinder) (return (x: t_Option_f64)) = (! bb0
   [ bb0 = s0 [ s0 = [ &_ret <- self.half_height ] s1 | s1 = return {_ret} ] ]
   [ & _ret: t_Option_f64 = Any.any_l () | & self: t_Cylinder = self ])

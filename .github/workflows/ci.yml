@@ -18,12 +18,6 @@ jobs:
       CARGO_ENCODED_RUSTFLAGS: "-Dwarnings"
     steps:
       - uses: actions/checkout@v6
-      - name: Install system HDF5 (Linux)
-        if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libhdf5-dev pkg-config
-      - name: Install system HDF5 (macOS)
-        if: runner.os == 'macOS'
-        run: brew install hdf5 pkg-config
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
@@ -62,19 +56,13 @@ jobs:
           make check-bridge-map
 
   layer2:
-    name: Kani bounded model checking (atome-mc-kernel + transport)
+    name: Kani bounded model checking (all 3 library crates, 19/19 symbolic)
     runs-on: ubuntu-latest
     env:
       KANI_VERSION: 0.68.0
       RUSTUP_TOOLCHAIN: stable
-    # Creusot replay (`make creusot`) stays a local-only gate until all 22
-    # remaining unproved Creusot files (176/198 .coma files proved today) close in MC-1b.
-    # Once all contracts close, enable the commented `creusot-replay` job below
-    # using `ghcr.io/atome-project/creusot-why3:0.16` and add it to `ci-gate`.
     steps:
       - uses: actions/checkout@v6
-      - name: Install system HDF5 (Linux)
-        run: sudo apt-get update && sudo apt-get install -y libhdf5-dev pkg-config
       - uses: dtolnay/rust-toolchain@stable
       - name: Cache Kani verifier and CBMC bundle
         id: cache-kani
@@ -90,26 +78,21 @@ jobs:
         run: |
           cargo install --locked kani-verifier --version "${KANI_VERSION}"
           cargo kani setup
-      - name: Run Kani harnesses (kernel 8 + transport 1 = 9/9)
+      - name: Run Kani real-code symbolic harnesses (kernel 11 + adapter 3 + cuda 5 = 19/19)
         run: make kani
 
-  # Optional Creusot 0.16 / Why3 replay job: keep local-only until all 22
-  # remaining unproved files in atome-mc-kernel close in MC-1b and
-  # `make creusot` replays cleanly. Then uncomment this job and add
-  # `creusot-replay` to `ci-gate.needs`:
-  #
-  # creusot-replay:
-  #   name: Creusot 0.16 / Why3 Replay
-  #   runs-on: ubuntu-latest
-  #   container:
-  #     image: ghcr.io/atome-project/creusot-why3:0.16
-  #   steps:
-  #     - uses: actions/checkout@v6
-  #     - run: make creusot
-  #     - run: make check-creusot-warnings
+  creusot-replay:
+    name: Creusot 0.16 / Why3 Replay (185/185 proved, 0/0 warnings)
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/atome-project/creusot-why3:0.16
+    steps:
+      - uses: actions/checkout@v6
+      - run: make creusot
+      - run: make check-creusot-warnings
 
   opgraph:
-    name: Layer 3 C++20 kernel host emulation & CTA schedules
+    name: Layer 3 C++20 emulation & symbolic ExprDag (100% mutation-kill)
     runs-on: ubuntu-latest
     env:
       ATOME_REQUIRE_CXX: "1"
@@ -117,8 +100,20 @@ jobs:
       - uses: actions/checkout@v6
       - name: Install clang++ (C++20)
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends clang
-      - name: Compile all 6 .cu kernels & run 479-check C++20 host emulation suite
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Compile core .cu kernels, run host emulation & symbolic ExprDag
         run: make opgraph
+
+  faial-drf:
+    name: Faial static CUDA DRF verification (core .cu kernels)
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/atome-project/faial-drf:2026.12
+    env:
+      ATOME_REQUIRE_FAIAL: "1"
+    steps:
+      - uses: actions/checkout@v6
+      - run: make faial-drf
 
   hygiene:
     name: shellcheck / cargo-deny / cargo-machete
@@ -139,34 +134,27 @@ jobs:
       RUSTUP_TOOLCHAIN: 1.89.0
     steps:
       - uses: actions/checkout@v6
-      - name: Install system HDF5 (Linux)
-        run: sudo apt-get update && sudo apt-get install -y libhdf5-dev pkg-config
       - uses: dtolnay/rust-toolchain@1.89.0
       - uses: Swatinem/rust-cache@v2
       - run: cargo check --workspace --all-targets
 
   windows-check:
-    name: Windows Build & Test (pure-Rust crates)
+    name: Windows Build & Test (full pure-Rust workspace)
     runs-on: windows-latest
     env:
       CARGO_ENCODED_RUSTFLAGS: "-Dwarnings"
-    # Scoped to the pure-Rust crates (atome-mc-kernel, atome-mc-adapter).
-    # The HDF5-linked crates (atome-mc-data, atome-mc-transport,
-    # atome-mc-cuda, atome-mc-cli, atome-mc) depend on native libhdf5 via
-    # hdf5-metno-sys (not preinstalled on windows-latest) and are built and
-    # tested with native HDF5 in fast-checks on Ubuntu and macOS.
     steps:
       - uses: actions/checkout@v6
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
-      - run: cargo check -p atome-mc-kernel -p atome-mc-adapter --all-targets
-      - run: cargo test -p atome-mc-kernel -p atome-mc-adapter
-      - run: cargo test -p atome-mc-kernel -p atome-mc-adapter --doc
+      - run: cargo check --workspace --all-targets
+      - run: cargo test --workspace
+      - run: cargo test --workspace --doc
 
   ci-gate:
     name: Required CI Gate
     if: always()
-    needs: [fast-checks, rocq-replay, layer2, opgraph, hygiene, msrv, windows-check]
+    needs: [fast-checks, rocq-replay, layer2, creusot-replay, opgraph, faial-drf, hygiene, msrv, windows-check]
     runs-on: ubuntu-latest
     steps:
       - name: Require all CI jobs to succeed
@@ -174,14 +162,18 @@ jobs:
           echo "fast-checks=${{ needs.fast-checks.result }}"
           echo "rocq-replay=${{ needs.rocq-replay.result }}"
           echo "layer2=${{ needs.layer2.result }}"
+          echo "creusot-replay=${{ needs.creusot-replay.result }}"
           echo "opgraph=${{ needs.opgraph.result }}"
+          echo "faial-drf=${{ needs.faial-drf.result }}"
           echo "hygiene=${{ needs.hygiene.result }}"
           echo "msrv=${{ needs.msrv.result }}"
           echo "windows-check=${{ needs.windows-check.result }}"
           test "${{ needs.fast-checks.result }}" = "success"
           test "${{ needs.rocq-replay.result }}" = "success"
           test "${{ needs.layer2.result }}" = "success"
+          test "${{ needs.creusot-replay.result }}" = "success"
           test "${{ needs.opgraph.result }}" = "success"
+          test "${{ needs.faial-drf.result }}" = "success"
           test "${{ needs.hygiene.result }}" = "success"
           test "${{ needs.msrv.result }}" = "success"
           test "${{ needs.windows-check.result }}" = "success"

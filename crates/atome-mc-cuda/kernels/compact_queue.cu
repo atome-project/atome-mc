@@ -322,6 +322,78 @@ extern "C" __global__ __launch_bounds__(256, 2) void compact_queue_scan_blocks(
     atome_mc::uint32_t* __restrict__ scan_status,
     const atome_mc::uint32_t n_blocks)
 {
+#ifdef __CUDACC__
+#define SMEM_PAD(i) ((i) + ((i) >> 5U))
+    __shared__ atome_mc::uint64_t s_vals[264];
+    if (blockIdx.x != 0U) {
+        return;
+    }
+
+    const atome_mc::uint32_t tid    = threadIdx.x;
+    atome_mc::uint64_t       acc    = 0ULL;
+    bool                     failed = false;
+
+    for (atome_mc::uint32_t base = 0U; base < n_blocks; base += 256U) {
+        const atome_mc::uint32_t rem   = n_blocks - base;
+        const atome_mc::uint32_t count = (rem < 256U) ? rem : 256U;
+        const atome_mc::uint64_t v =
+            (tid < count)
+                ? static_cast<atome_mc::uint64_t>(
+                      atome_mc::ro_load(block_totals + (base + tid)))
+                : 0ULL;
+        s_vals[SMEM_PAD(tid)] = v;
+        __syncthreads();
+
+        for (atome_mc::uint32_t s = 1U; s < 256U; s <<= 1U) {
+            const atome_mc::uint32_t idx = (tid + 1U) * (s << 1U) - 1U;
+            if (idx < 256U) {
+                s_vals[SMEM_PAD(idx)] += s_vals[SMEM_PAD(idx - s)];
+            }
+            __syncthreads();
+        }
+
+        const atome_mc::uint64_t chunk_sum = s_vals[SMEM_PAD(255U)];
+        const bool               ovf =
+            (chunk_sum > 0xFFFFFFFFULL) || (acc > (0xFFFFFFFFULL - chunk_sum));
+        if (ovf) {
+            if (tid == 0U) {
+                scan_status[0] = atome_mc::k_err_overflow;
+                out_kept[0]    = 0U;
+            }
+            failed = true;
+            break;
+        }
+        __syncthreads();
+
+        if (tid == 0U) {
+            s_vals[SMEM_PAD(255U)] = 0ULL;
+        }
+        __syncthreads();
+
+        for (atome_mc::uint32_t s = 128U; s >= 1U; s >>= 1U) {
+            const atome_mc::uint32_t idx = (tid + 1U) * (s << 1U) - 1U;
+            if (idx < 256U) {
+                const atome_mc::uint64_t left = s_vals[SMEM_PAD(idx - s)];
+                s_vals[SMEM_PAD(idx - s)]     = s_vals[SMEM_PAD(idx)];
+                s_vals[SMEM_PAD(idx)] += left;
+            }
+            __syncthreads();
+        }
+
+        if (tid < count) {
+            block_offsets[base + tid] =
+                static_cast<atome_mc::uint32_t>(acc + s_vals[SMEM_PAD(tid)]);
+        }
+        acc += chunk_sum;
+        __syncthreads();
+    }
+
+    if (!failed && tid == 0U) {
+        out_kept[0]    = static_cast<atome_mc::uint32_t>(acc);
+        scan_status[0] = atome_mc::k_ok;
+    }
+#undef SMEM_PAD
+#else
     if (blockIdx.x != 0U || threadIdx.x != 0U) {
         return;
     }
@@ -339,6 +411,7 @@ extern "C" __global__ __launch_bounds__(256, 2) void compact_queue_scan_blocks(
     }
     out_kept[0]    = acc;
     scan_status[0] = atome_mc::k_ok;
+#endif
 }
 
 /*@

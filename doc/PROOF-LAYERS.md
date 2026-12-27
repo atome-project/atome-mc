@@ -24,19 +24,24 @@ and mandatory caveats live in [`TCB-BOUNDARIES.md`](TCB-BOUNDARIES.md).
   enforced in CI inside `ghcr.io/atome-project/rocq:9.3.1`. Switch lock
   enforces `10/10` mandatory base packages in CI and `24/24` locally
   (`+14` optional `mathcomp-analysis 1.20.0` packages).
-- **Layer 2 (Kani + Creusot):** Kani **`28/28` bounded harnesses**
-  (`atome-mc-kernel` `10/10` + `atome-mc-transport` `5/5` +
-  `atome-mc-cuda` `6/6` + `atome-mc-data` `4/4` + `atome-mc-adapter`
-  `3/3`). Creusot `0.16` frontend green (`0` errors, **`0/0` warnings
-  locked** in `scripts/check_creusot_warnings.sh`), **`185/185` `.coma`
-  files proved (`100%`, `0` unproved; `185/189` on disk** with `4`
-  derived `AssertEq` closures), backed by **`185` replayed `.json`
-  sessions** in `why3find.proofs/` (`0/0` `#[trusted]`).
-- **Layer 3 (`opgraph` / CUDA):** C++20 host emulation active in CI
-  (`6/6` `.cu` kernels, `9` `__global__`, `479/479` checks, `40+40` CTA
-  schedules) + Rust `BitwiseParityHarness` (`27/27` CUDA tests, `0`
-  mismatches, `0` ULP diff); symbolic `ExprDag` mutation harness, `cudarc`
-  FFI, Faial DRF, and live-GPU `compute-sanitizer` remain at `MC-5`.
+- **Layer 2 (Kani + Creusot):** Kani **`19/19` real-code symbolic harnesses**
+  (`atome-mc-kernel` `11/11` + `atome-mc-adapter` `3/3` + `atome-mc-cuda`
+  `5/5`; zero toy models or concrete-only harnesses). Creusot `0.16` frontend
+  green (`0` errors, **`0/0` warnings locked** in
+  `scripts/check_creusot_warnings.sh`, zero `extern_spec!`, `0/0` `#[trusted]`),
+  **`185/185` `.coma` files proved (`100%`, `0` unproved; `185/189` on disk**
+  with `4` derived `AssertEq` closures — transparently **`99` non-derive
+  algorithmic `.coma` files** and **`83` contracted non-derive functions**
+  carrying `181` contract attributes + `4` `Invariant` impls), backed by
+  **`185` replayed `.json` sessions** in `why3find.proofs/`, enforced in CI
+  `creusot-replay` (`ghcr.io/atome-project/creusot-why3:0.16`).
+- **Layer 3 (`opgraph` / Faial DRF / CUDA):** C++20 host emulation (`407`
+  checks, `40+40` CTA schedules), `3/3` symbolic `19`-opcode `ExprDag`
+  equivalence tests + **`8/8` (`100%`) mutation-kill** across both core
+  `.cu` kernels (`2/2`: `compact_queue.cu`, `reduce_tallies.cu`, `5`
+  `__global__`), `make faial-drf` (`2/2` `.cu` files, CI
+  `ghcr.io/atome-project/faial-drf:2026.12`), and `cudarc` dynamic FFI behind
+  `--features cuda`.
 
 ## Layer 1 — Rocq / Flocq / Interval (`rocq/theories/`)
 
@@ -100,11 +105,13 @@ Discipline (non-negotiable):
 | `error.rs` / `lib.rs` | Error display & count conversion | **`error.rs` 100% proved** (`McError::fmt`), `count_to_f64` proved |
 | `eigenvalue.rs` / `tally.rs` | Host power-iteration cycle & batch stats (`MC-WILKS-3`) | Kani `check_eigenvalue_cycle_terminates` verified in CI (`atome-mc-transport`); host-crate Creusot obligations pending |
 
-Kani harnesses remain bounded (`28/28`: kernel `10/10` + transport
-`5/5` + cuda `6/6` + data `4/4` + adapter `3/3`): symbolic flags,
-allocator ranges, brackets, track loops, hex bijection, delta-step
-decisions, concrete compaction, and bounded eigenvalue cycles.
-`scripts/check_trusted_count.sh` locks `#[trusted]` leaves at `0/0`.
+Kani harnesses are all real-code symbolic `kani::any()` proofs (**`19/19`**:
+kernel `11/11` + adapter `3/3` + cuda `5/5`),
+calling production `Compactor::apply`, `GridSearch::bracket`, `Cell::contains`,
+`DeltaTracker::step`, `Majorant::from_tables`/`at`, `CsTracker::advance`,
+`TallyStore::register`/`score`, `HexLattice::locate`/`center`,
+`CheckedLaunch`, `ParticleBank` SoA alignment, and `canonical_reduce_f64`
+directly. `scripts/check_trusted_count.sh` locks `#[trusted]` leaves at `0/0`.
 
 Creusot frontend warning census (`scripts/check_creusot_warnings.sh`,
 locked in `make check-all`): **`0/0`** (down from `118 -> 70 -> 56 -> 0`).
@@ -112,19 +119,24 @@ locked in `make check-all`): **`0/0`** (down from `118 -> 70 -> 56 -> 0`).
 Creusot prove census (`cargo creusot --replay -p atome-mc-kernel`):
 **`185/185` `.coma` files proved (`100%`, `0` unproved; `185/189` on
 disk** in `verif/atome_mc_kernel_rlib/`, with `4` derived `AssertEq`
-closure `.coma` files requiring no `.json`), backed by **`185` replayed
-`.json` sessions** in `why3find.proofs/` (`0/0` `#[trusted]`).
+closure `.coma` files requiring no `.json`), transparently comprising
+**`99` non-derive algorithmic `.coma` files** and **`83` contracted
+non-derive functions** (`181` contract attributes + `4` `Invariant` impls),
+backed by **`185` replayed `.json` sessions** in `why3find.proofs/`
+(`0/0` `#[trusted]`, `0` `extern_spec!`), wired into CI `creusot-replay`.
 
 ## Layer 3 — `opgraph` + Faial
 
-- **Active today (`make opgraph`, CI `opgraph`):** standalone C++20
-  `-O2 -ffp-contract=off -Wall -Wextra -Werror` compilation of all `6/6`
-  `.cu` kernels (`9` `__global__`) + `479/479`-check host emulation suite
-  (`40+40` permuted CTA schedules, `0` ULP diff) and `27/27` Rust
-  `atome-mc-cuda` parity tests (`BitwiseParityHarness` `0` mismatches).
-- **Remaining at `MC-5`:** symbolic `15`-opcode `ExprDag` mirrors +
-  `100%` mutation-kill harness, Faial DRF checks, `cudarc` driver FFI,
-  NVRTC strict-flag enforcement, and live-GPU `compute-sanitizer`.
+- **Active today (`make opgraph`, `make faial-drf`, CI `opgraph` & `faial-drf`):**
+  standalone C++20 `-O2 -ffp-contract=off -Wall -Wextra -Werror` compilation
+  of both core `.cu` kernels (`2/2`, `5` `__global__`), `407`-check C++20 host
+  emulation (`40+40` permuted CTA schedules, `0` ULP diff), **`3/3` symbolic
+  `19`-opcode `ExprDag` equivalence tests + `8/8` (`100%`) mutation-kill**,
+  `make faial-drf` (`2/2` `.cu` files, CI
+  `ghcr.io/atome-project/faial-drf:2026.12`), and `cudarc` dynamic FFI
+  (`--features cuda`) pinning `NVRTC_HARDENED_FLAGS`.
+- **Hardware-gated (`MC-5`/`MC-6`):** live-GPU execution, `compute-sanitizer`
+  (`memcheck`/`racecheck`/`initcheck`), and `ncu` roofline characterization.
 - Equivalence is path-wise; NVRTC/PTXAS/driver/hardware remain in the
   TCB.
 

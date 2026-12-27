@@ -14,14 +14,13 @@ in the workspace builds on.
   `atome-mc-adapter` so this crate stays free of `FloatToInt` casts that
   Creusot 0.16 cannot translate.
 - **Deductive proofs (Creusot 0.16):** frontend green (`0` compile errors,
-  `56/56` locked extern warnings), `176/198` `.coma` files proved in
-  `verif/atome_mc_kernel_rlib/` (`194` replayed `.json` sessions in
-  `why3find.proofs/`, plus `4` trivial 0-VC `Eq` marker files); `67`
-  user-written contract attributes (`3` `#[requires]`, `43` `#[ensures]`,
-  `21` `#[invariant]`) and `3` `Invariant` type invariants, all proved; all
-  `22` remaining unproved files sit on the `f64` extern-function boundary.
-- **Bounded model checking (Kani):** `8/8` kernel harnesses verified (`9/9`
-  workspace-wide with `atome-mc-transport`).
+  `0/0` locked warnings), `185/185` `.coma` files proved (`100%`, `0`
+  unproved; `185/189` on disk with `4` derived `AssertEq` closures) in
+  `verif/atome_mc_kernel_rlib/` (`185` replayed `.json` sessions in
+  `why3find.proofs/`).
+- **Bounded model checking (Kani):** `11/11` kernel harnesses verified
+  (`19/19` workspace-wide with `atome-mc-adapter` `3/3` and `atome-mc-cuda`
+  `5/5`).
 - **Mathematical proofs (Rocq Layer 1):** `156 Qed.` / `0 Admitted` across
   `rocq/theories/` (tracked in `../../doc/BRIDGE-MAP.md`).
 

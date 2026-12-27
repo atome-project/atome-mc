@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: MIT
 
 
-# - package section                                                                - #
+# - package section                                                                    - #
 
 [package]
 name = "atome-mc-cuda"
-description = "Native event-based CUDA backend for atome-mc: SoA particle banks, event queues, CheckedLaunch, CPU-GPU parity (Paper 3)"
-version.workspace = true
+description = "Physics-agnostic deterministic CUDA substrate for atome-mc: SoA particle banks, CheckedLaunch, cudarc driver, canonical reductions, prefix-sum compaction"
+version = "0.2.0"
 edition.workspace = true
 authors.workspace = true
 license.workspace = true
@@ -19,25 +19,30 @@ categories.workspace = true
 publish = false
 
 
-# - dependencies section                                                           - #
+# - features section                                                                   - #
+
+[features]
+default = []
+cuda = ["dep:cudarc"]
+
+
+# - dependencies section                                                               - #
 
 # runtime
 [dependencies]
-atome-mc-data.workspace = true
 atome-mc-kernel.workspace = true
-atome-mc-transport.workspace = true
-# Planned for live GPU driver dispatch (unsafe FFI remains strictly scoped):
-# cudarc = { version = "0.16", optional = true }
+sha2.workspace = true
+cudarc = { workspace = true, optional = true }
 
 
-# - benches section                                                                - #
+# - benches section                                                                    - #
 
 [[bench]]
 name = "mc_cuda_bench"
 harness = false
 
 
-# - lints section                                                                  - #
+# - lints section                                                                      - #
 
 [lints]
 workspace = true

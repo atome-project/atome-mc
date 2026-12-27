@@ -189,6 +189,6 @@ END {
 file_list=()
 while IFS= read -r f; do
     file_list+=("$f")
-done < <(find . -path ./target -prune -o -path ./.git -prune -o -type f \( -name '*.rs' -o -name '*.toml' \) -print | sort)
+done < <(find . -path ./target -prune -o -path ./opgraph/target -prune -o -path ./.git -prune -o -type f \( -name '*.rs' -o -name '*.toml' \) -print | sort)
 
 awk "$awk_prog" "${file_list[@]}"

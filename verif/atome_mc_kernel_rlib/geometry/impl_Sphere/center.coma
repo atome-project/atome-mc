@@ -1,4 +1,4 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 752 4 752 34 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 779 4 779 34 *)
 
 (* geometry::Sphere *)
 
@@ -13,7 +13,7 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let center'0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 752 4 752 34]
+let center'0 [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 779 4 779 34]
   (self: t_Sphere) (return (x'0: t_Point)) = (! bb0
   [ bb0 = s0 [ s0 = [ &_2 <- self.center ] s1 | s1 = [ &_ret <- _2 ] s2 | s2 = return {_ret} ] ]
   [ & _ret: t_Point = Any.any_l () | & self: t_Sphere = self | & _2: t_Point = Any.any_l () ])

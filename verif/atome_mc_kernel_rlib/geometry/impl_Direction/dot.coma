@@ -1,4 +1,4 @@
-(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 688 4 688 38 *)
+(* #"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 715 4 715 38 *)
 
 (* geometry::Direction *)
 
@@ -11,7 +11,7 @@ meta "compute_max_steps" 1000000
 
 meta "select_lsinst" "all"
 
-let dot [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 688 4 688 38]
+let dot [#"/Users/ugo/Info_projet_perso/atome-project/atome-mc/crates/atome-mc-kernel/src/geometry.rs" 715 4 715 38]
   (self: t_Direction) (o: t_Direction) (return (x: Float64.t)) = (! bb0
   [ bb0 = s0
     [ s0 = [ &_4 <- Float64.mul self.u o.u ] s1

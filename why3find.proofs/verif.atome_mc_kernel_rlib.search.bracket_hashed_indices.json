@@ -9,7 +9,7 @@
       "vc_len_u32": { "prover": "alt-ergo", "time": 0.028 },
       "vc_min_usize": { "prover": "alt-ergo", "time": 0.027 },
       "vc_saturating_add": { "prover": "alt-ergo", "time": 0.027 },
-      "vc_u32_to_usize": { "prover": "alt-ergo", "time": 0.03 }
+      "vc_u32_to_usize": { "prover": "alt-ergo", "time": 0.028 }
     }
   }
 }

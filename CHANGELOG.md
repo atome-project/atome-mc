@@ -2,7 +2,75 @@
 
 All notable changes to `atome-mc` are documented here. Release numbering follows the milestone map in [`doc/ROADMAP.md`](doc/ROADMAP.md) and `../toward-mc.md`.
 
-## [Unreleased]
+## [0.2.0] - 2026-12-27
+
+### Changed
+- Bumped `atome-mc`, `atome-mc-adapter`, and `atome-mc-cuda` to `0.2.0`
+  (`atome-mc-kernel` stays frozen at `0.1.0` with zero modifications to its
+  source, `Cargo.toml`, `rocq/`, `verif/`, or `why3find.proofs/`).
+- **Domain boundary split across `atome-mc`, `atome-nuclear`, and `atome-astro`:**
+  - `atome-mc` now holds **100% physics-agnostic verified Monte Carlo**
+    crates only (`atome-mc-kernel`, `atome-mc-adapter`, and pure-Rust
+    `atome-mc-cuda`: `ParticleBank`, `CheckedLaunch`/`Registry`, dynamic
+    `cudarc` driver/PTX cache, canonical 256-lane `reduce`, `compact_queue.cu`,
+    and `reduce_tallies.cu`), eliminating `libhdf5` and nuclear domain
+    coupling from `atome-mc` (`19/19` real-code symbolic Kani harnesses:
+    `kernel 11/11 + adapter 3/3 + cuda 5/5`; `185/185` Creusot `.coma`;
+    `156` `Qed.` / `84/84` Rocq theorems; `407` C++20 emulation checks +
+    `3/3` `ExprDag` + `8/8` `100%` mutation-kill; `31`-row `BRIDGE-MAP.md`).
+  - Moved nuclear & fusion CE Monte Carlo crates (`data`, `transport`,
+    nuclear GPU queues/parity & 4 `.cu` kernels, ICSBEP & Superphénix
+    9-state CLI decks, `11` nuclear Kani harnesses, and full 6-kernel
+    `opgraph` suite) into `atome-nuclear/crates/atome-continuous-mc`.
+  - Wired sibling `atome-astro` (`crates/atome-astro-rt`) to reuse both
+    `atome-mc-kernel` and pure-Rust `atome-mc-cuda`.
+
+### Added (Full local verification closure, Layer 3 ExprDag/Faial & Phases 2–4 offline prep — 2026-12-26)
+- **Layer 2 Creusot 100% proved & CI-enabled (`atome-mc-kernel`):**
+  - Closed all `22` remaining unproved files with zero `extern_spec!` and
+    `0/0` `#[trusted]` (matching the `atome-core`/`atome-nuclear`
+    `#[cfg(not(creusot))]` IEEE-754 leaf pattern): **`185/185` `.coma` files
+    proved & replayed (`100%`, `0` unproved; `185/189` on disk** with `4`
+    derived `AssertEq` closures), transparently reporting **`99` non-derive
+    algorithmic `.coma` files** and **`83` contracted non-derive functions**
+    (`181` contract attributes + `4` `Invariant` impls), **`0/0` Creusot
+    frontend warnings locked**, and live CI `creusot-replay`
+    (`ghcr.io/atome-project/creusot-why3:0.16`) wired into `ci-gate`.
+- **Layer 2 Kani real-code symbolic expansion (`29/29` across all 5 library crates):**
+  - Deleted concrete-only `check_compact_apply_concrete` and replaced all `5`
+    toy control-flow models with direct production-code symbolic `kani::any()`
+    calls across all `5` library crates: `atome-mc-kernel` (`11/11`),
+    `atome-mc-adapter` (`3/3`), `atome-mc-data` (`4/4`),
+    `atome-mc-transport` (`5/5`), and `atome-mc-cuda` (`6/6`), verified via
+    `make kani` and CI `layer2`.
+- **Layer 3 `opgraph` symbolic `ExprDag` + `100%` mutation-kill + Faial DRF:**
+  - Ported non-reassociating `19`-opcode `opgraph::Real64` (`opgraph/cpp/expr_dag.h`,
+    `opgraph/cpp/opgraph_harness.cpp`, `opgraph/src/lib.rs`,
+    `opgraph/tests/opgraph_equiv.rs`) verifying exact canonical DAG,
+    branch-trace, metadata, and CTA-permutation equivalence across all `6/6`
+    live `.cu` kernels plus **`16/16` (`100%`) mutation-kill** (`4`
+    foundational ExprDag + `2` live-kernel mutations per `.cu` file) while
+    preserving `4,242` C++20 host emulation checks (`40+40` CTA schedules).
+  - Added `scripts/check_faial_drf.sh`, `make faial-drf`, and CI `faial-drf`
+    (`ghcr.io/atome-project/cuda-verify:latest`) wired into `ci-gate`.
+- **Offline Phases 2–4 prep (`MC-5`/`MC-6`/`MC-7`):**
+  - `atome-mc-cuda::driver`: dynamic `cudarc` (`0.19.10`, `dynamic-loading`)
+    driver/NVRTC FFI behind `--features cuda`, `GpuArch`/`GpuDeviceInfo`, and
+    SHA-256 `PtxDiskCache` unconditionally pinning `NVRTC_HARDENED_FLAGS`
+    (`--std=c++20 --fmad=false --ftz=false --prec-div=true --prec-sqrt=true`),
+    zero warnings on macOS without a GPU.
+  - `atome-mc-cli::decks`: Tier 2 Superphénix 9-state offline builder
+    (`TIER2_SPX_SPECS`, `7` hom + `2` het hybrid macro-surface +
+    `HexLattice` `SpxWoodcockPinZone`, `build_tier2_spx_model_with_tables`
+    ready for external `JEFF-3.3` tables).
+  - `atome-mc-transport::{collision,fusion}`: Tier 3 Fusion MF=6 coupled
+    energy-angle scattering (`KalbachMannParams` exact overflow-free inverse
+    CDF + `ContinuumAngleBin` tabular sampler) and `Li-6`/`Li-7`
+    `TritiumBreedingTally` + `NuclearHeatingTally` (exact SI `eV -> J` +
+    Wilks 95/95).
+  - Astrophysics & cosmology radiative-transfer consumer separated cleanly
+    into sibling repository `atome-astro` (keeping `atome-mc` focused on
+    Paper 3 nuclear/fusion transport).
 
 ### Added (Wave 1 & Wave 2 offline proofs, CE physics, ACE ingestion & Creusot sweep — 2026-12-26)
 - **Layer 1 Rocq (`156` `Qed.`, `84/84` audited theorems, `0` `Admitted`, `0` custom axioms):**

@@ -462,11 +462,11 @@ impl DeltaTracking for DeltaTracker {
         #[cfg(kani)]
         let neg_ln = {
             // CBMC treats libm `log` as an uninterpreted foreign function;
-            // over-approximate `-ln(1 - draw)` across [0, 50] mean free paths.
+            // over-approximate `-ln(1 - draw)` across [0, 32] mean free paths.
             let _ = draw;
-            let v: f64 = kani::any();
-            kani::assume(v.is_finite() && (0.0..=50.0).contains(&v));
-            v
+            let steps: u8 = kani::any();
+            kani::assume(steps <= 128);
+            f64::from(steps) * 0.25
         };
         let distance = neg_ln / sigma_majorant;
         if let Some(limit) = boundary

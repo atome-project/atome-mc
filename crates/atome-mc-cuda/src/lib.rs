@@ -1,52 +1,44 @@
 // SPDX-License-Identifier: MIT
 
-//! # atome-mc-cuda — native event-based CUDA backend
+//! # atome-mc-cuda — physics-agnostic deterministic CUDA substrate
 //!
-//! Event-based Structure-of-Arrays (`SoA`) Monte Carlo transport backend for
-//! NVIDIA GPUs: fixed-capacity particle banks, double-buffered event queues,
-//! canonical two-pass tally reductions, fail-closed `CheckedLaunch` kernel
-//! validation, six header-free C++20 `.cu` kernels, and a blocking bitwise
-//! CPU↔GPU parity harness.
+//! Reusable GPU building blocks shared across Monte Carlo domains
+//! (`atome-nuclear/crates/atome-continuous-mc`, `atome-astro`, and future
+//! particle/radiative-transfer consumers):
 //!
-//! ## Modules
-//!
-//! - [`bank`]: `SoA` [`bank::ParticleBank`] (`96 B/neutron <= 128 B/neutron`
+//! - [`bank`]: `SoA` [`bank::ParticleBank`] (`96 B/particle <= 128 B/particle`
 //!   device budget, zero-reallocation `clear` and `compact_into`).
-//! - [`queues`]: double-buffered [`queues::EventQueues`], canonical 256-lane
-//!   two-pass reduction (`L1_MC_Reduction.v` `MC-RED-1`), energy-sorting
-//!   dispatch hooks, and the six-stage host [`queues::EventEngine`].
-//! - [`launch`]: [`launch::CheckedLaunch`] and [`launch::Registry`] covering
-//!   all six `.cu` modules (`xs_lookup`, `advance_track`, `surface_cross`,
-//!   `collision`, `compact_queue`, `reduce_tallies`) with embedded `.cu`
-//!   signature and Faial DRF contract verification.
-//! - [`parity`]: [`parity::BitwiseParityHarness`] and
-//!   [`parity::compare_banks_bitwise`] enforcing zero-tolerance `f64::to_bits`
-//!   parity on tallies and particle banks.
+//! - [`reduce`]: canonical two-pass 256-lane `f64` reduction matching Rocq
+//!   `L1_MC_Reduction.v` (`MC-RED-1`) and `kernels/reduce_tallies.cu`,
+//!   bit-invariant across arbitrary CTA arrival permutations.
+//! - [`launch`]: [`launch::CheckedLaunch`], [`launch::Registry`], hardened
+//!   [`launch::NVRTC_HARDENED_FLAGS`], and embedded core `.cu` kernels
+//!   (`compact_queue.cu`, `reduce_tallies.cu`) with signature & Faial DRF
+//!   contract verification.
+//! - [`driver`]: dynamic `cudarc` driver/NVRTC FFI behind `--features cuda`,
+//!   GPU compute-capability provenance, and SHA-256 disk PTX cache.
 //!
-//! ## Embedded CUDA C++20 kernels (`kernels/*.cu`)
+//! ## Safety & purity
 //!
-//! All six `.cu` kernels are header-free C++20 sources compatible with both
-//! NVRTC (`--std=c++20 --fmad=false --ftz=false --prec-div=true
-//! --prec-sqrt=true`) and host C++20 emulation (`-std=c++20 -O2
-//! -ffp-contract=off -Wall -Wextra -Werror`), using `__restrict__` coalesced
-//! pointers, `__ldg` read-only cache helpers, `__launch_bounds__(256, 2)`,
-//! branchless binary search in `xs_lookup.cu`, zero `atomicAdd` on parity
-//! paths, and balanced Faial `/*@ ... @*/` DRF annotations.
-//!
-//! ## Safety & determinism
-//!
-//! This crate enforces `#![deny(unsafe_code)]` via workspace lints (zero
-//! `unsafe` in Rust). Counter-based `SplitMix64` streams, deterministic
-//! prefix-sum compaction, and ascending 256-lane two-pass reductions make
-//! fixed-seed transport outputs bit-reproducible across CPU reference runs,
-//! energy-sorted event queues, and arbitrary CTA arrival permutations.
+//! Default builds are 100% pure Rust (`#![deny(unsafe_code)]`, zero nuclear
+//! or `libhdf5` dependencies). Under `--features cuda`, only the dynamic
+//! `libcuda` / `libnvrtc` presence and version probes in [`driver`] invoke
+//! FFI inside audited `UNSAFE` blocks.
+
+#![cfg_attr(
+    feature = "cuda",
+    allow(
+        unsafe_code,
+        reason = "dynamic cudarc driver and NVRTC FFI probes in driver"
+    )
+)]
 
 // - modules section                                                                  - //
 
 pub mod bank;
+pub mod driver;
 pub mod launch;
-pub mod parity;
-pub mod queues;
+pub mod reduce;
 
 #[cfg(kani)]
 mod kani_harnesses;

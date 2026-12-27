@@ -9,6 +9,7 @@ closed in CI when `ATOME_REQUIRE_ROCQ=1` is set — they never fail silently.
 | :--- | :--- | :--- |
 | `check_rust_style.sh` | SPDX line 1 (`.rs`/`.toml`); <= 90 cols (`.rs`); `--- UNSAFE ---` -> `SAFETY:` pairing | Active (local + CI) |
 | `check_cuda_style.sh` | SPDX line 1; <= 79 cols (`.cu`) | Active (local + CI) |
+| `check_faial_drf.sh` | Runs `faial-drf` across all `crates/atome-mc-cuda/kernels/*.cu` (`2/2`; fails closed when `ATOME_REQUIRE_FAIAL=1`, otherwise verifies header-free, zero `atomicAdd`, balanced `/*@...@*/`) | Active (`make faial-drf` + CI `faial-drf`) |
 | `check_rocq_style.sh` | SPDX line 1; <= 80 cols (`.v`); canonical 80-col banners; ASCII `<=`/`>=`; no stray build files | Active (local + CI) |
 | `check_rocq_axioms.sh` | No code-position `Admitted`/`admit.`/`Abort.`/`Axiom`/`Parameter`/`Conjecture`; `--strict` requires code-position `Qed.` in every `.v` | Active (`--strict` in `check-all` + CI) |
 | `check_rocq_assumptions.sh` | Fail-closed `Print Assumptions` audit on all `84/84` audited theorems (`72` closed + `12` Flocq stdlib-classical, `0` custom axioms) | Active (`make check-assumptions` + CI `rocq-replay`) |
@@ -30,4 +31,5 @@ closed in CI when `ATOME_REQUIRE_ROCQ=1` is set — they never fail silently.
 - Make targets wrapping these scripts: `make fmt-check`, `make doc-check`,
   `make check-axioms`, `make check-axioms-strict`, `make check-assumptions`,
   `make check-rocq-switch`, `make check-bridge-map`, `make check-trusted`,
-  `make check-creusot-warnings`, `make check-coverage`, `make check-status-claims`.
+  `make check-creusot-warnings`, `make check-coverage`, `make check-status-claims`,
+  `make faial-drf`.

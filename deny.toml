@@ -13,11 +13,7 @@ allow = [
   # Uncommented 2026-12-24: thiserror 2.x is dual-licensed MIT OR Apache-2.0
   # (first external dependency, atome-mc-data error derive).
   "Apache-2.0",
-  # Uncomment as further external dependencies land in MC-1b / MC-2 / MC-4:
-  # Uncommented 2026-12-25 at MC-2 (per the note below): libloading 0.8.9,
-  # build-only transitive dep of hdf5-metno-sys (dynamic loading in its
-  # build script), is ISC-licensed — permissive, OSI-approved, MIT-equivalent.
-  "ISC",
+  # "ISC",  # no longer needed once nuclear HDF5 ingestion moved to atome-nuclear
   # "Zlib",
   # "0BSD",
   # "Unlicense",

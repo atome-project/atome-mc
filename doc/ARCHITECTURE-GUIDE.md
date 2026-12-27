@@ -14,10 +14,10 @@ flowchart TD
     L1["Layer 1: rocq/theories/ (AtomeMc, Rocq 9.3.1, Flocq 4.2.2, Interval 4.11.5)"]
     L1M["7 modules, 156 Qed., 84/84 audited theorems (72 closed + 12 Flocq stdlib-classical, 0 custom axioms)"]
     L2["Layer 2: crates/atome-mc-kernel/ (#![forbid(unsafe_code)]) + atome-mc-adapter"]
-    L2M["Creusot 0.16 (176/198 .coma proved, 70 contracts, 56/56 warn lock) + 9/9 Kani + SplitMix64 property tests"]
-    L3["Layer 3: opgraph/ (C++20 -ffp-contract=off -Werror) + planned ExprDag/Faial"]
-    L3M["6 .cu kernels (9 __global__), 479/479 checks, 40+40 CTA schedules, 27/27 CUDA parity tests"]
-    BR["Seam check: scripts/check_bridge_map.sh (36 rows)"]
+    L2M["Creusot 0.16 (185/185 proved [185/189 .coma], 99 non-derive, 83 contracted fns, 0/0 warn) + 19/19 symbolic Kani"]
+    L3["Layer 3: opgraph/ (C++20 -ffp-contract=off -Werror) + 19-op ExprDag + Faial DRF"]
+    L3M["2 core .cu kernels (5 __global__), 407 checks, 40+40 CTA, 3/3 ExprDag + 8/8 (100%) mutation-kill, 2/2 Faial"]
+    BR["Seam check: scripts/check_bridge_map.sh (31 rows)"]
     TCB["Residual TCB: Rocq kernel, rustc/LLVM, Why3/SMT, CBMC, libhdf5, NVRTC"]
 
     CORE --> L2
@@ -105,10 +105,10 @@ flowchart TD
 ```mermaid
 flowchart TD
     PUSH["PR / Push"]
-    J1["fast-checks (ubuntu + macos + HDF5): fmt, style, trusted, bridge, status-claims, clippy, doc-check, test (248), cuda-check"]
+    J1["fast-checks (ubuntu + macos + HDF5): fmt, style, trusted, bridge, status-claims, clippy, doc-check, test (263), cuda-check"]
     J2["rocq-replay (ghcr.io/atome-project/rocq:9.3.1): switch 10/10, dune build, strict axioms, 84/84 assumptions, bridge"]
-    J3["layer2 (ubuntu + HDF5): Kani 9/9 (kernel 8 + transport 1); Creusot replay local (176/198 proved, 22 f64 extern)"]
-    J4["opgraph (ubuntu + clang): 6/6 .cu C++20 host emulation (479/479 checks, 40+40 CTA schedules)"]
+    J3["layer2 (ubuntu + HDF5): Kani 19/19 real-code symbolic (all 5 crates) + creusot-replay (185/185 proved, 0/0 warn)"]
+    J4["opgraph + faial-drf: 2/2 .cu C++20 emulation (407 checks), 3/3 ExprDag (100% kill), 2/2 Faial DRF"]
     J5["hygiene (ubuntu): shellcheck, cargo-deny, cargo-machete"]
     J6["msrv (1.89.0 + HDF5) + windows-check (pure-Rust: kernel + adapter)"]
     GATE["ci-gate (single required status check)"]

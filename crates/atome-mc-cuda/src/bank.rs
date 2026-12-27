@@ -2,21 +2,21 @@
 
 //! # Bank — Structure-of-arrays particle bank
 //!
-//! Fixed-capacity Structure-of-Arrays (`SoA`) neutron storage for the
+//! Fixed-capacity Structure-of-Arrays (`SoA`) particle storage for the
 //! event-based CUDA backend, engineered for coalesced 128-byte L2 cache
 //! transactions and hot-loop zero-reallocation reuse.
 //!
-//! ## Memory budget (`<= 128 B/neutron`)
+//! ## Memory budget (`<= 128 B/particle`)
 //!
-//! Each neutron occupies 13 aligned scalar lanes:
+//! Each particle occupies 13 aligned scalar lanes:
 //!
 //! - `8 × f64` (`x, y, z, u, v, w, energy, weight`) = `64 B`
 //! - `2 × u32` (`material, cell`) = `8 B`
 //! - `3 × u64` (`rng_base, rng_stride, rng_ctr`) = `24 B`
 //!
-//! Total persistent bank footprint is [`BYTES_PER_NEUTRON`] = `96 B/neutron`
-//! (leaving `32 B/neutron` for per-round event scratch within the
-//! [`MAX_BYTES_PER_NEUTRON`] = `128 B/neutron` device budget).
+//! Total persistent bank footprint is [`BYTES_PER_NEUTRON`] = `96 B/particle`
+//! (leaving `32 B/particle` for per-round event scratch within the
+//! [`MAX_BYTES_PER_NEUTRON`] = `128 B/particle` device budget).
 //!
 //! ## Invariants
 //!
@@ -36,22 +36,22 @@ use atome_mc_kernel::geometry::{Direction, Point};
 
 // - constants section                                                                - //
 
-/// Exact per-neutron persistent `SoA` lane footprint (bytes).
+/// Exact per-particle persistent `SoA` lane footprint (bytes).
 ///
 /// Sum of `8 × f64` (`64 B`) + `2 × u32` (`8 B`) + `3 × u64` (`24 B`)
-/// = `96 B/neutron`.
+/// = `96 B/particle`.
 pub const BYTES_PER_NEUTRON: usize = 8 * core::mem::size_of::<f64>()
     + 2 * core::mem::size_of::<u32>()
     + 3 * core::mem::size_of::<u64>();
 
-/// Upper bound on persistent device `SoA` bytes per neutron.
+/// Upper bound on persistent device `SoA` bytes per particle.
 pub const MAX_BYTES_PER_NEUTRON: usize = 128;
 
 /// Device lane base alignment for coalesced CUDA global loads (bytes).
 pub const CUDA_LANE_ALIGNMENT: usize = 256;
 
 /// Maximum fixed bank capacity supported by the host/device layout
-/// (`10^8` histories, matching the `<= 128 B/neutron` capacity envelope).
+/// (`10^8` histories, matching the `<= 128 B/particle` capacity envelope).
 pub const MAX_BANK_CAPACITY: u32 = 100_000_000;
 
 /// Tolerance on `u^2 + v^2 + w^2 - 1` when validating unit directions.
@@ -75,7 +75,7 @@ const _: () = {
 
 // - structures section                                                               - //
 
-/// One neutron as a value at the [`ParticleBank`] API boundary.
+/// One particle as a value at the [`ParticleBank`] API boundary.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Particle {
     /// Position in Cartesian coordinates (cm).
@@ -205,7 +205,7 @@ fn aligned_lane_bytes(capacity: u32, elem_size: usize) -> Option<usize> {
 }
 
 /// Computes the total 256-byte-aligned device footprint (bytes) of all
-/// 13 `SoA` lanes for `capacity` neutrons.
+/// 13 `SoA` lanes for `capacity` particles.
 #[must_use]
 pub fn device_aligned_bytes(capacity: u32) -> Option<usize> {
     let f64_lane = aligned_lane_bytes(capacity, core::mem::size_of::<f64>())?;
@@ -608,7 +608,12 @@ impl ParticleBank {
 
     /// Zero-allocation double-buffered compaction using pre-counted `keep`
     /// flags (validates `keep.len() == self.len` and `kept <= dst.capacity`).
-    pub(crate) fn compact_into_checked_keep(
+    ///
+    /// # Errors
+    ///
+    /// Returns [`McError::Compaction`] if `keep.len()` disagrees with `self.len`
+    /// or `kept` exceeds `dst` capacity.
+    pub fn compact_into_checked_keep(
         &self,
         keep: &[bool],
         kept: u32,
@@ -880,10 +885,8 @@ impl ParticleBank {
     /// Reads the flight kinematics `(position, direction, energy, weight, cell)`
     /// for active lane index `i` without touching RNG metadata lanes.
     #[inline]
-    pub(crate) fn lane_kinematics(
-        &self,
-        i: usize,
-    ) -> Option<(Point, Direction, f64, f64, u32)> {
+    #[must_use]
+    pub fn lane_kinematics(&self, i: usize) -> Option<(Point, Direction, f64, f64, u32)> {
         Some((
             Point::new(*self.x.get(i)?, *self.y.get(i)?, *self.z.get(i)?),
             Direction {

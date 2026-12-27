@@ -1,12 +1,12 @@
 # SPDX-License-Identifier: MIT
 
 
-# - package section                                                                - #
+# - package section                                                                    - #
 
 [package]
 name = "atome-mc-adapter"
 description = "Quantization adapter for atome-mc: owns the f64->int boundary (hex lattice locate/tracking) outside the Creusot-verified kernel (org pattern: atome-core atome-mesh <-> atome-kernel)"
-version.workspace = true
+version = "0.2.0"
 edition.workspace = true
 authors.workspace = true
 license.workspace = true
@@ -19,14 +19,14 @@ categories.workspace = true
 publish = false
 
 
-# - dependencies section                                                           - #
+# - dependencies section                                                               - #
 
 # runtime
 [dependencies]
 atome-mc-kernel.workspace = true
 
 
-# - lints section                                                                  - #
+# - lints section                                                                      - #
 
 [lints]
 workspace = true

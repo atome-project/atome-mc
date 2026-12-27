@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-//! Real-code symbolic Kani harnesses for `atome-mc-cuda`.
+//! Real-code symbolic Kani harnesses for physics-agnostic `atome-mc-cuda`.
 
 use atome_mc_kernel::geometry::{Direction, Point};
 
@@ -12,7 +12,7 @@ use crate::launch::{
     BlockRule, CUDA_MAX_BLOCK_DIM, CheckedLaunch, DeviceLimits, GridRule, KernelSig,
     LaunchRegistry, Registry, grid_for_work, kernel_descriptor,
 };
-use crate::queues::{EventEngine, EventQueue, EventQueues, QueueOps};
+use crate::reduce::{canonical_reduce_f64, scheduled_reduce_f64};
 
 // - launch validation harnesses section                                              - //
 
@@ -45,7 +45,7 @@ fn check_checked_launch_validate_bounds() {
     let shared: u32 = kani::any();
     let device: u32 = kani::any();
     let sig = KernelSig {
-        name: "xs_lookup",
+        name: "custom_op",
         grid,
         block,
         shared_bytes: shared,
@@ -99,7 +99,7 @@ fn check_kernel_sig_rules_and_catalog() {
 
 // - particle bank harness section                                                    - //
 
-/// Real `ParticleBank` `96 B/n` SoA alignment and over-limit capacity rejection.
+/// Real `ParticleBank` `96 B/particle` SoA alignment and over-limit capacity rejection.
 #[kani::proof]
 fn check_particle_bank_soa_alignment() {
     assert!(BYTES_PER_NEUTRON == 96 && BYTES_PER_NEUTRON <= MAX_BYTES_PER_NEUTRON);
@@ -114,7 +114,6 @@ fn check_particle_bank_soa_alignment() {
         }
     }
 
-    // Over-limit capacity fails closed.
     let too_big: u32 = kani::any();
     kani::assume(too_big > MAX_BANK_CAPACITY);
     assert!(ParticleBank::with_capacity(too_big).is_err());
@@ -168,81 +167,54 @@ fn check_particle_bank_push_and_capacity() {
     }
 }
 
-// - event queue harnesses section                                                    - //
+// - canonical reduction harness section                                              - //
 
-/// Real `EventQueues::push_back`, `swap_queue`, `swap_all`, and
-/// `compact_in_place` length and fail-closed invariants.
-#[kani::proof]
-#[kani::unwind(6)]
-fn check_event_queues_push_swap_and_compact() {
-    let lanes: [u32; 3] = [kani::any(), kani::any(), kani::any()];
-    let keep: [bool; 3] = [kani::any(), kani::any(), kani::any()];
-    let q = EventQueue::XsLookup;
-
-    let mut eq = EventQueues::with_capacity(4);
-    eq.push_back(q, &lanes);
-    assert!(eq.lanes(q).is_empty());
-    assert!(eq.back_lanes(q).len() == 3);
-
-    eq.swap_queue(q);
-    assert!(eq.lanes(q).len() == 3);
-    assert!(eq.back_lanes(q).is_empty());
-
-    // Keep-length mismatch fails closed.
-    assert!(eq.compact_in_place(q, &[true, false]).is_err());
-    assert!(eq.lanes(q).len() == 3);
-
-    let Ok(kept) = eq.compact_in_place(q, &keep) else {
-        kani::assert(false, "matching keep length must compact");
-        return;
-    };
-    let expected = u32::from(keep[0]) + u32::from(keep[1]) + u32::from(keep[2]);
-    assert!(kept == expected);
-    assert!(eq.lanes(q).len() == usize::try_from(expected).unwrap_or(usize::MAX));
-    assert!(eq.back_lanes(q).is_empty());
-
-    eq.swap_all();
-    assert!(eq.lanes(q).is_empty());
-}
-
-fn queue_from_u8(v: u8) -> EventQueue {
-    match v {
-        0 => EventQueue::XsLookup,
-        1 => EventQueue::AdvanceTrack,
-        2 => EventQueue::SurfaceCross,
-        3 => EventQueue::Collision,
-        _ => EventQueue::FissionBank,
+fn sym_reduce_val() -> f64 {
+    let sel: u8 = kani::any();
+    kani::assume(sel < 8);
+    match sel {
+        0 => 0.0,
+        1 => -0.0,
+        2 => 1.0e16,
+        3 => -1.0e16,
+        4 => 0.125,
+        5 => f64::MAX,
+        6 => f64::INFINITY,
+        _ => f64::NAN,
     }
 }
 
-/// Real `EventQueue::allows_transition` and `EventEngine::route` transition
-/// matrix enforcement across all symbolic `(from, to)` pairs.
+/// Real `canonical_reduce_f64` and `scheduled_reduce_f64` non-finite rejection
+/// and schedule validation on symbolic IEEE-754 inputs.
 #[kani::proof]
-fn check_event_queue_state_machine_and_route() {
-    let from_i: u8 = kani::any();
-    let to_i: u8 = kani::any();
-    kani::assume(from_i < 5 && to_i < 6);
-    let from = queue_from_u8(from_i);
-    let to = if to_i < 5 {
-        Some(queue_from_u8(to_i))
-    } else {
-        None
-    };
+#[kani::unwind(6)]
+fn check_canonical_reduce_bounds_and_schedule_invariance() {
+    assert!(canonical_reduce_f64(&[]).is_err());
 
-    let lane: u32 = kani::any();
-    let mut engine = EventEngine::with_capacity(2);
-    let res = engine.route(from, to, &[lane]);
-    assert!(res.is_ok() == from.allows_transition(to));
-    if res.is_ok() {
-        match to {
-            Some(dst) => {
-                assert!(engine.lanes(dst).is_some_and(|l| l.len() == 1));
-            }
-            None => {
-                assert!(engine.terminated_count() == 1);
-            }
-        }
+    let a = sym_reduce_val();
+    let b = sym_reduce_val();
+    let c = sym_reduce_val();
+    let vals = [a, b, c];
+
+    let canon = canonical_reduce_f64(&vals);
+    let sched_ok = scheduled_reduce_f64(&vals, &[0]);
+    // Corrupt schedules fail closed.
+    assert!(scheduled_reduce_f64(&vals, &[]).is_err());
+    assert!(scheduled_reduce_f64(&vals, &[1]).is_err());
+
+    let inputs_finite = a.is_finite() && b.is_finite() && c.is_finite();
+    if !inputs_finite {
+        assert!(canon.is_err());
+        assert!(sched_ok.is_err());
+    } else if let Ok(v_canon) = canon {
+        assert!(v_canon.is_finite());
+        let Ok(v_sched) = sched_ok else {
+            kani::assert(false, "valid schedule must match canonical reduction");
+            return;
+        };
+        assert!(v_canon.to_bits() == v_sched.to_bits());
     } else {
-        assert!(engine.terminated_count() == 0);
+        // Finite overflow to +/-Inf must fail closed identically on both paths.
+        assert!(sched_ok.is_err());
     }
 }
