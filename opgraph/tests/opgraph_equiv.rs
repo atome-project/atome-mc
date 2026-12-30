@@ -269,7 +269,11 @@ fn opgraph_100_percent_mutation_kill_core_kernels() {
         assert_eq!(rt["rt_0"], ctrl.sexpr(), "reduce_tallies positive control");
 
         let mut_rev = Real64::constant(0.0) + partials[2] + partials[1] + partials[0];
-        assert_ne!(rt["rt_0"], mut_rev.sexpr(), "reduce_tallies reversed blocks");
+        assert_ne!(
+            rt["rt_0"],
+            mut_rev.sexpr(),
+            "reduce_tallies reversed blocks"
+        );
         killed += 1;
 
         let mut_tree =

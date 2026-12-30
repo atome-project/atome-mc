@@ -1,7 +1,7 @@
 # Validation Thresholds — `atome-mc`
 
 Concrete numeric pass/fail gates per benchmark tier, pre-registered in
-Paper 3 (`atome-articles/papers/atome_mc_paper.typ`) and binding on
+Paper 3 (`atome-articles/papers/atome-mc-an-event-based-blackwell-gpu-continuous-energy-monte-carlo-transport-engine-on-jeff-3-3-4-0.typ`) and binding on
 every release. The oracle-promotion rule is summarized at the end.
 
 **Accuracy rule (inherited from `atome-results`):** every accuracy gate
