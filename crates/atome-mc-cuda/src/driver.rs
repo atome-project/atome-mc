@@ -649,6 +649,53 @@ impl CudaRuntime {
             .map_err(|e| McError::Launch(format!("CUDA memset_zeros: {e:?}")))
     }
 
+    /// Copies `len` elements directly between two device buffers on `stream`
+    /// without staging through host memory. Empty copies are a no-op.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`McError::Launch`] if `len` exceeds either buffer or copy fails.
+    pub fn dtod_copy<T: cudarc::driver::DeviceRepr>(
+        &self,
+        stream: &std::sync::Arc<CudaStream>,
+        src: &CudaSlice<T>,
+        dst: &mut CudaSlice<T>,
+        len: usize,
+    ) -> Result<(), McError> {
+        let _ = &self.ctx;
+        if len > src.len() || len > dst.len() {
+            return Err(McError::Launch(format!(
+                "CUDA dtod_copy overflow: len {len} > src {} or dst {}",
+                src.len(),
+                dst.len()
+            )));
+        }
+        if len == 0 {
+            return Ok(());
+        }
+        let src_view = src.slice(..len);
+        let mut dst_view = dst.slice_mut(..len);
+        stream
+            .memcpy_dtod(&src_view, &mut dst_view)
+            .map_err(|e| McError::Launch(format!("CUDA dtod_copy: {e:?}")))
+    }
+
+    /// Reads the leading scalar element of a device buffer back to host memory
+    /// without allocating a `Vec`.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`McError::Launch`] if `dev` is empty or the copy fails.
+    pub fn dtoh_scalar<T: cudarc::driver::DeviceRepr + Default>(
+        &self,
+        stream: &std::sync::Arc<CudaStream>,
+        dev: &CudaSlice<T>,
+    ) -> Result<T, McError> {
+        let mut val = [T::default()];
+        self.dtoh_into(stream, dev, &mut val)?;
+        Ok(val.into_iter().next().unwrap_or_default())
+    }
+
     /// Synchronizes all queued work on `stream`.
     ///
     /// # Errors
@@ -955,6 +1002,127 @@ impl GpuCompactWorkspace {
             .get(..kept_usize)
             .ok_or_else(|| McError::Launch("kept count exceeds queue length".into()))?;
         Ok((kept_slice, offsets_slice, kept))
+    }
+
+    /// Runs three-phase `compact_queue.cu` directly on device-resident buffers
+    /// `(d_queue_in, d_flags) -> d_queue_out`, transferring **only** the
+    /// 4-byte scan status and 4-byte `kept` count back to the host.
+    ///
+    /// Call [`Self::check_last_compact_status`] at the end of a batch to audit
+    /// per-lane compaction statuses without paying per-round `DtoH` overhead.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`McError::Launch`] on invalid/oversized lengths, short device
+    /// buffers, kernel launch failure, or non-zero scan status.
+    pub fn compact_device(
+        &mut self,
+        rt: &CudaRuntime,
+        stream: &std::sync::Arc<CudaStream>,
+        d_queue_in: &CudaSlice<u32>,
+        d_flags: &CudaSlice<u8>,
+        d_queue_out: &mut CudaSlice<u32>,
+        n: usize,
+    ) -> Result<u32, McError> {
+        if n == 0
+            || n > self.max_n
+            || d_queue_in.len() < n
+            || d_flags.len() < n
+            || d_queue_out.len() < n
+        {
+            return Err(McError::Launch(
+                "compact_device requires valid length within workspace and buffer sizes"
+                    .into(),
+            ));
+        }
+        let n_u32 = u32::try_from(n)
+            .map_err(|_| McError::Launch("compact_device n overflows u32".into()))?;
+        let n_blocks = n_u32.div_ceil(DEFAULT_BLOCK_DIM);
+        let n_blocks_usize = usize::try_from(n_blocks)
+            .map_err(|_| McError::Launch("block count overflow".into()))?;
+        if n_blocks_usize > self.max_blocks {
+            return Err(McError::Launch(
+                "compact_device blocks exceed workspace capacity".into(),
+            ));
+        }
+        let desc_bscan = kernel_descriptor("compact_queue_block_scan")
+            .ok_or_else(|| McError::Launch("missing block_scan descriptor".into()))?;
+        let desc_sblk = kernel_descriptor("compact_queue_scan_blocks")
+            .ok_or_else(|| McError::Launch("missing scan_blocks descriptor".into()))?;
+        let desc_cmp = kernel_descriptor("compact_queue")
+            .ok_or_else(|| McError::Launch("missing compact_queue descriptor".into()))?;
+
+        GpuLaunch::new(stream, &self.fn_block_scan, desc_bscan)
+            .const_u8(d_flags, n)
+            .mut_u32(&mut self.d_out_indices, n)
+            .mut_u32(&mut self.d_block_counts, n_blocks_usize)
+            .mut_u32(&mut self.d_compact_status, n)
+            .u32(&n_u32)
+            .launch_1d(n_blocks, DEFAULT_BLOCK_DIM)?;
+
+        GpuLaunch::new(stream, &self.fn_scan_blocks, desc_sblk)
+            .const_u32(&self.d_block_counts, n_blocks_usize)
+            .mut_u32(&mut self.d_block_offsets, n_blocks_usize)
+            .mut_u32(&mut self.d_kept, 1)
+            .mut_u32(&mut self.d_scan_status, 1)
+            .u32(&n_blocks)
+            .launch_1d(1, DEFAULT_BLOCK_DIM)?;
+        rt.dtoh_into(stream, &self.d_scan_status, &mut self.host_scan_st)?;
+        check_zero_status(&self.host_scan_st, "compact_queue_scan_blocks")?;
+
+        GpuLaunch::new(stream, &self.fn_compact, desc_cmp)
+            .const_u32(d_queue_in, n)
+            .const_u8(d_flags, n)
+            .const_u32(&self.d_out_indices, n)
+            .const_u32(&self.d_block_offsets, n_blocks_usize)
+            .const_u32(&self.d_kept, 1)
+            .mut_u32(d_queue_out, n)
+            .mut_u32(&mut self.d_global_offsets, n + 1)
+            .mut_u32(&mut self.d_compact_status, n)
+            .u32(&n_u32)
+            .launch_1d(n_blocks, DEFAULT_BLOCK_DIM)?;
+
+        rt.dtoh_into(stream, &self.d_kept, &mut self.host_kept)?;
+        let kept = self.host_kept[0];
+        if kept > n_u32 {
+            return Err(McError::Launch(format!(
+                "compact_device kept count {kept} exceeds input length {n_u32}"
+            )));
+        }
+        Ok(kept)
+    }
+
+    /// Audits per-lane compaction statuses from the most recent
+    /// [`Self::compact_device`] call (typically invoked once per batch).
+    ///
+    /// # Errors
+    ///
+    /// Returns [`McError::Launch`] on invalid length or any non-zero device
+    /// status code.
+    pub fn check_last_compact_status(
+        &mut self,
+        rt: &CudaRuntime,
+        stream: &std::sync::Arc<CudaStream>,
+        n: usize,
+    ) -> Result<(), McError> {
+        if n == 0 || n > self.max_n {
+            return Err(McError::Launch(
+                "check_last_compact_status length outside workspace capacity".into(),
+            ));
+        }
+        let st_slice = self
+            .host_status
+            .get_mut(..n)
+            .ok_or_else(|| McError::Launch("short workspace status buffer".into()))?;
+        rt.dtoh_into(stream, &self.d_compact_status, st_slice)?;
+        check_zero_status(st_slice, "compact_queue")
+    }
+
+    /// Returns the device-resident exclusive prefix-sum offset buffer
+    /// (`len >= max_n + 1`) populated by the most recent compaction.
+    #[must_use]
+    pub const fn offsets_device(&self) -> &CudaSlice<u32> {
+        &self.d_global_offsets
     }
 }
 
