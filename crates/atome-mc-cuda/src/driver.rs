@@ -341,6 +341,8 @@ impl PtxDiskCache {
         fs::write(&tmp, ptx_src)
             .map_err(|e| McError::Launch(format!("PTX write {}: {e}", tmp.display())))?;
         if let Err(e) = fs::rename(&tmp, &path) {
+            // Best-effort cleanup of the staged temp file on failed atomic rename;
+            // preserve and report the primary rename error rather than masking it.
             let _ = fs::remove_file(&tmp);
             return Err(McError::Launch(format!(
                 "PTX rename {}: {e}",
@@ -381,7 +383,7 @@ impl PtxDiskCache {
         };
         let ptx =
             cudarc::nvrtc::compile_ptx_with_opts(kernel_src, opts).map_err(|e| {
-                McError::Launch(format!("NVRTC compile {kernel_name}: {e:?}"))
+                McError::Launch(format_nvrtc_error(kernel_name, arch, &options, &e))
             })?;
         let ptx_src = ptx.to_src();
         let _ = self.store_cached(arch, kernel_name, &options, kernel_src, &ptx_src)?;
@@ -534,9 +536,10 @@ impl CudaRuntime {
         host: &[T],
     ) -> Result<CudaSlice<T>, McError> {
         let _ = &self.ctx;
-        stream
-            .clone_htod(host)
-            .map_err(|e| McError::Launch(format!("CUDA htod: {e:?}")))
+        let bytes = std::mem::size_of_val(host);
+        stream.clone_htod(host).map_err(|e| {
+            McError::Launch(format_driver_mem_error(&self.info, "htod", bytes, false, e))
+        })
     }
 
     /// Allocates a zero-initialized device buffer of `len` elements.
@@ -552,9 +555,16 @@ impl CudaRuntime {
         len: usize,
     ) -> Result<CudaSlice<T>, McError> {
         let _ = &self.ctx;
-        stream
-            .alloc_zeros::<T>(len)
-            .map_err(|e| McError::Launch(format!("CUDA alloc_zeros: {e:?}")))
+        let bytes = len.saturating_mul(std::mem::size_of::<T>());
+        stream.alloc_zeros::<T>(len).map_err(|e| {
+            McError::Launch(format_driver_mem_error(
+                &self.info,
+                "alloc_zeros",
+                bytes,
+                true,
+                e,
+            ))
+        })
     }
 
     /// Copies a device buffer back to a freshly allocated host `Vec`.
@@ -568,9 +578,10 @@ impl CudaRuntime {
         dev: &CudaSlice<T>,
     ) -> Result<Vec<T>, McError> {
         let _ = &self.ctx;
-        stream
-            .clone_dtoh(dev)
-            .map_err(|e| McError::Launch(format!("CUDA dtoh: {e:?}")))
+        let bytes = dev.len().saturating_mul(std::mem::size_of::<T>());
+        stream.clone_dtoh(dev).map_err(|e| {
+            McError::Launch(format_driver_mem_error(&self.info, "dtoh", bytes, false, e))
+        })
     }
 
     /// Copies a host slice into the prefix of an existing device buffer without
@@ -1275,12 +1286,140 @@ impl GpuReduceWorkspace {
     }
 }
 
+/// Decodes a CUDA kernel status code defined in `compact_queue.cu` and
+/// `reduce_tallies.cu` (`atome_mc::k_ok` / `k_err_*`) to its canonical name.
+#[must_use]
+pub fn decode_kernel_status(code: u32) -> &'static str {
+    match code {
+        0 => "ok",
+        1 => "k_err_xs_grid",
+        2 => "k_err_xs_material",
+        3 => "k_err_xs_energy",
+        4 => "k_err_xs_values",
+        5 => "k_err_rng_exhausted",
+        6 => "k_err_majorant",
+        7 => "k_err_invalid_zone",
+        8 => "k_err_crossing_budget",
+        9 => "k_err_invalid_hit",
+        10 => "k_err_collision_budget",
+        11 => "k_err_invalid_xs",
+        12 => "k_err_invalid_nu",
+        13 => "k_err_fission_unsupported",
+        14 => "k_err_bad_flag",
+        15 => "k_err_overflow",
+        16 => "k_err_nonfinite_input",
+        17 => "k_err_nonfinite_output",
+        18 => "k_err_empty_reduction",
+        _ => "unknown_status",
+    }
+}
+
+#[cfg(feature = "cuda")]
+fn kernel_status_hint(code: u32) -> &'static str {
+    match code {
+        1..=4 | 11 | 12 => "validate cross-section grid, material, energy, and nu tables",
+        5 => "increase RNG counter stream budget or split the batch",
+        6 => "check Woodcock majorant table bounds for the sampled energy",
+        7 | 9 => "check geometry zone indexing and ray-surface hit tolerances",
+        8 | 10 => "raise crossing/collision budget or check for degenerate geometry",
+        13 => "fission reactions are unsupported in this kernel path",
+        14 => "ensure compaction keep flags contain only 0 or 1",
+        15 => "reduce batch size or split queue to avoid u32 count overflow",
+        16 => "filter NaN/Inf values from device inputs before reduction",
+        17 => "check input magnitudes for FP64 overflow during reduction",
+        18 => "pass non-empty lane and block counts to the reduction kernel",
+        _ => "verify kernel ABI matches host status table and check sync errors",
+    }
+}
+
+#[cfg(feature = "cuda")]
+fn format_nvrtc_error(
+    kernel_name: &str,
+    arch: GpuArch,
+    options: &[String],
+    err: &cudarc::nvrtc::CompileError,
+) -> String {
+    let ver = active_nvrtc_version_tag();
+    let opts = options.join(" ");
+    let detail = match err {
+        cudarc::nvrtc::CompileError::CompileError { nvrtc, log, .. } => {
+            let log_text = log.to_string_lossy();
+            let trimmed = log_text.trim();
+            if trimmed.is_empty() {
+                format!("{nvrtc} (empty compiler log)")
+            } else {
+                format!("{nvrtc}\ncompiler log:\n{trimmed}")
+            }
+        }
+        other => format!("{other}"),
+    };
+    format!(
+        "NVRTC compile failed for {kernel_name} ({}, {ver}) \
+         options=[{opts}]: {detail}; \
+         hint: verify CUDA toolkit headers, target arch support, \
+         and hardened NVRTC flags",
+        arch.sm_tag()
+    )
+}
+
+#[cfg(feature = "cuda")]
+fn format_driver_mem_error(
+    info: &GpuDeviceInfo,
+    op: &str,
+    bytes: usize,
+    query_vram: bool,
+    err: cudarc::driver::DriverError,
+) -> String {
+    let vram = if query_vram {
+        match cudarc::driver::result::mem_get_info() {
+            Ok((free, total)) => {
+                let mib = 1024 * 1024;
+                format!(", vram={} MiB free / {} MiB total", free / mib, total / mib)
+            }
+            Err(_) => ", vram=unavailable".to_owned(),
+        }
+    } else {
+        String::new()
+    };
+    let hint = if query_vram {
+        "reduce batch/workspace size or free device memory"
+    } else {
+        "verify device pointer lifetime, buffer bounds, and driver state"
+    };
+    format!(
+        "CUDA {op} failed on {} ({}) requesting {bytes} bytes{vram}: {err}; \
+         hint: {hint}",
+        info.name,
+        info.arch.sm_tag()
+    )
+}
+
+#[cfg(feature = "cuda")]
+fn stream_device_label(stream: &CudaStream) -> String {
+    let ctx = stream.context();
+    let name = ctx.name().unwrap_or_else(|_| "unknown-device".to_owned());
+    let sm = ctx.compute_capability().map_or_else(
+        |_| "sm_unknown".to_owned(),
+        |(maj, min)| {
+            GpuArch {
+                major: maj,
+                minor: min,
+            }
+            .sm_tag()
+        },
+    );
+    format!("{name} ({sm})")
+}
+
 #[cfg(feature = "cuda")]
 fn check_zero_status(status: &[u32], kernel: &str) -> Result<(), McError> {
     for (idx, &code) in status.iter().enumerate() {
         if code != 0 {
+            let name = decode_kernel_status(code);
+            let hint = kernel_status_hint(code);
             return Err(McError::Launch(format!(
-                "kernel {kernel} reported error status {code} at lane {idx}"
+                "kernel {kernel} reported error status {name} ({code}) \
+                 at lane {idx}; hint: {hint}"
             )));
         }
     }
@@ -1514,7 +1653,17 @@ impl<'a> GpuLaunch<'a> {
         // block dimensions satisfied `self.desc` rules without overflowing `u32`,
         // and all pushed device buffers are owned by the caller for `launch`.
         unsafe { self.args.launch(cfg) }.map_err(|e| {
-            McError::Launch(format!("CUDA launch {} failed: {e:?}", self.desc.name))
+            let dev = stream_device_label(self.stream);
+            let (gx, gy, gz) = cfg.grid_dim;
+            let (bx, by, bz) = cfg.block_dim;
+            let smem = cfg.shared_mem_bytes;
+            McError::Launch(format!(
+                "CUDA launch {} failed on {dev} \
+                 grid=({gx},{gy},{gz}) block=({bx},{by},{bz}) \
+                 shared_mem_bytes={smem}: {e}; \
+                 hint: set ATOME_CUDA_SYNC_CHECK=1 for synchronous localization",
+                self.desc.name
+            ))
         })?;
         // ---------------------------------- UNSAFE ---------------------------------- //
         if cuda_sync_enabled() {
@@ -1611,6 +1760,36 @@ mod tests {
         );
         let _ = fs::remove_dir_all(&dir);
         Ok(())
+    }
+
+    #[test]
+    fn decode_kernel_status_covers_all_defined_codes() {
+        let expected = [
+            (0, "ok"),
+            (1, "k_err_xs_grid"),
+            (2, "k_err_xs_material"),
+            (3, "k_err_xs_energy"),
+            (4, "k_err_xs_values"),
+            (5, "k_err_rng_exhausted"),
+            (6, "k_err_majorant"),
+            (7, "k_err_invalid_zone"),
+            (8, "k_err_crossing_budget"),
+            (9, "k_err_invalid_hit"),
+            (10, "k_err_collision_budget"),
+            (11, "k_err_invalid_xs"),
+            (12, "k_err_invalid_nu"),
+            (13, "k_err_fission_unsupported"),
+            (14, "k_err_bad_flag"),
+            (15, "k_err_overflow"),
+            (16, "k_err_nonfinite_input"),
+            (17, "k_err_nonfinite_output"),
+            (18, "k_err_empty_reduction"),
+        ];
+        for (code, name) in expected {
+            assert_eq!(decode_kernel_status(code), name);
+        }
+        assert_eq!(decode_kernel_status(19), "unknown_status");
+        assert_eq!(decode_kernel_status(u32::MAX), "unknown_status");
     }
 
     #[test]

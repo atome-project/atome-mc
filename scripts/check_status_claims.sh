@@ -17,7 +17,7 @@ for f in doc/PROOF-LAYERS.md doc/BRIDGE-MAP.md doc/TESTING-AND-PROMOTION.md \
          doc/TODO.md doc/TCB-BOUNDARIES.md doc/OVERVIEW.md \
          doc/ARCHITECTURE-GUIDE.md README.md rocq/README.md; do
   if ! grep -qE "(^|[^0-9])${qed}${bt}? (Qeds|${bt}Qed|Qed\.)" "$f"; then
-    echo "check_status_claims: $f does not claim the live Qed. total ($qed)"
+    echo "check_status_claims: $f does not claim the live Qed. total ($qed)" >&2
     issues=$((issues + 1))
   fi
 done
@@ -28,7 +28,7 @@ for f in doc/PROOF-LAYERS.md doc/BRIDGE-MAP.md doc/TESTING-AND-PROMOTION.md \
          doc/TODO.md doc/TCB-BOUNDARIES.md doc/OVERVIEW.md \
          doc/ARCHITECTURE-GUIDE.md README.md rocq/README.md; do
   if ! grep -qE "(^|[^0-9])${theorems}(/${theorems})?${bt}?[[:space:]-]+(audited |headline |closed )?theorem|${theorems}/${theorems}" "$f"; then
-    echo "check_status_claims: $f does not claim the live audited theorem count ($theorems)"
+    echo "check_status_claims: $f does not claim the live audited theorem count ($theorems)" >&2
     issues=$((issues + 1))
   fi
 done
@@ -38,7 +38,7 @@ kani="$( { grep -h '#\[kani::proof\]' crates/*/src/kani_harnesses.rs || true; } 
 for f in README.md CHANGELOG.md doc/PROOF-LAYERS.md doc/BRIDGE-MAP.md \
          doc/TESTING-AND-PROMOTION.md doc/TODO.md doc/TCB-BOUNDARIES.md; do
   if ! grep -q "${kani}/${kani}" "$f"; then
-    echo "check_status_claims: $f does not claim ${kani}/${kani} Kani harnesses"
+    echo "check_status_claims: $f does not claim ${kani}/${kani} Kani harnesses" >&2
     issues=$((issues + 1))
   fi
 done
@@ -46,14 +46,14 @@ done
 # 4. Bridge-map row count vs its own locked Count line.
 rows="$(grep -cE '^\| MC-[A-Z]+-[0-9]+' doc/BRIDGE-MAP.md || true)"
 if ! grep -q "\*\*Count:\*\* ${rows} rows" doc/BRIDGE-MAP.md; then
-  echo "check_status_claims: BRIDGE-MAP Count line != live row count ($rows)"
+  echo "check_status_claims: BRIDGE-MAP Count line != live row count ($rows)" >&2
   issues=$((issues + 1))
 fi
 
 # 5. Coverage floor consistency between script lock and TESTING doc.
 floor="$(grep -E '^FLOOR=' scripts/check_coverage_floor.sh | cut -d= -f2)"
 if ! grep -q "${floor}%" doc/TESTING-AND-PROMOTION.md; then
-  echo "check_status_claims: TESTING doc does not state the ${floor}% coverage floor"
+  echo "check_status_claims: TESTING doc does not state the ${floor}% coverage floor" >&2
   issues=$((issues + 1))
 fi
 
@@ -63,7 +63,7 @@ for f in README.md verif/README.md doc/PROOF-LAYERS.md doc/BRIDGE-MAP.md \
          doc/TESTING-AND-PROMOTION.md doc/TODO.md doc/TCB-BOUNDARIES.md \
          doc/ROADMAP.md; do
   if ! grep -q "/${coma}" "$f"; then
-    echo "check_status_claims: $f does not reference the live Creusot .coma total (/$coma)"
+    echo "check_status_claims: $f does not reference the live Creusot .coma total (/$coma)" >&2
     issues=$((issues + 1))
   fi
 done
@@ -71,13 +71,13 @@ done
 cwarn="$(grep -E '^EXPECTED_TOTAL=' scripts/check_creusot_warnings.sh | cut -d= -f2)"
 for f in README.md verif/README.md doc/PROOF-LAYERS.md doc/TESTING-AND-PROMOTION.md; do
   if ! grep -q "${cwarn}/${cwarn}" "$f"; then
-    echo "check_status_claims: $f does not state the ${cwarn}/${cwarn} Creusot warning lock"
+    echo "check_status_claims: $f does not state the ${cwarn}/${cwarn} Creusot warning lock" >&2
     issues=$((issues + 1))
   fi
 done
 
 if [[ "$issues" -gt 0 ]]; then
-  echo "check_status_claims: $issues drifted claim(s) — update docs after review"
+  echo "check_status_claims: $issues drifted claim(s) — update docs after review" >&2
   exit 1
 fi
 echo "check_status_claims: OK (qed=$qed theorems=$theorems kani=$kani rows=$rows floor=$floor coma=$coma cwarn=$cwarn)"

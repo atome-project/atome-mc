@@ -9,15 +9,19 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 if ! command -v cargo-llvm-cov >/dev/null 2>&1; then
+  if [[ "${ATOME_REQUIRE_COVERAGE:-0}" == "1" ]]; then
+    echo "check_coverage_floor: error — cargo-llvm-cov not installed and ATOME_REQUIRE_COVERAGE=1" >&2
+    exit 1
+  fi
   echo "check_coverage_floor: note — cargo-llvm-cov not installed; skipping"
   exit 0
 fi
 
 FLOOR=85.94
 
-total_line="$(cargo llvm-cov --workspace --summary-only 2>/dev/null | grep '^TOTAL' || true)"
+total_line="$(cargo llvm-cov --workspace --summary-only | grep '^TOTAL' || true)"
 if [[ -z "$total_line" ]]; then
-  echo "check_coverage_floor: could not read llvm-cov TOTAL line"
+  echo "check_coverage_floor: could not read llvm-cov TOTAL line" >&2
   exit 1
 fi
 
@@ -27,7 +31,7 @@ pct="$(echo "$total_line" | grep -oE '[0-9]+\.[0-9]+%' | head -1 | tr -d '%')"
 echo "check_coverage_floor: measured ${pct}% (floor ${FLOOR}%)"
 
 if awk -v p="$pct" -v f="$FLOOR" 'BEGIN { exit !(p < f) }'; then
-  echo "check_coverage_floor: REGRESSION — below floor"
+  echo "check_coverage_floor: REGRESSION — below floor" >&2
   exit 1
 fi
 if awk -v p="$pct" -v f="$FLOOR" 'BEGIN { exit !(p > f) }'; then

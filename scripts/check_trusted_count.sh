@@ -10,7 +10,7 @@ EXPECTED=0
 count="$( { grep -rn --include='*.rs' '#\[trusted\]' crates/ 2>/dev/null || true; } | wc -l | tr -d '[:space:]')"
 
 if [[ "$count" != "$EXPECTED" ]]; then
-  echo "check_trusted_count: drift — expected $EXPECTED, found $count"
+  echo "check_trusted_count: drift — expected $EXPECTED, found $count" >&2
   exit 1
 fi
 echo "check_trusted_count: OK ($count/$EXPECTED)"

@@ -23,8 +23,8 @@ EXPECTED_EXTERN=0
 log="$(mktemp)"
 trap 'rm -f "$log"' EXIT
 if ! cargo creusot -p atome-mc-kernel --dry-run-why3find >"$log" 2>&1; then
-  echo "check_creusot_warnings: creusot frontend FAILED (compile error)"
-  tail -5 "$log"
+  echo "check_creusot_warnings: creusot frontend FAILED (compile error)" >&2
+  tail -20 "$log" >&2
   exit 1
 fi
 
@@ -32,8 +32,8 @@ total="$( { grep '^warning: ' "$log" | grep -v 'generated [0-9]* warning' || tru
 extern="$( { grep -c 'calling external function' "$log" || true; } | tr -d '[:space:]')"
 
 if [[ "$total" != "$EXPECTED_TOTAL" || "$extern" != "$EXPECTED_EXTERN" ]]; then
-  echo "check_creusot_warnings: drift — expected total=$EXPECTED_TOTAL extern=$EXPECTED_EXTERN, found total=$total extern=$extern"
-  echo "  update the lock only after a reviewed change (decreases mean contracts landed)"
+  echo "check_creusot_warnings: drift — expected total=$EXPECTED_TOTAL extern=$EXPECTED_EXTERN, found total=$total extern=$extern" >&2
+  echo "  update the lock only after a reviewed change (decreases mean contracts landed)" >&2
   exit 1
 fi
 echo "check_creusot_warnings: OK (total=$total/$EXPECTED_TOTAL extern=$extern/$EXPECTED_EXTERN)"

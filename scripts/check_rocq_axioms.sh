@@ -11,9 +11,18 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 strict=0
-if [[ "${1:-}" == "--strict" ]]; then
-  strict=1
-fi
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --strict)
+      strict=1
+      ;;
+    *)
+      echo "check_rocq_axioms: unknown option: $1 (usage: $0 [--strict])" >&2
+      exit 2
+      ;;
+  esac
+  shift
+done
 
 issues=0
 shopt -s nullglob
@@ -27,20 +36,20 @@ kw='^[[:space:]]*(Admitted|admit|Abort|Axiom|Parameter|Conjecture)\b'
 
 for f in "${files[@]}"; do
   if grep -nE "$kw" "$f" >/dev/null 2>&1; then
-    echo "$f: unproved statement at code position:"
-    grep -nE "$kw" "$f"
+    echo "$f: unproved statement at code position:" >&2
+    grep -nE "$kw" "$f" >&2
     issues=$((issues + 1))
   fi
   if [[ "$strict" -eq 1 ]]; then
     if ! grep -qE '^[[:space:]]*Qed\.' "$f"; then
-      echo "$f: --strict requires a code-position Qed. (proofs pending)"
+      echo "$f: --strict requires a code-position Qed. (proofs pending)" >&2
       issues=$((issues + 1))
     fi
   fi
 done
 
 if [[ "$issues" -gt 0 ]]; then
-  echo "check_rocq_axioms: $issues issue(s)"
+  echo "check_rocq_axioms: $issues issue(s)" >&2
   exit 1
 fi
 echo "check_rocq_axioms: OK (${#files[@]} files, strict=$strict)"
