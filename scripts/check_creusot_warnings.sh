@@ -9,6 +9,10 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 if ! command -v cargo-creusot >/dev/null 2>&1; then
+  if [[ "${ATOME_REQUIRE_CREUSOT:-0}" == "1" ]]; then
+    echo "error: cargo-creusot not found in PATH and ATOME_REQUIRE_CREUSOT=1" >&2
+    exit 1
+  fi
   echo "check_creusot_warnings: note — cargo-creusot not installed; skipping"
   exit 0
 fi

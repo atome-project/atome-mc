@@ -5,41 +5,68 @@ on:
   schedule:
     - cron: "0 6 * * 1"
   workflow_dispatch:
+    inputs:
+      run_gpu:
+        description: "Also run self-hosted GPU parity & compute-sanitizer job"
+        type: boolean
+        required: false
+        default: false
 
 jobs:
-  proof-replay:
-    name: weekly Creusot / Kani / Rocq replay
+  rocq-replay:
+    name: Weekly Rocq 9.3.1 / Flocq 4.2.2 Replay
     runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/atome-project/rocq:9.3.1
+    env:
+      ATOME_REQUIRE_ROCQ: "1"
     steps:
       - uses: actions/checkout@v6
-      - uses: dtolnay/rust-toolchain@stable
-      # Toolchain-guarded replay: skip with a note when the runner
-      # lacks the toolchain (mirrors the scripts' guard discipline)
-      # instead of firing red on every scheduled run.
-      - name: Creusot replay
-        run: |
-          if command -v cargo-creusot >/dev/null 2>&1; then make creusot;
-          else echo "skip: cargo-creusot absent on this runner"; fi
-      - name: Kani replay
-        run: |
-          if command -v cargo-kani >/dev/null 2>&1; then make kani;
-          else echo "skip: cargo-kani absent on this runner"; fi
-      - name: Rocq replay
-        run: |
-          if command -v opam >/dev/null 2>&1 && \
-             grep -qx atome-rocq <<< "$(opam switch list --color=never --short 2>/dev/null || true)"; then
-            make rocq
-          else echo "skip: atome-rocq opam switch absent on this runner"; fi
+      - run: |
+          make check-rocq-switch
+          make rocq
+          make check-axioms-strict
+          make check-assumptions
+          make check-bridge-map
+
+  creusot-replay:
+    name: Weekly Creusot 0.16 / Why3 Replay
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/atome-project/creusot-why3:0.16
+    env:
+      ATOME_REQUIRE_CREUSOT: "1"
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          make creusot
+          make check-creusot-warnings
+
+  faial-drf:
+    name: Weekly Faial Static DRF Check
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/atome-project/faial-drf:2026.12
+    env:
+      ATOME_REQUIRE_FAIAL: "1"
+    steps:
+      - uses: actions/checkout@v6
+      - run: make faial-drf
+
+  kani-verify:
+    name: Weekly Kani 0.68.0 Replay (19/19)
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/atome-project/kani:0.68
+    steps:
+      - uses: actions/checkout@v6
+      - run: make kani
 
   gpu-parity-and-sanitizers:
     name: GPU parity harness + compute-sanitizer + benchmarks
-    # Activates at MC-5 on self-hosted GPU runners (sm_120 primary;
-    # sm_90 / L4 secondary — benchmark infra mirrors
-    # atome-results/benchmarks/results_gpu/).
+    if: ${{ vars.ENABLE_SELF_HOSTED_GPU == 'true' || (github.event_name == 'workflow_dispatch' && inputs.run_gpu == true) }}
     runs-on: [self-hosted, gpu]
     steps:
       - uses: actions/checkout@v6
       - run: make cuda-check
       - run: make cuda-sanitize
-      # MC-6: add benchmark runners + ncu roofline capture here
-      # (throughput vs the 13,400 / 3,252 p/s VPS baseline).
