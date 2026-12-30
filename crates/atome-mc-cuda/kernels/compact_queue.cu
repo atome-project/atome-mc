@@ -227,7 +227,7 @@ extern "C" __global__ __launch_bounds__(256, 2) void compact_queue_block_scan(
         }
     }
 
-#ifdef __CUDACC__
+#if defined(__CUDACC__) && !defined(__clang__)
     // GPU fast path: warp-level __ballot_sync + __popc (single __syncthreads,
     // zero bank conflicts, bit-identical exclusive prefix sums to Blelloch).
     __shared__ atome_mc::uint32_t s_warp_totals[8];

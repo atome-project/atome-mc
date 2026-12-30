@@ -29,12 +29,65 @@ fi
 
 if command -v faial-drf >/dev/null 2>&1; then
   failed=0
+  run_split_compact_queue() {
+    local f="$1"
+    local rel="$2"
+    echo "==> faial-drf --list-kernels ${rel}"
+    local listed=()
+    local k
+    while IFS= read -r k; do
+      if [[ -n "${k}" ]]; then
+        listed+=("${k}")
+      fi
+    done < <(faial-drf --list-kernels "${f}")
+    if [[ "${#listed[@]}" -eq 0 ]]; then
+      echo "FAIL: faial-drf --list-kernels returned empty for ${rel}" >&2
+      failed=1
+      return
+    fi
+
+    local req found
+    for req in compact_queue_block_scan compact_queue_scan_blocks compact_queue; do
+      found=0
+      for k in "${listed[@]}"; do
+        if [[ "${k}" == "${req}" ]]; then
+          found=1
+          break
+        fi
+      done
+      if [[ "${found}" -ne 1 ]]; then
+        echo "FAIL: expected kernel '${req}' missing from ${rel}" >&2
+        failed=1
+      fi
+    done
+
+    for k in "${listed[@]}"; do
+      if [[ "${k}" == "compact_queue" ]]; then
+        echo "==> faial-drf --find-true-dr --kernel ${k} ${rel}"
+        if ! faial-drf --find-true-dr --kernel "${k}" "${f}"; then
+          echo "FAIL: faial-drf --find-true-dr rejected ${rel}:${k}" >&2
+          failed=1
+        fi
+      else
+        echo "==> faial-drf --kernel ${k} ${rel}"
+        if ! faial-drf --kernel "${k}" "${f}"; then
+          echo "FAIL: faial-drf rejected ${rel}:${k}" >&2
+          failed=1
+        fi
+      fi
+    done
+  }
+
   for f in "${cu_files[@]}"; do
     rel="${f#"${ROOT_DIR}/"}"
-    echo "==> faial-drf ${rel}"
-    if ! faial-drf "${f}"; then
-      echo "FAIL: faial-drf rejected ${rel}" >&2
-      failed=1
+    if [[ "${rel}" == "crates/atome-mc-cuda/kernels/compact_queue.cu" ]]; then
+      run_split_compact_queue "${f}" "${rel}"
+    else
+      echo "==> faial-drf ${rel}"
+      if ! faial-drf "${f}"; then
+        echo "FAIL: faial-drf rejected ${rel}" >&2
+        failed=1
+      fi
     fi
   done
   if [[ "${failed}" -ne 0 ]]; then
