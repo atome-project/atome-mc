@@ -30,6 +30,8 @@
 //!   deterministic, fail-closed, zero-allocation prefix-sum gathering
 //!   matching [`atome_mc_kernel::compact::Compactor`].
 
+use std::cell::RefCell;
+
 use atome_mc_kernel::compact::CompactionPlan;
 use atome_mc_kernel::error::McError;
 use atome_mc_kernel::geometry::{Direction, Point};
@@ -290,13 +292,50 @@ fn try_alloc_vec<T>(cap: usize) -> Result<Vec<T>, McError> {
 }
 
 /// Chunk size for stack-buffered zero-allocation `SoA` compaction.
-const GATHER_CHUNK: usize = 256;
+const GATHER_CHUNK: usize = 512;
+
+thread_local! {
+    /// Thread-local reusable index/count scratch for zero-allocation compaction.
+    static COMPACT_SCRATCH: RefCell<(Vec<u16>, Vec<u16>)> =
+        const { RefCell::new((Vec::new(), Vec::new())) };
+}
+
+/// Fills `kept_rel` branchlessly with kept indices in `0..keep_chunk.len()`,
+/// returning the kept count `k`.
+#[inline]
+fn fill_kept_rel_from_keep(keep_chunk: &[bool], kept_rel: &mut [u16; GATHER_CHUNK]) -> usize {
+    let mut k = 0_usize;
+    for (rel, &flag) in keep_chunk.iter().enumerate() {
+        if let Some(slot) = kept_rel.get_mut(k) {
+            *slot = u16::try_from(rel).unwrap_or(0);
+        }
+        k += usize::from(flag);
+    }
+    k
+}
+
+/// Fills `kept_rel` branchlessly from prefix-sum `offsets` (`base..=end`).
+#[inline]
+fn fill_kept_rel_from_offsets(
+    off_chunk: &[u32],
+    kept_rel: &mut [u16; GATHER_CHUNK],
+) -> usize {
+    let mut k = 0_usize;
+    for (rel, pair) in off_chunk.windows(2).enumerate() {
+        let kept = matches!((pair.first(), pair.get(1)), (Some(&a), Some(&b)) if b > a);
+        if let Some(slot) = kept_rel.get_mut(k) {
+            *slot = u16::try_from(rel).unwrap_or(0);
+        }
+        k += usize::from(kept);
+    }
+    k
+}
 
 /// Gathers kept elements from one `SoA` lane block using precomputed relative
-/// indices (`0..GATHER_CHUNK`) with zero inner-loop flag branches and
-/// `TrustedLen` `Vec::extend` (single capacity check per chunk).
+/// indices (`0..GATHER_CHUNK`) with `TrustedLen` `Vec::extend` (single capacity
+/// check per chunk and zero per-element flag branches).
 #[inline]
-fn gather_lane_chunk<T: Copy>(src_chunk: &[T], kept_rel: &[u8], dst: &mut Vec<T>) {
+fn gather_lane_chunk<T: Copy>(src_chunk: &[T], kept_rel: &[u16], dst: &mut Vec<T>) {
     let Some(&fallback) = src_chunk.first() else {
         return;
     };
@@ -312,6 +351,30 @@ fn gather_lane_chunk<T: Copy>(src_chunk: &[T], kept_rel: &[u8], dst: &mut Vec<T>
             .iter()
             .map(|&rel| src_chunk.get(usize::from(rel)).copied().unwrap_or(fallback)),
     );
+}
+
+/// Pre-allocated destination slice write using `kept_rel` over a chunk, avoiding
+/// `FilterMap` capacity checks while keeping lane access sequential.
+#[inline]
+fn compact_lane_with_table<T: Copy>(
+    src: &[T],
+    chunks: &[u16],
+    counts: &[u16],
+    dst: &mut Vec<T>,
+) {
+    let mut base = 0_usize;
+    let mut tbl_off = 0_usize;
+    for &cnt_u16 in counts {
+        let cnt = usize::from(cnt_u16);
+        let end = (base + GATHER_CHUNK).min(src.len());
+        if let (Some(src_chunk), Some(kept_rel)) =
+            (src.get(base..end), chunks.get(tbl_off..tbl_off + cnt))
+        {
+            gather_lane_chunk(src_chunk, kept_rel, dst);
+        }
+        tbl_off += cnt;
+        base = end;
+    }
 }
 
 /// Compacts one `SoA` lane in place using `keep` without heap allocation,
@@ -635,28 +698,43 @@ impl ParticleBank {
         }
 
         dst.clear();
-        let mut kept_rel = [0_u8; GATHER_CHUNK];
-        let mut base = 0_usize;
-        while base < active {
-            let end = (base + GATHER_CHUNK).min(active);
-            let mut k = 0_usize;
-            if let Some(keep_chunk) = keep.get(base..end) {
-                for (rel, &flag) in keep_chunk.iter().enumerate() {
-                    if flag {
-                        if let Some(slot) = kept_rel.get_mut(k) {
-                            *slot = u8::try_from(rel).unwrap_or(0);
-                        }
-                        k += 1;
-                    }
+        let active_keep = keep.get(..active).unwrap_or(keep);
+        let n_chunks = active.div_ceil(GATHER_CHUNK);
+        let kept_usize = usize::try_from(kept).unwrap_or(0);
+        let mut run = |tbl: &mut Vec<u16>, counts: &mut Vec<u16>| {
+            tbl.clear();
+            counts.clear();
+            if tbl.capacity() < kept_usize {
+                tbl.reserve(kept_usize - tbl.capacity());
+            }
+            if counts.capacity() < n_chunks {
+                counts.reserve(n_chunks - counts.capacity());
+            }
+            let mut chunk_buf = [0_u16; GATHER_CHUNK];
+            let mut base = 0_usize;
+            while base < active {
+                let end = (base + GATHER_CHUNK).min(active);
+                let k = active_keep
+                    .get(base..end)
+                    .map_or(0, |kc| fill_kept_rel_from_keep(kc, &mut chunk_buf));
+                counts.push(u16::try_from(k).unwrap_or(0));
+                if let Some(indices) = chunk_buf.get(..k) {
+                    tbl.extend_from_slice(indices);
                 }
+                base = end;
             }
-            if let Some(indices) = kept_rel.get(..k)
-                && !indices.is_empty()
-            {
-                self.gather_block_into(base, end, indices, dst);
+            self.compact_all_lanes_with_table(active, tbl, counts, dst);
+        };
+        COMPACT_SCRATCH.with(|cell| {
+            if let Ok(mut guard) = cell.try_borrow_mut() {
+                let (tbl, counts) = &mut *guard;
+                run(tbl, counts);
+            } else {
+                let mut tbl = Vec::with_capacity(kept_usize);
+                let mut counts = Vec::with_capacity(n_chunks);
+                run(&mut tbl, &mut counts);
             }
-            base = end;
-        }
+        });
         dst.len = kept;
         Ok(kept)
     }
@@ -687,83 +765,183 @@ impl ParticleBank {
         }
 
         dst.clear();
-        let mut kept_rel = [0_u8; GATHER_CHUNK];
-        let mut base = 0_usize;
-        while base < active {
-            let end = (base + GATHER_CHUNK).min(active);
-            let mut k = 0_usize;
-            if let Some(off_chunk) = plan.offsets.get(base..=end) {
-                for (rel, pair) in off_chunk.windows(2).enumerate() {
-                    if let (Some(&a), Some(&b)) = (pair.first(), pair.get(1))
-                        && b > a
-                    {
-                        if let Some(slot) = kept_rel.get_mut(k) {
-                            *slot = u8::try_from(rel).unwrap_or(0);
-                        }
-                        k += 1;
-                    }
+        let n_chunks = active.div_ceil(GATHER_CHUNK);
+        let kept_usize = usize::try_from(plan.kept).unwrap_or(0);
+        let mut run = |tbl: &mut Vec<u16>, counts: &mut Vec<u16>| {
+            tbl.clear();
+            counts.clear();
+            if tbl.capacity() < kept_usize {
+                tbl.reserve(kept_usize - tbl.capacity());
+            }
+            if counts.capacity() < n_chunks {
+                counts.reserve(n_chunks - counts.capacity());
+            }
+            let mut chunk_buf = [0_u16; GATHER_CHUNK];
+            let mut base = 0_usize;
+            while base < active {
+                let end = (base + GATHER_CHUNK).min(active);
+                let k = plan
+                    .offsets
+                    .get(base..=end)
+                    .map_or(0, |oc| fill_kept_rel_from_offsets(oc, &mut chunk_buf));
+                counts.push(u16::try_from(k).unwrap_or(0));
+                if let Some(indices) = chunk_buf.get(..k) {
+                    tbl.extend_from_slice(indices);
                 }
+                base = end;
             }
-            if let Some(indices) = kept_rel.get(..k)
-                && !indices.is_empty()
-            {
-                self.gather_block_into(base, end, indices, dst);
+            self.compact_all_lanes_with_table(active, tbl, counts, dst);
+        };
+        COMPACT_SCRATCH.with(|cell| {
+            if let Ok(mut guard) = cell.try_borrow_mut() {
+                let (tbl, counts) = &mut *guard;
+                run(tbl, counts);
+            } else {
+                let mut tbl = Vec::with_capacity(kept_usize);
+                let mut counts = Vec::with_capacity(n_chunks);
+                run(&mut tbl, &mut counts);
             }
-            base = end;
-        }
+        });
         dst.len = plan.kept;
         Ok(plan.kept)
     }
 
-    /// Gathers one `<= 256`-lane L1-resident block across all 13 `SoA` lanes
-    /// using precomputed kept relative indices (zero per-lane flag branches).
+    /// Compacts all 13 `SoA` lanes one full lane at a time using a precomputed
+    /// branchless index table (`src` + `tbl` + `dst` = 3 streams instead of 26).
     #[inline]
-    fn gather_block_into(
+    fn compact_all_lanes_with_table(
         &self,
-        base: usize,
-        end: usize,
-        kept_rel: &[u8],
+        active: usize,
+        tbl: &[u16],
+        counts: &[u16],
         dst: &mut Self,
     ) {
-        if let Some(s) = self.x.get(base..end) {
-            gather_lane_chunk(s, kept_rel, &mut dst.x);
+        compact_lane_with_table(
+            self.x.get(..active).unwrap_or(&self.x),
+            tbl,
+            counts,
+            &mut dst.x,
+        );
+        compact_lane_with_table(
+            self.y.get(..active).unwrap_or(&self.y),
+            tbl,
+            counts,
+            &mut dst.y,
+        );
+        compact_lane_with_table(
+            self.z.get(..active).unwrap_or(&self.z),
+            tbl,
+            counts,
+            &mut dst.z,
+        );
+        compact_lane_with_table(
+            self.u.get(..active).unwrap_or(&self.u),
+            tbl,
+            counts,
+            &mut dst.u,
+        );
+        compact_lane_with_table(
+            self.v.get(..active).unwrap_or(&self.v),
+            tbl,
+            counts,
+            &mut dst.v,
+        );
+        compact_lane_with_table(
+            self.w.get(..active).unwrap_or(&self.w),
+            tbl,
+            counts,
+            &mut dst.w,
+        );
+        compact_lane_with_table(
+            self.energy.get(..active).unwrap_or(&self.energy),
+            tbl,
+            counts,
+            &mut dst.energy,
+        );
+        compact_lane_with_table(
+            self.weight.get(..active).unwrap_or(&self.weight),
+            tbl,
+            counts,
+            &mut dst.weight,
+        );
+        compact_lane_with_table(
+            self.material.get(..active).unwrap_or(&self.material),
+            tbl,
+            counts,
+            &mut dst.material,
+        );
+        compact_lane_with_table(
+            self.cell.get(..active).unwrap_or(&self.cell),
+            tbl,
+            counts,
+            &mut dst.cell,
+        );
+        compact_lane_with_table(
+            self.rng_base.get(..active).unwrap_or(&self.rng_base),
+            tbl,
+            counts,
+            &mut dst.rng_base,
+        );
+        compact_lane_with_table(
+            self.rng_stride.get(..active).unwrap_or(&self.rng_stride),
+            tbl,
+            counts,
+            &mut dst.rng_stride,
+        );
+        compact_lane_with_table(
+            self.rng_ctr.get(..active).unwrap_or(&self.rng_ctr),
+            tbl,
+            counts,
+            &mut dst.rng_ctr,
+        );
+    }
+
+    /// Appends a slice of particles atomically, writing lane-by-lane to keep
+    /// only two memory streams hot in L1D/dTLB instead of 13 concurrent pages.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`McError::Compaction`] on capacity overflow or if any particle
+    /// fails validation, leaving every lane untouched.
+    pub fn push_batch(&mut self, particles: &[Particle]) -> Result<u32, McError> {
+        let count = u32::try_from(particles.len())
+            .map_err(|_| McError::Compaction("batch length overflows u32".into()))?;
+        let next_len = self
+            .len
+            .checked_add(count)
+            .ok_or_else(|| McError::Compaction("bank length overflow".into()))?;
+        if next_len > self.capacity {
+            return Err(McError::Compaction(format!(
+                "particle bank capacity {} exhausted for batch of {count}",
+                self.capacity
+            )));
         }
-        if let Some(s) = self.y.get(base..end) {
-            gather_lane_chunk(s, kept_rel, &mut dst.y);
+        for p in particles {
+            validate_particle(p)?;
         }
-        if let Some(s) = self.z.get(base..end) {
-            gather_lane_chunk(s, kept_rel, &mut dst.z);
+        let first_lane = self.len;
+        let mut base = 0_usize;
+        while base < particles.len() {
+            let end = (base + GATHER_CHUNK).min(particles.len());
+            if let Some(chunk) = particles.get(base..end) {
+                self.x.extend(chunk.iter().map(|p| p.position.x));
+                self.y.extend(chunk.iter().map(|p| p.position.y));
+                self.z.extend(chunk.iter().map(|p| p.position.z));
+                self.u.extend(chunk.iter().map(|p| p.direction.u));
+                self.v.extend(chunk.iter().map(|p| p.direction.v));
+                self.w.extend(chunk.iter().map(|p| p.direction.w));
+                self.energy.extend(chunk.iter().map(|p| p.energy));
+                self.weight.extend(chunk.iter().map(|p| p.weight));
+                self.material.extend(chunk.iter().map(|p| p.material));
+                self.cell.extend(chunk.iter().map(|p| p.cell));
+                self.rng_base.extend(chunk.iter().map(|p| p.rng_base));
+                self.rng_stride.extend(chunk.iter().map(|p| p.rng_stride));
+                self.rng_ctr.extend(chunk.iter().map(|p| p.rng_ctr));
+            }
+            base = end;
         }
-        if let Some(s) = self.u.get(base..end) {
-            gather_lane_chunk(s, kept_rel, &mut dst.u);
-        }
-        if let Some(s) = self.v.get(base..end) {
-            gather_lane_chunk(s, kept_rel, &mut dst.v);
-        }
-        if let Some(s) = self.w.get(base..end) {
-            gather_lane_chunk(s, kept_rel, &mut dst.w);
-        }
-        if let Some(s) = self.energy.get(base..end) {
-            gather_lane_chunk(s, kept_rel, &mut dst.energy);
-        }
-        if let Some(s) = self.weight.get(base..end) {
-            gather_lane_chunk(s, kept_rel, &mut dst.weight);
-        }
-        if let Some(s) = self.material.get(base..end) {
-            gather_lane_chunk(s, kept_rel, &mut dst.material);
-        }
-        if let Some(s) = self.cell.get(base..end) {
-            gather_lane_chunk(s, kept_rel, &mut dst.cell);
-        }
-        if let Some(s) = self.rng_base.get(base..end) {
-            gather_lane_chunk(s, kept_rel, &mut dst.rng_base);
-        }
-        if let Some(s) = self.rng_stride.get(base..end) {
-            gather_lane_chunk(s, kept_rel, &mut dst.rng_stride);
-        }
-        if let Some(s) = self.rng_ctr.get(base..end) {
-            gather_lane_chunk(s, kept_rel, &mut dst.rng_ctr);
-        }
+        self.len = next_len;
+        Ok(first_lane)
     }
 
     /// Updates a lane's position after validating finiteness.
@@ -1246,6 +1424,54 @@ mod tests {
                 .map_err(|_| McError::Compaction("idx overflow".into()))?;
             assert_eq!(dst.get(lane).as_ref(), Some(exp));
         }
+        Ok(())
+    }
+
+    #[test]
+    fn push_batch_matches_push_and_fails_closed() -> Result<(), McError> {
+        let mut batch_bank = ParticleBank::with_capacity(8)?;
+        let mut single_bank = ParticleBank::with_capacity(8)?;
+        let mut batch = Vec::new();
+        for i in 0..6 {
+            let p = sample_particle(i)?;
+            single_bank.push(&p)?;
+            batch.push(p);
+        }
+        assert_eq!(batch_bank.push_batch(&batch)?, 0);
+        assert_eq!(batch_bank, single_bank);
+
+        // Overflow fails closed without mutating any lane.
+        let before = batch_bank.clone();
+        assert!(batch_bank.push_batch(&batch).is_err());
+        assert_eq!(batch_bank, before);
+
+        // Invalid particle anywhere in the batch fails closed atomically.
+        let mut empty = ParticleBank::with_capacity(8)?;
+        let mut bad = batch;
+        if let Some(slot) = bad.get_mut(3) {
+            slot.energy = -1.0;
+        }
+        assert!(empty.push_batch(&bad).is_err());
+        assert!(empty.is_empty());
+
+        // Plan compaction matches keep compaction bitwise.
+        let keep = [true, false, true, true, false, true];
+        let mut offsets = Vec::with_capacity(keep.len() + 1);
+        offsets.push(0_u32);
+        let mut acc = 0_u32;
+        for &flag in &keep {
+            acc += u32::from(flag);
+            offsets.push(acc);
+        }
+        let plan = CompactionPlan { offsets, kept: acc };
+        let mut dst_keep = ParticleBank::with_capacity(8)?;
+        let mut dst_plan = ParticleBank::with_capacity(8)?;
+        assert_eq!(batch_bank.compact_into(&keep, &mut dst_keep)?, acc);
+        assert_eq!(
+            batch_bank.compact_into_with_plan(&plan, &mut dst_plan)?,
+            acc
+        );
+        assert_eq!(dst_keep, dst_plan);
         Ok(())
     }
 }

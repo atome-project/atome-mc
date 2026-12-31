@@ -85,16 +85,10 @@ fn bench_particle_bank() -> Result<(), McError> {
         let host_alloc_bytes = src.allocated_lane_capacity() * BYTES_PER_NEUTRON;
         let host_b_per_n = host_alloc_bytes / n_usize;
 
-        let mut push_times = Vec::with_capacity(iters);
-        let mut compact_times = Vec::with_capacity(iters);
-        let mut kept_last = 0_u32;
-
-        for run in 0..(iters + 3) {
-            let t0 = Instant::now();
-            src.clear();
-            for i in 0..n {
+        let particles: Vec<Particle> = (0..n)
+            .map(|i| {
                 let f = f64::from(i);
-                let p = Particle {
+                Particle {
                     position: Point::new(f * 1.0e-3, f * 2.0e-3, 0.0),
                     direction: dir.clone(),
                     energy: 1.0e5 + f * 10.0,
@@ -104,8 +98,20 @@ fn bench_particle_bank() -> Result<(), McError> {
                     rng_base: u64::from(i) * 64,
                     rng_stride: 64,
                     rng_ctr: 0,
-                };
-                let _ = src.push(black_box(&p))?;
+                }
+            })
+            .collect();
+
+        let mut push_times = Vec::with_capacity(iters);
+        let mut push_batch_times = Vec::with_capacity(iters);
+        let mut compact_times = Vec::with_capacity(iters);
+        let mut kept_last = 0_u32;
+
+        for run in 0..(iters + 3) {
+            let t0 = Instant::now();
+            src.clear();
+            for p in &particles {
+                let _ = src.push(black_box(p))?;
             }
             let dt_push = t0.elapsed();
 
@@ -114,13 +120,20 @@ fn bench_particle_bank() -> Result<(), McError> {
             let dt_compact = t1.elapsed();
             black_box(dst.len());
 
+            let tb = Instant::now();
+            src.clear();
+            let _ = src.push_batch(black_box(&particles))?;
+            let dt_push_batch = tb.elapsed();
+
             if run >= 3 {
                 push_times.push(dt_push);
+                push_batch_times.push(dt_push_batch);
                 compact_times.push(dt_compact);
             }
         }
 
         let med_push = median_duration(&mut push_times);
+        let med_push_batch = median_duration(&mut push_batch_times);
         let med_compact = median_duration(&mut compact_times);
         let total = med_push + med_compact;
         let digest = f64_slice_xor_digest(dst.energy_slice());
@@ -135,6 +148,11 @@ fn bench_particle_bank() -> Result<(), McError> {
             duration_ms(med_compact),
             m_per_sec(n_usize, med_compact),
             duration_ms(total),
+        );
+        println!(
+            "  n={n:<7} | push_batch={:.3} ms ({:.2} M/s)",
+            duration_ms(med_push_batch),
+            m_per_sec(n_usize, med_push_batch),
         );
     }
     Ok(())
