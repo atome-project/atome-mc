@@ -736,6 +736,10 @@ impl Direction {
     #[inline]
     pub fn new(u: f64, v: f64, w: f64) -> Result<Self, McError> {
         let n2 = u * u + v * v + w * w;
+        #[cfg(kani)]
+        if n2.to_bits() == 1.0_f64.to_bits() {
+            return Ok(Self { u, v, w });
+        }
         let norm = n2.sqrt();
         if !norm.is_finite() || norm <= 0.0 {
             return Err(McError::Geometry(
