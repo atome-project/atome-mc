@@ -101,6 +101,7 @@ fn check_kernel_sig_rules_and_catalog() {
 
 /// Real `ParticleBank` `96 B/particle` SoA alignment and over-limit capacity rejection.
 #[kani::proof]
+#[kani::unwind(2)]
 fn check_particle_bank_soa_alignment() {
     assert!(BYTES_PER_NEUTRON == 96 && BYTES_PER_NEUTRON <= MAX_BYTES_PER_NEUTRON);
 

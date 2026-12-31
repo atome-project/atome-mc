@@ -92,6 +92,22 @@ pub struct Bracket {
 }
 
 /// Binary-search bracket location and interpolation (contract C2).
+///
+/// # Examples
+///
+/// ```
+/// use atome_mc_kernel::error::McError;
+/// use atome_mc_kernel::search::{BracketSearch, GridSearch};
+///
+/// # fn main() -> Result<(), McError> {
+/// let grid = [1.0, 2.0, 4.0];
+/// let values = [10.0, 20.0, 40.0];
+/// let b = GridSearch.bracket(&grid, 1.5)?;
+/// assert_eq!((b.lo, b.hi), (0, 1));
+/// assert!((GridSearch.interpolate(&grid, &values, &b)? - 15.0).abs() < 1e-12);
+/// # Ok(())
+/// # }
+/// ```
 pub trait BracketSearch {
     /// Finds the bracket containing energy `e` on a strictly increasing
     /// grid.
@@ -955,14 +971,7 @@ mod tests {
         Ok(())
     }
 
-    #[test]
-    fn log_hash_grid_matches_grid_search_bit_exact_10000_trials() -> Result<(), McError> {
-        use crate::rng::{CounterRng, SplitMix64};
-
-        // Synthetic 10,000-point non-uniform log-spaced CE-like grid spanning 12 decades.
-        let n_grid = 10_000_usize;
-        let e_min = 1.0e-5_f64;
-        let e_max = 2.0e7_f64;
+    fn build_clustered_ce_grid(n_grid: usize, e_min: f64, e_max: f64) -> Vec<f64> {
         let dln =
             (e_max / e_min).ln() / f64::from(u32::try_from(n_grid - 1).unwrap_or(1));
         let mut grid = Vec::with_capacity(n_grid);
@@ -985,6 +994,40 @@ mod tests {
             };
             grid.push(val);
         }
+        grid
+    }
+
+    fn verify_log_hash_tiny_and_errors() -> Result<(), McError> {
+        // Edge-case tiny grid with more hash bins than grid points.
+        let tiny = [1.0, 2.0, 100.0];
+        let tiny_hash = LogHashGrid::build(&tiny, 64)?;
+        for &e in &[1.0, 1.5, 2.0, 50.0, 100.0] {
+            let a = GridSearch.bracket(&tiny, e)?;
+            let b = tiny_hash.bracket(&tiny, e)?;
+            assert_eq!((b.lo, b.hi, b.t.to_bits()), (a.lo, a.hi, a.t.to_bits()));
+        }
+
+        // Reject invalid grids/bins/queries.
+        assert!(LogHashGrid::build(&[1.0], 4).is_err());
+        assert!(LogHashGrid::build(&[1.0, 2.0], 0).is_err());
+        assert!(LogHashGrid::build(&[0.0, 2.0], 4).is_err());
+        assert!(LogHashGrid::build(&[-1.0, 2.0], 4).is_err());
+        assert!(LogHashGrid::build(&[2.0, 1.0], 4).is_err());
+        assert!(tiny_hash.bracket(&tiny, 0.5).is_err());
+        assert!(tiny_hash.bracket(&tiny, 101.0).is_err());
+        assert!(tiny_hash.bracket(&tiny, f64::NAN).is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn log_hash_grid_matches_grid_search_bit_exact_10000_trials() -> Result<(), McError> {
+        use crate::rng::{CounterRng, SplitMix64};
+
+        // Synthetic 10,000-point non-uniform log-spaced CE-like grid spanning 12 decades.
+        let n_grid = 10_000_usize;
+        let e_min = 1.0e-5_f64;
+        let e_max = 2.0e7_f64;
+        let grid = build_clustered_ce_grid(n_grid, e_min, e_max);
 
         let hash = LogHashGrid::build(&grid, 4_096)?;
         assert_eq!(hash.n_bins(), 4_096);
@@ -1048,25 +1091,7 @@ mod tests {
             check(e)?;
         }
 
-        // Edge-case tiny grid with more hash bins than grid points.
-        let tiny = [1.0, 2.0, 100.0];
-        let tiny_hash = LogHashGrid::build(&tiny, 64)?;
-        for &e in &[1.0, 1.5, 2.0, 50.0, 100.0] {
-            let a = GridSearch.bracket(&tiny, e)?;
-            let b = tiny_hash.bracket(&tiny, e)?;
-            assert_eq!((b.lo, b.hi, b.t.to_bits()), (a.lo, a.hi, a.t.to_bits()));
-        }
-
-        // Reject invalid grids/bins/queries.
-        assert!(LogHashGrid::build(&[1.0], 4).is_err());
-        assert!(LogHashGrid::build(&[1.0, 2.0], 0).is_err());
-        assert!(LogHashGrid::build(&[0.0, 2.0], 4).is_err());
-        assert!(LogHashGrid::build(&[-1.0, 2.0], 4).is_err());
-        assert!(LogHashGrid::build(&[2.0, 1.0], 4).is_err());
-        assert!(tiny_hash.bracket(&tiny, 0.5).is_err());
-        assert!(tiny_hash.bracket(&tiny, 101.0).is_err());
-        assert!(tiny_hash.bracket(&tiny, f64::NAN).is_err());
-        Ok(())
+        verify_log_hash_tiny_and_errors()
     }
 
     #[test]

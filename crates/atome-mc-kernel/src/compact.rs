@@ -62,6 +62,8 @@ pub struct CompactionPlan {
 
 /// Stateless compaction engine (contract C16).
 ///
+/// # Examples
+///
 /// ```
 /// use atome_mc_kernel::compact::{Compact, Compactor};
 /// use atome_mc_kernel::error::McError;

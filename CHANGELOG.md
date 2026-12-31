@@ -1,8 +1,13 @@
 # Changelog (`atome-mc`)
 
-All notable changes to `atome-mc` are documented here. Release numbering follows the milestone map in [`doc/ROADMAP.md`](doc/ROADMAP.md) and `../toward-mc.md`.
+All notable changes to `atome-mc` are documented here. Release numbering follows the milestone map in [`doc/ROADMAP.md`](doc/ROADMAP.md).
 
-## [0.2.0] - 2026-12-27
+## [0.2.0] - 2026-12-31
+
+### Performance & Hygiene (2026-12-31)
+- **CPU Pass 3 (Apple M2 PMU):** Eliminated write-allocate RFO and dTLB thrashing in host staging (`bank_push` `2.31×`, `bank_compact` `1.68×`, dTLB MPKI `-98.6%` to `0.38`, MemSpec `0.2 MPMI`, `4.41 IPC`, `0.9%` TMA Disc).
+- **L4 `sm_89` Pass 2 GPU cert:** `0`-spill compilation, `0`-hazard `compute-sanitizer` (memcheck/racecheck/synccheck/initcheck), and Faial DRF verification across physics-agnostic MC kernels.
+- **Error, logging & documentation hygiene:** Decoded CUDA kernel status with enriched diagnostics, routed script errors to stderr, and added crate-root doc-tests (`atome-mc-kernel` stays frozen at `0.1.0`).
 
 ### Changed
 - Bumped `atome-mc`, `atome-mc-adapter`, and `atome-mc-cuda` to `0.2.0`

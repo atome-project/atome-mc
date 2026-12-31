@@ -131,6 +131,21 @@ impl StreamRange {
 }
 
 /// Checked random-access allocation of disjoint history ranges.
+///
+/// # Examples
+///
+/// ```
+/// use atome_mc_kernel::error::McError;
+/// use atome_mc_kernel::rng::{Allocate, StreamAllocator};
+///
+/// # fn main() -> Result<(), McError> {
+/// let alloc = StreamAllocator::new(8, 4)?;
+/// let first = alloc.allocate(0, 0)?;
+/// let second = alloc.allocate(0, 1)?;
+/// assert_eq!(first.base() + first.stride(), second.base());
+/// # Ok(())
+/// # }
+/// ```
 #[cfg_attr(creusot, derive(creusot_std::prelude::DeepModel))]
 #[derive(Debug, Clone)]
 #[cfg_attr(not(creusot), derive(PartialEq, Eq))]
@@ -271,6 +286,21 @@ fn stream_ranges_disjoint(alloc: StreamAllocator, b1: u64, h1: u64, b2: u64, h2:
 /// State is private. [`SplitMix64::from_state`] creates an unbounded
 /// canonical generator for local sampling and known-answer tests;
 /// [`SplitMix64::from_range`] creates a seeded, bounded history stream.
+///
+/// # Examples
+///
+/// ```
+/// use atome_mc_kernel::error::McError;
+/// use atome_mc_kernel::rng::{CounterRng, SplitMix64};
+///
+/// # fn main() -> Result<(), McError> {
+/// let mut a = SplitMix64::from_state(42);
+/// let mut b = SplitMix64::from_state(42);
+/// assert_eq!(a.next_word()?, b.next_word()?);
+/// assert!((0.0..1.0).contains(&a.next_f64()?));
+/// # Ok(())
+/// # }
+/// ```
 #[cfg_attr(creusot, derive(creusot_std::prelude::DeepModel))]
 #[derive(Debug, Clone)]
 #[cfg_attr(not(creusot), derive(PartialEq, Eq))]

@@ -80,6 +80,23 @@ pub fn woodcock_majorant_dominates_lerp_real(
 // - majorant table section                                                           - //
 
 /// Majorant cross-section table over the unionized energy grid.
+///
+/// # Examples
+///
+/// ```
+/// use atome_mc_kernel::error::McError;
+/// use atome_mc_kernel::woodcock::Majorant;
+///
+/// # fn main() -> Result<(), McError> {
+/// let grid = [1.0, 10.0, 100.0];
+/// let mat_a = [0.2, 0.8, 0.3];
+/// let mat_b = [0.5, 0.4, 0.9];
+/// let maj = Majorant::from_tables(&grid, &[&mat_a, &mat_b])?;
+/// assert_eq!(maj.values, vec![0.5, 0.8, 0.9]);
+/// assert!(maj.at(5.5)? >= 0.5);
+/// # Ok(())
+/// # }
+/// ```
 #[cfg_attr(not(creusot), derive(Debug, Clone, PartialEq))]
 #[cfg_attr(creusot, derive(std::fmt::Debug, std::clone::Clone))]
 pub struct Majorant {
@@ -329,6 +346,42 @@ pub trait DeltaTracking {
 // - delta tracker implementation section                                             - //
 
 /// Delta tracker with deterministic-run diagnostics.
+///
+/// # Examples
+///
+/// ```
+/// use atome_mc_kernel::error::McError;
+/// use atome_mc_kernel::geometry::{Direction, Point};
+/// use atome_mc_kernel::rng::SplitMix64;
+/// use atome_mc_kernel::tracking::ParticleState;
+/// use atome_mc_kernel::woodcock::{
+///     DeltaStep, DeltaTracker, DeltaTracking, Majorant, TotalXs,
+/// };
+///
+/// struct UniformXs(f64);
+/// impl TotalXs for UniformXs {
+///     fn total(&self, _p: &Point, _e: f64) -> Result<f64, McError> {
+///         Ok(self.0)
+///     }
+/// }
+///
+/// # fn main() -> Result<(), McError> {
+/// let maj = Majorant::new(vec![1.0, 2.0], vec![2.0, 2.0])?;
+/// let mut particle = ParticleState::new(
+///     Point::new(0.0, 0.0, 0.0),
+///     Direction::new(1.0, 0.0, 0.0)?,
+///     1.5,
+///     1.0,
+///     0,
+/// )?;
+/// let mut rng = SplitMix64::from_state(7);
+/// let mut tracker = DeltaTracker::new();
+/// let step = tracker.step(&maj, &UniformXs(2.0), &mut particle, &mut rng, None)?;
+/// assert!(matches!(step, DeltaStep::Collision { .. }));
+/// assert_eq!(tracker.real_collisions(), 1);
+/// # Ok(())
+/// # }
+/// ```
 #[cfg_attr(not(creusot), derive(Debug, Clone, Default))]
 #[cfg_attr(
     creusot,
