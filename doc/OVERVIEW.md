@@ -3,8 +3,7 @@
 Directory structure, crate responsibilities, data flow, and engineering
 conventions of the `atome-mc` workspace (`3` member crates + root facade;
 physics-agnostic verified Monte Carlo substrate, zero nuclear/HDF5 deps).
-The full multi-milestone research plan lives in the monorepo at
-`../toward-mc.md`.
+For milestone status, see [`ROADMAP.md`](ROADMAP.md); for open tasks, see [`TODO.md`](TODO.md).
 
 ## Directory Structure
 

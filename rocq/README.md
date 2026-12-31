@@ -16,8 +16,7 @@ green across all `7` files and enforced in both `make check-all` and the CI
 ## Shared Locked Opam Switch (`atome-rocq`)
 
 All Atome repositories share the `atome-rocq` `opam` switch locked in
-[`atome-rocq.opam.switch`](atome-rocq.opam.switch) (isolated from
-`atome-ndgen`'s OxCaml switch). Override with `ROCQ_SWITCH=<name>` if needed.
+[`atome-rocq.opam.switch`](atome-rocq.opam.switch) (isolated from OxCaml switches). Override with `ROCQ_SWITCH=<name>` if needed.
 
 - **Mandatory base stack (`10/10` packages):** `rocq-core` (`9.3.1`),
   `rocq-runtime` (`9.3.1`), `rocq-prover` (`meta.1`), `rocq-stdlib` (`9.2.0`),

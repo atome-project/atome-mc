@@ -1,6 +1,6 @@
 # Changelog (`atome-mc`)
 
-All notable changes to `atome-mc` are documented here. Release numbering follows the milestone map in [`doc/ROADMAP.md`](doc/ROADMAP.md) and `../toward-mc.md`.
+All notable changes to `atome-mc` are documented here. Release numbering follows the milestone map in [`doc/ROADMAP.md`](doc/ROADMAP.md).
 
 ## [0.2.0] - 2026-12-27
 

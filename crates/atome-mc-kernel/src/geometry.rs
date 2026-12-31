@@ -190,6 +190,21 @@ pub enum Sense {
 }
 
 /// Plane surface: `a·x + b·y + c·z + d = 0`.
+///
+/// # Examples
+///
+/// ```
+/// use atome_mc_kernel::error::McError;
+/// use atome_mc_kernel::geometry::{Direction, Plane, Point, Surface, SurfaceKind};
+///
+/// # fn main() -> Result<(), McError> {
+/// let x_dir = Direction::new(1.0, 0.0, 0.0)?;
+/// let plane = SurfaceKind::Plane(Plane::new(&x_dir, -5.0)?);
+/// assert_eq!(plane.intersect(&Point::new(0.0, 0.0, 0.0), &x_dir), Some(5.0));
+/// assert!(plane.level(&Point::new(6.0, 0.0, 0.0)) > 0.0);
+/// # Ok(())
+/// # }
+/// ```
 #[cfg_attr(not(creusot), derive(Debug, Clone, PartialEq))]
 #[cfg_attr(creusot, derive(std::fmt::Debug, std::clone::Clone))]
 pub struct Plane {
@@ -198,6 +213,22 @@ pub struct Plane {
 }
 
 /// Sphere surface.
+///
+/// # Examples
+///
+/// ```
+/// use atome_mc_kernel::error::McError;
+/// use atome_mc_kernel::geometry::{Direction, Point, Sphere, Surface, SurfaceKind};
+///
+/// # fn main() -> Result<(), McError> {
+/// let origin = Point::new(0.0, 0.0, 0.0);
+/// let dir = Direction::new(1.0, 0.0, 0.0)?;
+/// let sphere = SurfaceKind::Sphere(Sphere::new(origin.clone(), 2.0)?);
+/// assert_eq!(sphere.intersect(&origin, &dir), Some(2.0));
+/// assert!(sphere.level(&Point::new(3.0, 0.0, 0.0)) > 0.0);
+/// # Ok(())
+/// # }
+/// ```
 #[cfg_attr(not(creusot), derive(Debug, Clone, PartialEq))]
 #[cfg_attr(creusot, derive(std::fmt::Debug, std::clone::Clone))]
 pub struct Sphere {
@@ -261,6 +292,18 @@ pub enum CellOp {
 }
 
 /// Boolean CSG tree node.
+///
+/// # Examples
+///
+/// ```
+/// use atome_mc_kernel::geometry::{Cell, Sense};
+///
+/// let inside = Cell::Region { surface: 0, sense: Sense::Negative };
+/// assert!(inside.validate_refs(1, 0));
+/// assert!(!inside.validate_refs(0, 0));
+/// assert!(inside.eval_signs(&[-1]));
+/// assert!(!inside.eval_signs(&[1]));
+/// ```
 #[cfg_attr(not(creusot), derive(Debug, Clone, PartialEq))]
 pub enum Cell {
     /// Leaf: points inside `surface` per `sense`.

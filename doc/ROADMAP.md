@@ -1,9 +1,9 @@
 # Roadmap — `atome-mc` (Paper 3 Research Track)
 
 Independent continuous-energy Monte Carlo research crate, kept
-decoupled from the deterministic production engine. The full plan
-(including the independence / oracle-promotion strategy) lives in the
-monorepo at `../toward-mc.md`; this file is the milestone status map.
+decoupled from the deterministic production engine. This file is the milestone
+status map; see [`OVERVIEW.md`](OVERVIEW.md) and [`TODO.md`](TODO.md) for layout
+and open items.
 
 ## Milestones
 
@@ -23,9 +23,7 @@ monorepo at `../toward-mc.md`; this file is the milestone status map.
 | MC-7 | 0.8.0 / 1.0.0-rc | Oracle promotion + Tier 3 fusion + Paper 3 | **Offline fusion physics ready:** MF=6 Kalbach-Mann/continuum tabular scattering + `Li-6`/`Li-7` TBR/KERMA heating tallies; awaiting external `JEFF-4.0`, dual-oracle releases & Paper 3 |
 | MC-8 | post-1.0 | Depletion, DAGMC, photon/electron transport | Deferred |
 
-Each milestone's tasks, proof obligations, and acceptance gates are
-specified in `../toward-mc.md` Section 5 and in the per-module docs
-under `crates/`. Numeric pass/fail gates: [`VALIDATION-THRESHOLDS.md`](VALIDATION-THRESHOLDS.md).
+Per-module details live under `crates/`. Numeric pass/fail gates: [`VALIDATION-THRESHOLDS.md`](VALIDATION-THRESHOLDS.md).
 Verification obligations: [`PROOF-LAYERS.md`](PROOF-LAYERS.md) and [`BRIDGE-MAP.md`](BRIDGE-MAP.md).
 
 ## Phase Summary

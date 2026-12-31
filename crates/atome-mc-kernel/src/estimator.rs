@@ -236,6 +236,25 @@ pub trait Estimator {
 /// Keys and scores are parallel vectors in registration order. Linear
 /// key lookup avoids `HashMap` in the Creusot boundary and keeps replay
 /// order explicit; indexed lookup can be added without changing keys.
+///
+/// # Examples
+///
+/// ```
+/// use atome_mc_kernel::estimator::{
+///     Estimator, EstimatorKind, TallyId, TallyKey, TallyStore,
+/// };
+/// use atome_mc_kernel::geometry::Sense;
+///
+/// let mut store = TallyStore::with_capacity(3);
+/// let id = TallyId { cell: 0, reaction: 102, energy_bin: 0 };
+/// store.track_length(&id, 1.0, 2.0, 0.5);
+/// store.collision(&id, 1.0, 0.2, 0.5);
+/// store.surface_current(&id, 1.0, Sense::Positive);
+///
+/// let key = TallyKey::new(id, EstimatorKind::TrackLength);
+/// assert_eq!(store.score(&key).map(|s| s.events), Some(1));
+/// assert_eq!(store.scores().len(), 3);
+/// ```
 #[cfg_attr(not(creusot), derive(Debug, Clone, Default))]
 #[cfg_attr(
     creusot,

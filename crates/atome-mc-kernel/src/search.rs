@@ -92,6 +92,22 @@ pub struct Bracket {
 }
 
 /// Binary-search bracket location and interpolation (contract C2).
+///
+/// # Examples
+///
+/// ```
+/// use atome_mc_kernel::error::McError;
+/// use atome_mc_kernel::search::{BracketSearch, GridSearch};
+///
+/// # fn main() -> Result<(), McError> {
+/// let grid = [1.0, 2.0, 4.0];
+/// let values = [10.0, 20.0, 40.0];
+/// let b = GridSearch.bracket(&grid, 1.5)?;
+/// assert_eq!((b.lo, b.hi), (0, 1));
+/// assert!((GridSearch.interpolate(&grid, &values, &b)? - 15.0).abs() < 1e-12);
+/// # Ok(())
+/// # }
+/// ```
 pub trait BracketSearch {
     /// Finds the bracket containing energy `e` on a strictly increasing
     /// grid.
